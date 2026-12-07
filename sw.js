@@ -1,8 +1,9 @@
-const CACHE = 'ptg-games-v4';
+const CACHE = 'ptg-games-v5';
 const ASSETS = [
   './',
   './index.html',
   './sw.js',
+  './html2canvas.min.js',
   './manifest.json',
   './Clutch_Mot_Logo.png',
 ];
