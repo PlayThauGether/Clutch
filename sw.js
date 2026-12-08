@@ -1,4 +1,4 @@
-const CACHE = 'ptg-games-v6';
+const CACHE = 'ptg-games-v7';
 const ASSETS = [
   './',
   './index.html',

@@ -1535,7 +1535,7 @@ body.kp-open .main { padding-bottom: 380px; }
     </div>
 
     <!-- 3ème bouton : Musiques -->
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:24px" id="admin-tabs-wrap">
+    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:24px" id="admin-tabs-wrap">
       <button onclick="showAdminSection('images')" id="admin-tab-images"
         class="btn btn-primary" style="flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-lg)">
         <span style="font-size:16px">🖼️</span>
@@ -1551,6 +1551,17 @@ body.kp-open .main { padding-bottom: 380px; }
         <span style="font-size:16px">🎵</span>
         <span style="font-size:11px">Musiques</span>
       </button>
+      <button onclick="showAdminSection('usage')" id="admin-tab-usage"
+        class="btn btn-glass" style="flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-lg)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
+        <span style="font-size:11px">Utilisation</span>
+      </button>
+    </div>
+
+    <!-- Section Utilisation -->
+    <div id="admin-section-usage" style="display:none">
+      <div class="section-title" style="margin-bottom:14px">Utilisation de Clutch</div>
+      <div id="admin-usage"></div>
     </div>
 
     <!-- Section Images -->
@@ -2224,6 +2235,7 @@ function exportCurrentSession() {
 }
 
 function doDiscardSession() {
+  liveEnd();
   clearCurrentSession();
   const banner = document.getElementById('restore-banner');
   if (banner) banner.remove();
@@ -6930,6 +6942,7 @@ function designAfterView(name) {
   if (row) row.style.display = name === 'stats' ? 'none' : '';
   if (v === 'home') { homeRenderRecent(); homeRenderResume(); homeRenderUnsaved(); }
   if (v !== 'game') kpClose();
+  if (v === 'game') liveStart();
 }
 
 // ---------- Accueil ----------
@@ -7677,10 +7690,171 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 else { designInitGame(); designAfterView('home'); }
 
 // ============================================================
+//  UTILISATION : compteurs anonymes et parties en cours
+// ============================================================
+// À la fin d'une partie : +1 partie et +N joueurs, pour le jeu et pour le mois. Aucun nom, aucun compte.
+// Pendant une partie : une ligne « en cours » (jeu, nombre de joueurs, heure de début), retirée à la fin
+// de la partie ou à la déconnexion. Seul l'admin peut lire ces chiffres, et ses propres parties ne comptent pas.
+const USAGE_ADMIN = 'playthaugether@gmail.com';
+const USAGE_STALE = 6 * 3600 * 1000; // une partie « en cours » depuis plus de 6 h est oubliée
+let liveRef = null, liveSid = null, usageLiveCb = null;
+
+function usageIsAdmin() { return !!(currentUser && currentUser.email === USAGE_ADMIN); }
+function usageMonth(d) {
+  const x = d ? new Date(d) : new Date();
+  return x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0');
+}
+function usageCount(s) {
+  try {
+    if (!s || s.usageCounted || usageIsAdmin() || !Array.isArray(s.players)) return;
+    const gid = String(s.gameId || '');
+    if (!/^[a-z0-9_]{1,40}$/.test(gid)) return;
+    const n = Math.max(1, Math.min(100, s.players.length));
+    s.usageCounted = true;
+    const inc = firebase.database.ServerValue.increment;
+    const m = usageMonth();
+    db.ref(REF + '/usage').update({
+      'total/games': inc(1),
+      'total/players': inc(n),
+      ['games/' + gid + '/count']: inc(1),
+      ['games/' + gid + '/players']: inc(n),
+      ['months/' + m + '/games']: inc(1),
+      ['months/' + m + '/players']: inc(n)
+    }).catch(e => console.warn('Compteur non envoyé', e));
+  } catch (e) { console.warn('Compteur', e); }
+}
+function usageAccount(user) {
+  try {
+    if (!user || user.email === USAGE_ADMIN) return;
+    const r = db.ref(REF + '/users/' + user.uid + '/usage_counted');
+    r.once('value').then(snap => {
+      if (snap && snap.val()) return;
+      return r.set(true).then(() => db.ref(REF + '/usage/accounts').set(firebase.database.ServerValue.increment(1)));
+    }).catch(() => {});
+  } catch (e) {}
+}
+function liveStart() {
+  try {
+    if (!session || usageIsAdmin()) return;
+    if (liveRef && liveSid === session.id) return;
+    liveEnd();
+    const gid = String(session.gameId || '');
+    if (!/^[a-z0-9_]{1,40}$/.test(gid)) return;
+    const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+    liveRef = db.ref(REF + '/live/' + id);
+    liveSid = session.id;
+    liveRef.onDisconnect().remove();
+    liveRef.set({ g: gid, p: Math.max(1, Math.min(100, listOf(session.players).length)), t: firebase.database.ServerValue.TIMESTAMP })
+      .catch(e => console.warn('Partie en cours non signalée', e));
+  } catch (e) { console.warn('En cours', e); }
+}
+function liveEnd() {
+  try {
+    if (!liveRef) return;
+    const r = liveRef;
+    liveRef = null; liveSid = null;
+    r.onDisconnect().cancel();
+    r.remove().catch(() => {});
+  } catch (e) {}
+}
+
+// ---------- Admin : section Utilisation ----------
+function usageStopLive() {
+  if (usageLiveCb) { db.ref(REF + '/live').off('value', usageLiveCb); usageLiveCb = null; }
+}
+function usageAgo(t) {
+  const m = Math.max(0, Math.round((Date.now() - t) / 60000));
+  return m < 1 ? "à l'instant" : m < 60 ? 'depuis ' + m + ' min' : 'depuis ' + Math.floor(m / 60) + ' h ' + String(m % 60).padStart(2, '0');
+}
+function usageGameName(gid) { return GAMES[gid] ? GAMES[gid].name : (gid === 'libre' ? 'Jeu libre' : gid); }
+function renderAdminUsage() {
+  const el = document.getElementById('admin-usage');
+  if (!el) return;
+  el.innerHTML = `<div class="pf-lbl" style="margin-top:0">En ce moment</div><div id="admin-usage-live" style="color:var(--text-2);font-size:13px">Chargement…</div>
+    <div id="admin-usage-stats" style="margin-top:6px"></div>`;
+  usageStopLive();
+  usageLiveCb = db.ref(REF + '/live').on('value', snap => {
+    const box = document.getElementById('admin-usage-live');
+    if (!box) return;
+    const raw = (snap && snap.val()) || {};
+    const now = Date.now();
+    const list = [];
+    Object.keys(raw).forEach(k => {
+      const x = raw[k];
+      if (!x || typeof x !== 'object') return;
+      if (!isFinite(Number(x.t)) || now - Number(x.t) > USAGE_STALE) { db.ref(REF + '/live/' + k).remove().catch(() => {}); return; }
+      list.push({ g: String(x.g || ''), p: Number(x.p) || 0, t: Number(x.t) });
+    });
+    list.sort((a, b) => a.t - b.t);
+    const players = list.reduce((a, x) => a + x.p, 0);
+    box.innerHTML = list.length ? `
+      <div style="display:flex;align-items:baseline;gap:10px;margin-bottom:6px"><span class="tool-big" style="font-size:40px;color:var(--accent)">${list.length}</span>
+        <span style="font-size:14px;color:var(--text)">partie${list.length > 1 ? 's' : ''} en cours · ${players} joueur${players > 1 ? 's' : ''}</span></div>
+      ${list.map(x => `<div style="display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px">
+        <span style="flex:1;font-weight:600;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(usageGameName(x.g))}</span>
+        <span style="color:var(--text-2)">${x.p} joueur${x.p > 1 ? 's' : ''}</span>
+        <span style="color:var(--text-3);font-size:12px;width:92px;text-align:right">${usageAgo(x.t)}</span></div>`).join('')}`
+      : '<div style="padding:6px 0 4px">Aucune partie en cours.</div>';
+  }, () => { const box = document.getElementById('admin-usage-live'); if (box) box.textContent = 'Lecture refusée.'; });
+  db.ref(REF + '/usage').once('value').then(snap => {
+    const box = document.getElementById('admin-usage-stats');
+    if (!box) return;
+    const u = (snap && snap.val()) || {};
+    const num = v => { const n = Number(v); return isFinite(n) && n > 0 ? n : 0; };
+    const tg = num(u.total && u.total.games), tp = num(u.total && u.total.players), acc = num(u.accounts);
+    const games = Object.keys(u.games || {}).map(g => ({ g, n: num(u.games[g] && u.games[g].count), p: num(u.games[g] && u.games[g].players) }))
+      .filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+    const months = Object.keys(u.months || {}).filter(m => /^\d{4}-\d{2}$/.test(m)).sort().slice(-6)
+      .map(m => ({ m, n: num(u.months[m] && u.months[m].games), p: num(u.months[m] && u.months[m].players) }));
+    const maxG = games.length ? games[0].n : 1, maxM = Math.max(1, ...months.map(x => x.n));
+    const mLabel = m => new Date(Number(m.slice(0, 4)), Number(m.slice(5)) - 1, 1).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }).replace(/^./, c => c.toUpperCase());
+    const bar = (w) => `<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px"><div style="width:${Math.max(2, Math.round(w * 100))}%;height:6px;border-radius:3px;background:var(--accent)"></div></div>`;
+    box.innerHTML = `
+      <div class="pf-lbl">Depuis la mise en ligne</div>
+      <div class="hsum">
+        <div><div class="hsum-v" style="color:var(--accent)">${tg}</div><div class="hsum-l">partie${tg > 1 ? 's' : ''}</div></div>
+        <div><div class="hsum-v">${tp}</div><div class="hsum-l">joueurs</div></div>
+        <div><div class="hsum-v">${tg ? (tp / tg).toFixed(1).replace('.', ',') : '0'}</div><div class="hsum-l">joueurs par partie</div></div>
+        <div><div class="hsum-v">${acc}</div><div class="hsum-l">compte${acc > 1 ? 's' : ''} créé${acc > 1 ? 's' : ''}</div></div>
+      </div>
+      ${games.length ? `<div class="pf-lbl">Jeux les plus joués</div>
+      <div style="display:flex;flex-direction:column;gap:12px">${games.slice(0, 12).map(x => `<div>
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(usageGameName(x.g))}</span>
+        <span style="color:var(--text-2);flex-shrink:0">${x.n} partie${x.n > 1 ? 's' : ''} · ${x.p} joueurs</span></div>${bar(x.n / maxG)}</div>`).join('')}</div>` : ''}
+      ${months.length ? `<div class="pf-lbl">Par mois</div>
+      <div style="display:flex;flex-direction:column;gap:12px">${months.slice().reverse().map(x => `<div>
+        <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="font-weight:600;color:var(--text)">${esc(mLabel(x.m))}</span>
+        <span style="color:var(--text-2)">${x.n} partie${x.n > 1 ? 's' : ''} · ${x.p} joueurs</span></div>${bar(x.n / maxM)}</div>`).join('')}</div>` : ''}
+      ${!tg ? '<div style="font-size:13px;color:var(--text-2);margin-top:6px">Aucune partie comptée pour le moment.</div>' : ''}
+      <p style="font-size:11px;color:var(--text-3);margin-top:16px;line-height:1.5">Chiffres anonymes : aucun nom, aucun compte. Un joueur qui fait 3 parties compte 3 fois. Tes propres parties (compte admin) ne sont pas comptées.</p>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn btn-glass btn-sm" style="flex:1" onclick="renderAdminUsage()">Actualiser</button>
+        <button class="btn btn-danger btn-sm" style="flex:1" onclick="usageConfirmReset()">Remettre à zéro</button>
+      </div>`;
+  }).catch(() => { const box = document.getElementById('admin-usage-stats'); if (box) box.innerHTML = '<div style="color:var(--text-2);font-size:13px;margin-top:10px">Lecture des chiffres refusée.</div>'; });
+}
+function usageConfirmReset() {
+  appModal(`<div style="padding:4px 0 2px">
+      <div class="modal-title" style="margin-bottom:8px">Remettre les compteurs à zéro ?</div>
+      <div style="font-size:14px;color:var(--text-2);line-height:1.5;margin-bottom:18px">Toutes les parties, joueurs et comptes comptés jusqu'ici seront effacés. Les historiques des joueurs ne sont pas touchés.</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-glass btn-sm" onclick="closeAppModal()">Annuler</button>
+      <button class="btn btn-danger btn-sm" onclick="closeAppModal();usageReset()">Remettre à zéro</button>
+    </div>`);
+}
+function usageReset() {
+  db.ref(REF + '/usage').remove().then(() => { toast('Compteurs remis à zéro'); renderAdminUsage(); })
+    .catch(() => toast('Remise à zéro refusée'));
+}
+
+// ============================================================
 //  SHOW RESULTS
 // ============================================================
 function showResults(results) {
   designRememberFinished();
+  usageCount(session);
+  liveEnd();
   session.results = results;
   session.finished = true;
   const game = GAMES[session.gameId];
@@ -8717,6 +8891,7 @@ function closeShareCodeModal() {
 }
 
 function newGame() {
+  liveEnd();
   clearCurrentSession();
   releaseWakeLock();
   session = null; selectedGameId = null; quickPlayers = [];
@@ -11769,11 +11944,13 @@ function openAdminPanel() {
 }
 
 function closeAdminPage() {
+  usageStopLive();
   document.getElementById('view-admin').style.display = 'none';
 }
 
 function showAdminSection(section) {
-  ['images','games','music'].forEach(s => {
+  if (section !== 'usage') usageStopLive();
+  ['images','games','music','usage'].forEach(s => {
     const sec = document.getElementById('admin-section-' + s);
     const tab = document.getElementById('admin-tab-' + s);
     if (sec) sec.style.display = s === section ? 'block' : 'none';
@@ -11785,7 +11962,7 @@ function showAdminSection(section) {
   if (section === 'images') renderAdminImages();
   if (section === 'games')  renderAdminGames();
   if (section === 'music')  showAdminMusicSection();
-  if (section === 'music')  showAdminMusicSection();
+  if (section === 'usage')  renderAdminUsage();
 }
 
 function renderAdminImages() {
@@ -11973,6 +12150,7 @@ auth.onAuthStateChanged(user => {
     // Charger les sessions de CET utilisateur depuis Firebase
     loadUserSessions();
     syncFreeGrids();
+    usageAccount(user);
     // Connexion faite pendant le podium : juste fermer la fenêtre de connexion
     if (document.getElementById('reveal-overlay')) closeModal('modal-auth');
   } else {
@@ -12059,13 +12237,15 @@ function openPrivacy() {
     <div style="font-size:13px;color:var(--text-2);line-height:1.55;max-height:60vh;overflow-y:auto;padding-right:4px">
       <p style="margin-bottom:10px">Clutch est une appli gratuite de l'association Play Thau'Gether (Bassin de Thau). Contact : playthaugether@gmail.com</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Sans compte</p>
-      <p style="margin-bottom:10px">Tes parties restent dans la mémoire de ton navigateur, sur cet appareil. Rien n'est envoyé.</p>
+      <p style="margin-bottom:10px">Tes parties restent dans la mémoire de ton navigateur, sur cet appareil. Seuls les compteurs anonymes décrits plus bas sont envoyés.</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Avec un compte Google</p>
       <p style="margin-bottom:10px">Google nous indique ton nom, ton adresse e-mail et ta photo pour t'identifier. Nous enregistrons tes parties (jeu, date, prénoms ou pseudos des joueurs, scores) et les tournois que tu organises. Ton adresse e-mail n'est pas copiée dans notre base.</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Ce qui est visible par d'autres</p>
       <p style="margin-bottom:10px">Un code de partage contient une copie de la partie et ton nom : toute personne connectée qui a le code peut l'ajouter à son historique. Le code est effacé au bout de 30 jours. Un tournoi est visible par toute personne qui a son code (écran TV), avec le nom de l'organisateur et des participants.</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Où et combien de temps</p>
-      <p style="margin-bottom:10px">Les données sont stockées chez Google Firebase (la base de données est en Belgique). Elles sont gardées jusqu'à ce que tu supprimes ton compte. Pas de publicité, pas de revente, pas de mesure d'audience.</p>
+      <p style="margin-bottom:10px">Les données sont stockées chez Google Firebase (la base de données est en Belgique). Elles sont gardées jusqu'à ce que tu supprimes ton compte. Pas de publicité, pas de revente, pas de cookies de suivi.</p>
+      <p style="margin-bottom:6px;color:var(--text);font-weight:600">Statistiques anonymes</p>
+      <p style="margin-bottom:10px">Pour savoir quels jeux sont joués, Clutch compte, à la fin de chaque partie, +1 partie et le nombre de joueurs pour le jeu et pour le mois. Pendant une partie, l'organisateur voit qu'une partie de tel jeu est en cours avec tant de joueurs. Aucun prénom, aucun score, aucun compte n'est associé à ces chiffres, et rien ne permet de te suivre d'une partie à l'autre.</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Protection anti-robots</p>
       <p style="margin-bottom:10px">Clutch utilise reCAPTCHA de Google pour vérifier que les accès à la base viennent bien de l'appli et pas d'un robot. reCAPTCHA analyse des informations techniques sur ton navigateur ; les <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--accent)">règles de confidentialité</a> et les <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:var(--accent)">conditions d'utilisation</a> de Google s'appliquent.</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Les autres joueurs</p>
