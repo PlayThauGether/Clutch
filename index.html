@@ -14,11 +14,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32-v2.png">
-<script src="html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-check-compat.js"></script>
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://ptg-boardgame-default-rtdb.europe-west1.firebasedatabase.app">
 <style>
 .grecaptcha-badge { visibility: hidden; }
 @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap');
@@ -1629,6 +1626,12 @@ body.kp-open .main { padding-bottom: 380px; }
   </div>
 </div>
 
+<!-- Scripts chargés après le HTML : l'écran de démarrage s'affiche tout de suite -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-check-compat.js"></script>
+<script src="html2canvas.min.js" integrity="sha384-ZZ1pncU3bQe8y31yfZdMFdSpttDoPmOZg2wguVK9almUodir1PghgT0eY7Mrty8H" defer></script>
 <script>
 // ============================================================
 //  FIREBASE
@@ -1749,7 +1752,7 @@ function sanitizeSession(raw) {
 // ============================================================
 const GAMES_DEF = {
   agricola:      { id:'agricola', reveal:true, rules:'https://www.jeuxavolonte.asso.fr/regles/agricola.pdf',      name:'Agricola',                   emoji:'', desc:'Décompte final', maxPlayers: 5,
-    img:'https://cf.geekdo-images.com/saRfGEGSPFHzMtDsECf6xg__opengraph/img/HXClHNWjSWuCJLyLrXYiHJTSbEk=/fit-in/1200x630/filters:strip_icc()/pic6137663.jpg', img_banner:'' },
+    img:'', img_banner:'' },
   dewan:         { id:'dewan', reveal:true, rules:'https://cdn.svc.asmodee.net/production-spacecowboys/uploads/2025/11/SCFC01_FR_DEWAN_RULES_20250612_compressed.pdf',         name:'Dewan',                      emoji:'', desc:'Décompte final · 4 catégories', maxPlayers: 4,
     img:'', img_banner:'' },
   skyjo:         { id:'skyjo', reveal:false, rules:'https://cdn.shopify.com/s/files/1/0354/4137/7413/files/skyjo-regle-du-jeu.pdf', name:'Skyjo', emoji:'', desc:'Manches · fin à 100 · le moins gagne', maxPlayers: 8,
@@ -1761,7 +1764,7 @@ const GAMES_DEF = {
   catan:         { id:'catan', reveal:true, rules:'https://media.play-in.com/pdf/rules_games/catan_regles_fr.pdf', name:'Catan', emoji:'', desc:'Décompte final · 10 points', maxPlayers: 4,
     img:'', img_banner:'' },
   flip7:         { id:'flip7', reveal:false, rules:'https://media.play-in.com/pdf/rules_games/flip_7_fr.pdf',         name:'Flip 7',                     emoji:'', desc:'Stop ou encore · 200 pts', maxPlayers: 18,
-    img:'https://catchupgames.com/wp-content/uploads/2022/10/vq1w6Btk.jpg', img_banner:'' },
+    img:'', img_banner:'' },
   iaww:          { id:'iaww', reveal:true, rules:'https://trukmuchspot.fr/wp-content/uploads/2020/03/Wonderful-World-regles.pdf',          name:"It's a Wonderful World",     emoji:'', desc:'Décompte final · 4 tours', maxPlayers: 5,
     img:'', img_banner:'' },
   pillards:      { id:'pillards', reveal:true, rules:'https://cdn.1j1ju.com/medias/25/d4/83-pillards-de-la-mer-du-nord-regle.pdf',      name:'Pillards de la Mer du Nord', emoji:'', desc:'Décompte final', maxPlayers: 4,
@@ -1769,7 +1772,7 @@ const GAMES_DEF = {
   seven_wonders: { id:'seven_wonders', reveal:true, rules:'https://www.jeuxavolonte.asso.fr/regles/7_wonders.pdf', name:'7 Wonders',                  emoji:'', desc:'Décompte final · 7 catégories', maxPlayers: 7,
     img:'', img_banner:'' },
   skull_king:    { id:'skull_king', reveal:false, rules:'https://media.play-in.com/pdf/rules_games/skull_king_regles_fr.pdf',    name:'Skull King',                  emoji:'', desc:'Jeu de plis · 10 manches', maxPlayers: 8,
-    img:'https://www.grandpabecksgames.com/cdn/shop/files/SK_Main_1200x1200.jpg?v=1780682436', img_banner:'' },
+    img:'', img_banner:'' },
   wingspan:      { id:'wingspan', reveal:true, rules:'https://ludovox.fr/wp-content/uploads/2021/06/RExWingspanFR.pdf',      name:'Wingspan',                   emoji:'', desc:'Décompte final · 4 manches', maxPlayers: 5,
     img:'', img_banner:'' },
   maraudeurs:    { id:'maraudeurs', reveal:true, rules:'https://www.dontpanicgames.com/static/Maraudeurs-Midgard-regles-vf.pdf', name:'Maraudeurs de Midgard',      emoji:'', desc:'Décompte final · 6 tours', maxPlayers: 4,
@@ -12099,18 +12102,67 @@ setTimeout(() => {
   if (splash) splash.classList.add('hidden');
 }, 4000);
 
+// Valeurs d'origine de chaque jeu, pour revenir en arrière si l'admin retire une image ou un réglage
+const GAME_BASE = {};
+Object.keys(GAMES).forEach(id => {
+  const g = GAMES[id];
+  GAME_BASE[id] = { img: g.img, img_banner: g.img_banner, name: g.name, desc: g.desc, maxPlayers: g.maxPlayers, rules: g.rules, reveal: g.reveal };
+});
+const GAME_CACHE_KEY = 'ptg_game_cfg';
+function applyGameImages(imgs) {
+  imgs = (imgs && typeof imgs === 'object') ? imgs : {};
+  Object.keys(GAMES).forEach(id => { if (GAME_BASE[id]) { GAMES[id].img = GAME_BASE[id].img; GAMES[id].img_banner = GAME_BASE[id].img_banner; } });
+  Object.keys(imgs).forEach(key => {
+    const url = safeUrl(imgs[key]);
+    if (key.endsWith('_banner')) {
+      const id = key.replace('_banner', '');
+      if (GAMES[id]) GAMES[id].img_banner = url;
+    } else {
+      if (GAMES[key]) GAMES[key].img = url;
+    }
+  });
+}
+function applyGameOverrides(ovs) {
+  ovs = (ovs && typeof ovs === 'object') ? ovs : {};
+  Object.keys(GAMES).forEach(id => {
+    const b = GAME_BASE[id]; if (!b) return;
+    Object.assign(GAMES[id], { name: b.name, desc: b.desc, maxPlayers: b.maxPlayers, rules: b.rules, reveal: b.reveal });
+  });
+  Object.keys(ovs).forEach(id => {
+    if (!GAMES[id]) return;
+    const ov = ovs[id];
+    if (!ov || typeof ov !== 'object') return;
+    if (cleanText(ov.name, 60))  GAMES[id].name       = cleanText(ov.name, 60);
+    if (cleanText(ov.desc, 80))  GAMES[id].desc       = cleanText(ov.desc, 80);
+    const mp = parseInt(ov.maxPlayers);
+    if (mp >= 1 && mp <= 100)    GAMES[id].maxPlayers = mp;
+    if (safeUrl(ov.rules))       GAMES[id].rules      = safeUrl(ov.rules);
+    if (typeof ov.reveal === 'boolean') GAMES[id].reveal = ov.reveal;
+  });
+}
+function gameCacheRead() {
+  try { const c = JSON.parse(localStorage.getItem(GAME_CACHE_KEY) || 'null'); return (c && typeof c === 'object') ? c : null; } catch (e) { return null; }
+}
+function gameCacheWrite(part, val) {
+  try { const c = gameCacheRead() || {}; c[part] = val || {}; localStorage.setItem(GAME_CACHE_KEY, JSON.stringify(c)); } catch (e) {}
+}
+// Au démarrage : on applique la dernière version connue, sans attendre Firebase
+(function gameCacheBoot() {
+  const c = gameCacheRead();
+  if (!c) return;
+  if (c.images) { applyGameImages(c.images); splashImagesLoaded = true; }
+  if (c.overrides) { applyGameOverrides(c.overrides); splashOverridesLoaded = true; }
+  if (splashImagesLoaded && splashOverridesLoaded) {
+    const splash = document.getElementById('splash-screen');
+    if (splash) splash.classList.add('hidden');
+  }
+})();
+
 function loadGameImages() {
   db.ref(REF + '/game_images').on('value', snap => {
     const imgs = snap.val() || {};
-    Object.keys(imgs).forEach(key => {
-      const url = safeUrl(imgs[key]);
-      if (key.endsWith('_banner')) {
-        const id = key.replace('_banner', '');
-        if (GAMES[id]) GAMES[id].img_banner = url;
-      } else {
-        if (GAMES[key]) GAMES[key].img = url;
-      }
-    });
+    applyGameImages(imgs);
+    gameCacheWrite('images', imgs);
     renderGameGrid();
     migrateBanners(); // injecter les bannières dans les sessions existantes
     splashImagesLoaded = true;
@@ -12119,17 +12171,8 @@ function loadGameImages() {
   // Charger les overrides (nom, desc, maxJoueurs, règles)
   db.ref(REF + '/game_overrides').on('value', snap => {
     const ovs = snap.val() || {};
-    Object.keys(ovs).forEach(id => {
-      if (!GAMES[id]) return;
-      const ov = ovs[id];
-      if (!ov || typeof ov !== 'object') return;
-      if (cleanText(ov.name, 60))  GAMES[id].name       = cleanText(ov.name, 60);
-      if (cleanText(ov.desc, 80))  GAMES[id].desc       = cleanText(ov.desc, 80);
-      const mp = parseInt(ov.maxPlayers);
-      if (mp >= 1 && mp <= 100)    GAMES[id].maxPlayers = mp;
-      if (safeUrl(ov.rules))       GAMES[id].rules      = safeUrl(ov.rules);
-      if (typeof ov.reveal === 'boolean') GAMES[id].reveal = ov.reveal;
-    });
+    applyGameOverrides(ovs);
+    gameCacheWrite('overrides', ovs);
     renderGameGrid();
     splashOverridesLoaded = true;
     hideSplashIfReady();
@@ -12509,6 +12552,23 @@ function stopTheme() {
   const audio = document.getElementById('bg-audio');
   if (audio) { audio.pause(); audio.src = ''; }
 }
+
+// Musique coupée dès qu'on quitte l'appli (arrière-plan, autre appli, écran verrouillé),
+// et reprise au retour seulement si elle jouait avant.
+let _musicPausedByHide = false;
+function musicOnHide() {
+  const audio = document.getElementById('bg-audio');
+  if (audio && audio.src && !audio.paused) { audio.pause(); _musicPausedByHide = true; }
+  try { if (raceSfx.ctx && raceSfx.ctx.state === 'running') raceSfx.ctx.suspend(); } catch (e) {}
+}
+function musicOnShow() {
+  const audio = document.getElementById('bg-audio');
+  if (_musicPausedByHide && audio && audio.src && activeThemeIdx >= 0) audio.play().catch(() => {});
+  _musicPausedByHide = false;
+  try { if (raceSfx.ctx && raceSfx.ctx.state === 'suspended' && raceSfx.on()) raceSfx.ctx.resume(); } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') musicOnHide(); else musicOnShow(); });
+window.addEventListener('pagehide', musicOnHide);
 
 function updateThemeBtn() {
   const btn = document.getElementById('music-toggle-btn');
@@ -13284,10 +13344,8 @@ loadAudioConfig();
 
 // ---- SERVICE WORKER ----
 if ('serviceWorker' in navigator) {
-  // Recharger la page automatiquement quand une nouvelle version est activée
-  navigator.serviceWorker.addEventListener('message', e => {
-    if (e.data?.type === 'SW_UPDATED') window.location.reload();
-  });
+  // Pas de rechargement automatique : la page est déjà chargée depuis le réseau,
+  // la nouvelle version s'applique d'elle-même à la prochaine ouverture.
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('sw.js').then(reg => {
       console.log('SW enregistré', reg.scope);
