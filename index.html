@@ -110,25 +110,6 @@ body::before {
 .logo { font-size: 17px; font-weight: 700; letter-spacing: .06em; font-family: 'Bebas Neue', sans-serif; display: flex; align-items: flex-start; flex-direction: column; gap: 1px; }
 .logo-sub { font-family: 'Inter', sans-serif; font-size: 10px; font-weight: 500; letter-spacing: 0; color: var(--text-3); white-space: nowrap; }
 
-/* ---- NAV ---- */
-.nav { padding: 0 20px 12px; flex-shrink: 0; }
-.nav-inner {
-  background: var(--glass); border: 1px solid var(--border);
-  border-radius: var(--r-lg);
-  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
-  display: flex; padding: 4px; gap: 2px;
-}
-.nav-tab {
-  flex: 1; padding: 7px 4px;
-  background: none; border: none; cursor: pointer;
-  font-family: 'Bebas Neue', sans-serif; font-size: 13px; font-weight: 400; letter-spacing: .08em;
-  color: var(--text-2); border-radius: 11px;
-  transition: all .2s;
-  display: flex; flex-direction: column; align-items: center; gap: 2px;
-}
-.nav-tab:hover { color: var(--text); background: var(--glass); }
-.nav-tab.active { background: var(--glass-hi); color: var(--text); font-weight: 600; }
-
 /* ---- MAIN ---- */
 .main { flex: 1; padding: 0 20px 80px; overflow-y: auto; }
 
@@ -170,6 +151,14 @@ body::before {
 }
 .game-card:hover { transform: translateY(-2px); border-color: var(--border-hi); }
 .game-card.selected { border-color: var(--accent); border-width: 2px; }
+.free-game-btn { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer;
+  padding: 14px 16px; margin-bottom: 24px; border-radius: var(--r-lg); border: 1px dashed rgba(100,210,255,.45);
+  background: rgba(100,210,255,.06); color: var(--text); font-family: inherit; transition: border-color .2s, background .2s; }
+.free-game-btn:hover { border-color: var(--accent); background: rgba(100,210,255,.1); }
+.free-game-plus { width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 300; color: var(--accent); border: 1px solid rgba(100,210,255,.45); }
+.free-game-title { font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: .06em; }
+.free-game-sub { font-size: 12px; color: var(--text-2); margin-top: 1px; }
 .game-card-bg {
   position: absolute; inset: 0;
   background-size: cover; background-position: center;
@@ -259,10 +248,10 @@ body::before {
   padding: 12px 20px;
   display: flex; align-items: flex-end; justify-content: space-between;
 }
-.game-hero-left { }
+.game-hero-left { flex: 1; min-width: 0; }
 .game-hero-title { font-size: 26px; font-weight: 700; color: #fff; letter-spacing: .06em; font-family: 'Bebas Neue', sans-serif; }
 .game-hero-sub { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 2px; }
-.game-hero-nav { display: flex; align-items: center; gap: 7px; padding-bottom: 2px; }
+.game-hero-nav { display: flex; align-items: center; gap: 7px; padding-bottom: 2px; flex-shrink: 0; }
 .game-hero-btn {
   width: 30px; height: 30px; border-radius: 50%;
   background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
@@ -606,6 +595,193 @@ body::before {
 .reveal-buttons.show { opacity: 1; }
 .rev-vcard { cursor: default; }
 .rev-winner { box-shadow: 0 0 0 rgba(255,214,10,0); transition: opacity .5s ease, transform .5s ease, box-shadow .6s ease !important; }
+
+/* ---- RÉVÉLATION « LA COURSE » (jeux à manches) ---- */
+.race-wrap { width: 100%; max-width: 520px; display: flex; flex-direction: column; }
+.race-ctrl { display: flex; justify-content: flex-end; gap: 8px; margin-bottom: 6px; }
+.race-ctrl-btn { min-height: 38px; padding: 0 14px; border-radius: 19px; border: 1px solid rgba(255,255,255,.2); background: transparent; color: rgba(255,255,255,.8); font: 500 12px Inter, sans-serif; cursor: pointer; }
+.race-game { font-family: 'Bebas Neue', sans-serif; font-size: 28px; letter-spacing: .08em; color: rgba(255,255,255,.85); text-align: center; }
+.race-sub { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.55); text-align: center; margin-top: 4px; }
+.race-head { position: relative; height: 150px; margin: 10px 0 14px; }
+.race-live, .race-winner { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; transition: opacity .5s ease, transform .6s cubic-bezier(.2,.9,.25,1); }
+.race-live.hide { opacity: 0; transform: translateY(-14px); }
+.race-winner { opacity: 0; transform: scale(.85); pointer-events: none; }
+.race-winner.show { opacity: 1; transform: scale(1); }
+.race-round { font-family: 'Bebas Neue', sans-serif; font-size: 48px; letter-spacing: .05em; line-height: 1; color: #fff; text-align: center; white-space: nowrap; }
+.race-round span { display: inline-block; }
+.race-round span.pop { animation: raceTitle .5s cubic-bezier(.2,1.3,.4,1); }
+@keyframes raceTitle { from { opacity: 0; transform: translateY(18px) scale(.9); } to { opacity: 1; transform: none; } }
+.race-prog { display: flex; gap: 3px; width: 100%; max-width: 360px; margin-top: 12px; }
+.race-prog[hidden] { display: none; }
+.race-prog i { flex: 1; height: 4px; border-radius: 2px; background: rgba(255,255,255,.12); transition: background .3s ease; }
+.race-prog i.done { background: var(--accent); }
+.race-prog i.cur { background: #fff; animation: racePulse .7s ease-in-out infinite alternate; }
+@keyframes racePulse { from { opacity: .4; } to { opacity: 1; } }
+.race-event { min-height: 22px; margin-top: 14px; font-size: 15px; font-weight: 600; color: #fff; text-align: center; padding: 0 8px; }
+.race-event.pop { animation: raceEventIn .45s cubic-bezier(.2,1.2,.4,1); }
+.race-event { transition: opacity .25s ease; }
+.race-event.fade { opacity: 0; }
+@keyframes raceEventIn { from { opacity: 0; transform: translateY(10px) scale(.95); } to { opacity: 1; transform: none; } }
+.race-event b { color: var(--gold); font-weight: 700; }
+.race-lanes { position: relative; }
+.race-lane { position: absolute; left: 0; right: 0; top: 0; transition: transform .85s cubic-bezier(.3,.9,.3,1), opacity .35s ease; }
+.race-lanes.dim .race-lane { opacity: .3; }
+.race-lane-in { height: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 0 6px; border-radius: 12px; border: 1px solid transparent; transition: border-color .35s ease; animation: raceLaneIn .6s cubic-bezier(.2,.9,.25,1) backwards; }
+@keyframes raceLaneIn { from { opacity: 0; transform: translateX(-32px); } }
+.race-lane-in.hit { border-color: rgba(255,255,255,.35); }
+.race-pos { width: 30px; flex-shrink: 0; text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: rgba(255,255,255,.6); }
+.race-pos.rk1 { color: var(--gold); } .race-pos.rk2 { color: #C0C0C0; } .race-pos.rk3 { color: #CD7F32; }
+.race-pos.pop { animation: raceTitle .45s cubic-bezier(.2,1.3,.4,1); }
+.race-name { width: 78px; flex-shrink: 0; display: flex; align-items: center; gap: 4px; min-width: 0; font-size: 14px; font-weight: 600; color: #fff; }
+.race-name span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.race-flag { width: 13px; height: 13px; flex-shrink: 0; color: var(--gold); opacity: 0; transition: opacity .3s ease; }
+.race-flag.on { opacity: 1; }
+.race-track { position: relative; flex: 1; min-width: 0; height: 16px; border-radius: 8px; background: rgba(255,255,255,.07); }
+.race-fill { position: absolute; top: 0; bottom: 0; left: 0; width: 0; border-radius: 8px; background: var(--c); box-shadow: 0 0 12px -2px var(--c); }
+.race-fill.neg { background: var(--red); box-shadow: none; }
+.race-zero { position: absolute; top: -4px; bottom: -4px; width: 1px; background: rgba(255,255,255,.35); }
+.race-goal { position: absolute; top: -6px; bottom: -6px; width: 4px; margin-left: -2px; border-radius: 1px; background: repeating-linear-gradient(180deg, #fff 0 3px, #0d1117 3px 6px); }
+.race-goal.low { width: 2px; margin-left: -1px; background: var(--red); }
+.race-chips { position: absolute; inset: 0; pointer-events: none; }
+.race-chip { position: absolute; bottom: 100%; margin-bottom: 1px; font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: .03em; white-space: nowrap; animation: raceChip 2.1s ease forwards; }
+.race-chip.up { color: var(--green); } .race-chip.down { color: var(--red); } .race-chip.gold { color: var(--gold); }
+@keyframes raceChip { 0% { opacity: 0; transform: translate(-50%, 6px) scale(.8); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.12); } 70% { opacity: 1; transform: translate(-50%, -5px) scale(1); } 100% { opacity: 0; transform: translate(-50%, -12px); } }
+.race-score { width: 54px; flex-shrink: 0; text-align: right; font-family: 'Bebas Neue', sans-serif; font-size: 24px; color: #fff; font-variant-numeric: tabular-nums; }
+.race-lane.win .race-fill { background: var(--gold); box-shadow: 0 0 18px var(--gold); }
+.race-lane.win .race-lane-in { border-color: rgba(255,214,10,.6); animation: raceGlow 1.6s ease-in-out infinite alternate; }
+@keyframes raceGlow { from { box-shadow: 0 0 6px rgba(255,214,10,.12); } to { box-shadow: 0 0 26px rgba(255,214,10,.45); } }
+.race-lane.win .race-score { color: var(--gold); }
+.race-banner { position: absolute; left: -12px; right: -12px; top: 50%; transform: translateY(-50%); text-align: center; font-family: 'Bebas Neue', sans-serif; font-size: 50px; line-height: 1; letter-spacing: .06em; color: #fff; text-shadow: 0 0 30px rgba(255,214,10,.65), 0 2px 0 rgba(0,0,0,.6); opacity: 0; pointer-events: none; z-index: 3; }
+.race-banner.show { animation: raceBanner 2s cubic-bezier(.2,.9,.25,1) forwards; }
+@keyframes raceBanner { 0% { opacity: 0; transform: translateY(-50%) scale(1.6); } 22% { opacity: 1; transform: translateY(-50%) scale(1); } 80% { opacity: 1; transform: translateY(-50%) scale(1.02); } 100% { opacity: 0; transform: translateY(-50%) scale(.96); } }
+.race-win-k { font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); }
+.race-win-n { font-family: 'Bebas Neue', sans-serif; font-size: 54px; line-height: 1; margin-top: 8px; color: #fff; text-align: center; padding: 0 8px; }
+.race-win-s { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--gold); margin-top: 6px; }
+.race-note { text-align: center; font-size: 11px; color: rgba(255,255,255,.55); margin-top: 12px; }
+
+/* ============================================================
+   NOUVEAU DESIGN (version de test)
+   ============================================================ */
+.main { padding-bottom: 116px; }
+.bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: flex; justify-content: center; background: rgba(10,15,27,.96); border-top: 1px solid rgba(255,255,255,.08); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+.bnav-in { display: flex; width: 100%; max-width: 560px; }
+.bnav-tab { flex: 1; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: none; color: rgba(255,255,255,.6); font: 600 11px Inter, sans-serif; cursor: pointer; }
+.bnav-tab svg { width: 22px; height: 22px; }
+.bnav-tab.active { color: var(--accent); }
+body.in-game .bnav { display: none; }
+body.in-game .main { padding-bottom: 40px; }
+#restore-banner { bottom: 96px !important; }
+body.on-home #restore-banner { display: none; }
+#scores-tab-stats { display: none !important; }
+.page-h1 { margin: 4px 0 14px; font-family: 'Bebas Neue', sans-serif; font-weight: 400; font-size: 36px; letter-spacing: .04em; line-height: 1; color: #fff; }
+
+/* Accueil */
+.home-hello { margin: 4px 0 0; font-size: 24px; font-weight: 700; letter-spacing: -.01em; color: #fff; }
+.home-search { display: flex; align-items: center; gap: 10px; margin-top: 14px; height: 48px; padding: 0 14px; border-radius: 14px; border: 1px solid rgba(255,255,255,.14); color: rgba(255,255,255,.6); }
+.home-search:focus-within { border-color: var(--accent); }
+.home-search input { flex: 1; min-width: 0; border: none; background: transparent; color: #fff; font: 15px Inter, sans-serif; outline: none; }
+.home-resume { margin-top: 16px; padding: 14px 12px 14px 16px; border-radius: 16px; border: 1px solid rgba(100,210,255,.5); display: flex; align-items: center; gap: 10px; }
+.home-label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); }
+.home-recent .rcard { width: 150px; flex-shrink: 0; cursor: pointer; }
+.home-recent { display: flex; gap: 10px; margin: 12px -20px 0 0; padding-right: 20px; overflow-x: auto; scrollbar-width: none; }
+.home-recent::-webkit-scrollbar, .opm-strip::-webkit-scrollbar { display: none; }
+.hchip { flex-shrink: 0; min-height: 36px; padding: 0 14px; border-radius: 18px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: rgba(255,255,255,.8); font: 500 13px Inter, sans-serif; cursor: pointer; white-space: nowrap; }
+.hchip.on { border-color: var(--accent); color: var(--accent); }
+
+/* Lancer une partie */
+.pm-av { width: 34px; height: 34px; box-sizing: border-box; border-radius: 17px; border: 1.5px solid rgba(255,255,255,.4); display: inline-flex; align-items: center; justify-content: center; font: 700 14px Inter, sans-serif; color: #fff; flex-shrink: 0; }
+.pm-x { width: 44px; height: 44px; flex-shrink: 0; border: none; background: transparent; color: rgba(255,255,255,.6); font-size: 20px; cursor: pointer; }
+.pm-pick { min-height: 40px; padding: 0 14px 0 6px; border-radius: 20px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: #fff; font: 500 14px Inter, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.pm-pick .pm-av { width: 28px; height: 28px; font-size: 12px; }
+
+/* En partie : un joueur à la fois */
+.opm-strip { display: flex; gap: 8px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; }
+.opm-p { flex: 1 0 74px; min-height: 66px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: transparent; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; font-family: Inter, sans-serif; padding: 6px 4px; }
+.opm-p.on { border: 1.5px solid var(--pc); }
+.opm-pn { font-size: 12px; font-weight: 700; color: var(--pc); max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.opm-pt { font-family: 'Bebas Neue', sans-serif; font-size: 22px; line-height: 1; }
+.opm-pp { font-size: 10px; color: rgba(255,255,255,.6); }
+.opm-pp.full { color: var(--green); }
+.opm-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 4px; }
+.opm-title { font-size: 17px; font-weight: 700; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.opm-sub { font-size: 12px; font-weight: 500; color: rgba(255,255,255,.6); margin-left: 6px; }
+.opm-next { flex-shrink: 0; min-height: 40px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,.18); background: transparent; color: #fff; font: 600 13px Inter, sans-serif; cursor: pointer; }
+.opm-toggle { background: none; border: none; color: var(--accent); font: 500 12px Inter, sans-serif; cursor: pointer; padding: 8px 0; margin-bottom: 8px; }
+.opm .opm-cols > :not(.opm-on) { display: none !important; }
+.opm .opm-cols > .opm-on { width: auto !important; min-width: 112px; }
+.opm .opm-on .agr-field, .opm .opm-on input { width: 100% !important; max-width: 150px; }
+.opm .opm-head { display: none !important; }
+.pdot { display: inline-block; width: 9px; height: 9px; border-radius: 5px; margin-right: 7px; vertical-align: 1px; flex-shrink: 0; }
+
+/* Pavé numérique */
+.kp { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1500; display: flex; justify-content: center; background: #0a0f1b; border-top: 1px solid rgba(255,255,255,.1); padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); transform: translateY(105%); transition: transform .22s ease; }
+.kp.open { transform: none; }
+.kp:not(.open) { visibility: hidden; transition: transform .22s ease, visibility 0s .22s; }
+.kp-in { width: 100%; max-width: 520px; }
+.kp-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 12px; color: rgba(255,255,255,.65); margin-bottom: 10px; min-height: 18px; }
+.kp-head strong { color: #fff; }
+.kp-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
+.kp-k { min-height: 52px; border-radius: 14px; border: 1px solid rgba(255,255,255,.12); background: #141c2e; color: #fff; font: 600 22px Inter, sans-serif; cursor: pointer; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.kp-k:active { background: #1d2842; }
+.kp-k.small { font-size: 15px; }
+.kp-k.go { grid-column: span 2; background: var(--accent); border-color: var(--accent); color: #0d1117; font-size: 16px; font-weight: 700; }
+body.kp-open .main { padding-bottom: 380px; }
+
+/* Historique */
+.hsum { display: flex; padding: 12px 0; border-top: 1px solid rgba(255,255,255,.1); border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 12px; }
+.hsum > div { flex: 1; text-align: center; }
+.hsum > div + div { border-left: 1px solid rgba(255,255,255,.1); }
+.hsum-v { font-family: 'Bebas Neue', sans-serif; font-size: 30px; line-height: 1; color: #fff; }
+.hsum-l { font-size: 11px; color: rgba(255,255,255,.65); margin-top: 3px; }
+#history-chips { display: flex; gap: 8px; margin: 0 -20px 4px 0; padding-right: 20px; overflow-x: auto; scrollbar-width: none; }
+.hday { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); margin: 16px 0 2px; }
+.hrow { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.08); cursor: pointer; }
+.hthumb { width: 56px; height: 56px; border-radius: 12px; background: #131b2d; border: 1px solid rgba(255,255,255,.12); flex-shrink: 0; overflow: hidden; display: flex; align-items: flex-end; padding: 5px; box-sizing: border-box; background-size: cover; background-position: center; }
+.hthumb span { font-family: 'Bebas Neue', sans-serif; font-size: 14px; line-height: 1; color: #fff; overflow-wrap: anywhere; }
+.hav { display: inline-block; width: 22px; height: 22px; box-sizing: border-box; border-radius: 11px; border: 1.5px solid rgba(255,255,255,.4); background: #0d1220; margin-left: -6px; font: 700 10px/19px Inter, sans-serif; text-align: center; color: #fff; }
+.hwin { color: var(--gold); font-weight: 600; }
+
+/* Stats : joueurs et fiche */
+.plrow { display: flex; align-items: center; gap: 12px; min-height: 58px; border-bottom: 1px solid rgba(255,255,255,.08); cursor: pointer; }
+.pf-lbl { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.65); margin: 20px 0 10px; }
+.pf-sq { width: 22px; height: 22px; border-radius: 6px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,.3); }
+.pf-sq.w { background: var(--gold); border-color: var(--gold); }
+.pf-rec { display: flex; align-items: baseline; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+
+/* Outils */
+.tool-feat { position: relative; display: block; width: 100%; height: 210px; border-radius: 20px; border: 1px solid rgba(255,214,10,.45); overflow: hidden; cursor: pointer; margin-bottom: 14px; background: transparent; color: #fff; font-family: inherit; text-align: left; padding: 0; }
+.tool-ring { position: absolute; width: 60px; height: 60px; border-radius: 30px; border: 4px solid; box-sizing: border-box; }
+.tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+.tool { min-height: 80px; border-radius: 16px; border: 1px solid rgba(255,255,255,.12); background: transparent; color: #fff; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-family: Inter, sans-serif; cursor: pointer; }
+.tool-ic { width: 40px; height: 40px; border-radius: 20px; border: 1.5px solid currentColor; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.tool-n { display: block; font-size: 15px; font-weight: 600; color: #fff; }
+.tool-d { display: block; font-size: 12px; color: rgba(255,255,255,.65); margin-top: 2px; }
+.tool-back { background: none; border: none; color: rgba(255,255,255,.8); font: 500 14px Inter, sans-serif; min-height: 44px; padding: 0; cursor: pointer; margin-bottom: 4px; }
+.tool-big { font-family: 'Bebas Neue', sans-serif; letter-spacing: .04em; line-height: 1; color: #fff; }
+.coin { width: 170px; height: 170px; margin: 10px auto 0; border-radius: 50%; border: 4px solid var(--gold); display: flex; align-items: center; justify-content: center; font-family: 'Bebas Neue', sans-serif; font-size: 44px; letter-spacing: .06em; color: var(--gold); }
+.coin.flip { animation: coinFlip 1.2s cubic-bezier(.2,.8,.3,1); }
+@keyframes coinFlip { 0% { transform: rotateY(0) scale(1); } 50% { transform: rotateY(900deg) scale(1.15); } 100% { transform: rotateY(1800deg) scale(1); } }
+.timer-done { animation: timerFlash .5s ease-in-out 4 alternate; }
+@keyframes timerFlash { from { color: #fff; } to { color: var(--red); } }
+
+/* Tablette et ordinateur : la page prend la place disponible */
+@media (min-width: 700px) {
+  .app { max-width: 760px; padding-left: 12px; padding-right: 12px; }
+  .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) !important; }
+  .tool-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1000px) {
+  .app { max-width: 1180px; padding-left: 24px; padding-right: 24px; }
+  .game-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)) !important; gap: 16px !important; }
+  .home-search { max-width: 560px; }
+  #home-resume, #home-unsaved { max-width: 760px; }
+  #view-game .manche-screen, #view-scores, #view-outils, #view-tournoi { max-width: 980px; margin-left: auto; margin-right: auto; }
+  #history-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+  #history-list .hday, #history-list .empty { grid-column: 1 / -1; }
+  #stats-players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 36px; }
+  .home-recent { margin-right: 0; padding-right: 0; }
+  .home-recent .rcard { width: 200px; }
+}
 
 .audio-track-name {
   font-family: 'Bebas Neue', sans-serif; font-size: 16px;
@@ -959,7 +1135,7 @@ body::before {
   <!-- HEADER -->
   <header class="header">
     <div class="header-inner">
-      <div class="logo" style="display:inline-flex;flex-direction:column;align-items:center;gap:0">
+      <div class="logo" onclick="starClick()" style="display:inline-flex;flex-direction:column;align-items:center;gap:0;cursor:default;-webkit-user-select:none;user-select:none">
           <img src="https://playthaugether.github.io/Clutch/Clutch_Mot_Logo.png"
                alt="CLUTCH"
                style="height:38px;width:auto;object-fit:contain;display:block"
@@ -984,33 +1160,32 @@ body::before {
     </div>
   </header>
 
-  <!-- NAV -->
-  <nav class="nav">
-    <div class="nav-inner">
-      <button class="nav-tab active" onclick="showView('home')">
-        <span>Jouer</span>
-      </button>
-      <button class="nav-tab" onclick="showView('scores')">
-        <span>Scores</span>
-      </button>
-      <button class="nav-tab" onclick="showView('outils')">
-        <span>Outils</span>
-      </button>
-      <button class="nav-tab" onclick="showView('tournoi')">
-        <span>Tournoi</span>
-      </button>
-
-    </div>
-  </nav>
 
   <main class="main">
 
     <!-- HOME -->
     <section class="view active" id="view-home">
-      <div class="section-title">Choisir un jeu</div>
+      <h1 class="home-hello">Ce soir, on joue à quoi ?</h1>
+      <label class="home-search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="home-search" placeholder="Rechercher un jeu" aria-label="Rechercher un jeu" autocomplete="off" oninput="homeFilter()">
+      </label>
+      <div id="home-resume"></div>
+      <div id="home-unsaved"></div>
+      <div id="home-recent"></div>
+      <div class="section-title" style="margin-top:22px">Choisir un jeu</div>
       <div class="game-grid" id="game-grid"></div>
+      <div id="home-empty" class="empty" style="display:none;padding:20px">Aucun jeu ne correspond</div>
 
-      <!-- session-setup remplacé par modal-players -->
+      <div class="section-title">Ton jeu n'est pas dans la liste ?</div>
+      <button class="free-game-btn" id="gc-libre" onclick="selectGame('libre')">
+        <span class="free-game-plus">+</span>
+        <span style="flex:1">
+          <span class="free-game-title" style="display:block">Jeu libre</span>
+          <span class="free-game-sub" style="display:block">Crée ta grille de score pour n'importe quel jeu</span>
+        </span>
+        <span style="color:var(--text-3);font-size:20px">›</span>
+      </button>
     </section>
 
     <!-- GAME -->
@@ -1019,13 +1194,13 @@ body::before {
     <!-- SCORES (ex History + Stats) -->
     <section class="view" id="view-scores">
       <!-- Tabs internes -->
-      <div style="display:flex;gap:6px;margin-bottom:16px;background:var(--glass);border-radius:var(--r-lg);padding:4px">
+      <div id="scores-tabs" style="display:flex;gap:6px;margin-bottom:16px;background:var(--glass);border-radius:var(--r-lg);padding:4px">
         <button class="btn btn-primary btn-sm" id="scores-tab-history" onclick="switchScoresTab('history')"
           style="flex:1;border-radius:10px">Historique</button>
         <button class="btn btn-glass btn-sm" id="scores-tab-stats" onclick="switchScoresTab('stats')"
           style="flex:1;border-radius:10px">Stats</button>
         <button class="btn btn-glass btn-sm" id="scores-tab-tournois" onclick="switchScoresTab('tournois')"
-          style="flex:1;border-radius:10px">Tournois</button>
+          style="flex:1;border-radius:10px">Tournois terminés</button>
       </div>
 
       <!-- Historique -->
@@ -1034,9 +1209,11 @@ body::before {
           <div class="section-title" style="margin:0">Parties jouées</div>
           <button class="btn btn-glass btn-sm" onclick="openImportCode()">+ Importer un code</button>
         </div>
+        <div id="history-summary"></div>
         <input class="field" id="history-search" placeholder="Rechercher un jeu ou un joueur..."
           style="width:100%;margin-bottom:10px;font-size:13px;padding:9px 12px"
           oninput="renderHistory()">
+        <div id="history-chips"></div>
         <div id="history-list" style="display:flex;flex-direction:column;gap:8px"></div>
       </div>
 
@@ -1050,6 +1227,8 @@ body::before {
       <div id="scores-panel-stats" style="display:none">
         <div class="section-title">Statistiques</div>
         <div class="stats-grid" id="stats-grid"></div>
+        <div class="section-title">Joueurs</div>
+        <div id="stats-players" style="margin-bottom:14px"></div>
         <div class="section-title">Palmarès global</div>
         <div class="card" id="palmares" style="margin-bottom:14px"></div>
         <div class="section-title">Face-à-face</div>
@@ -1076,8 +1255,32 @@ body::before {
 
     <!-- OUTILS (ex Compteur + Dés) -->
     <section class="view" id="view-outils">
+      <div id="outils-home">
+        <h1 class="page-h1">Outils</h1>
+        <button type="button" class="tool-feat" onclick="toolFinger()">
+          <span style="position:absolute;left:16px;top:14px">
+            <span class="home-label" style="display:block;color:var(--gold)">Qui commence ?</span>
+            <span style="display:block;font-size:13px;color:rgba(255,255,255,.72);margin-top:4px">Chacun pose un doigt sur l'écran</span>
+          </span>
+          <span class="tool-ring" aria-hidden="true" style="left:12%;top:44%;border-color:#64D2FF"></span>
+          <span class="tool-ring" aria-hidden="true" style="left:66%;top:36%;border-color:#BF5AF2"></span>
+          <span class="tool-ring" aria-hidden="true" style="left:74%;top:64%;border-color:#30D158"></span>
+          <span class="tool-ring" aria-hidden="true" style="left:38%;top:50%;width:76px;height:76px;border-radius:38px;border-width:6px;border-color:var(--gold);box-shadow:0 0 0 9px rgba(255,214,10,.16),0 0 36px rgba(255,214,10,.5)"></span>
+          <span style="position:absolute;right:16px;bottom:14px;font-size:13px;font-weight:600;color:var(--gold)">Lancer ›</span>
+        </button>
+        <div class="tool-grid">
+          <button type="button" class="tool" onclick="switchOutilsTab('dice')"><span class="tool-ic" style="color:#64D2FF"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/></svg></span><span><span class="tool-n">Dés</span><span class="tool-d">D4 à D20</span></span></button>
+          <button type="button" class="tool" onclick="toolOpen('timer')"><span class="tool-ic" style="color:#FF9F0A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9"/></svg></span><span><span class="tool-n">Sablier</span><span class="tool-d">Minuteur avec alarme</span></span></button>
+          <button type="button" class="tool" onclick="switchOutilsTab('counter')"><span class="tool-ic" style="color:#30D158"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span><span class="tool-n">Compteur</span><span class="tool-d">Points libres</span></span></button>
+          <button type="button" class="tool" onclick="toolOpen('coin')"><span class="tool-ic" style="color:#BF5AF2"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg></span><span><span class="tool-n">Pile ou face</span><span class="tool-d">Pour trancher</span></span></button>
+          <button type="button" class="tool" onclick="toolOpen('teams')"><span class="tool-ic" style="color:#FF375F"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2-5 5-5s5 2 5 5M11 20c0-3 2-5 5-5s5 2 5 5"/></svg></span><span><span class="tool-n">Équipes</span><span class="tool-d">Tirage au hasard</span></span></button>
+          <button type="button" class="tool" onclick="toolOpen('pick')"><span class="tool-ic" style="color:#FFD60A"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2" fill="currentColor"/></svg></span><span><span class="tool-n">Quel jeu ?</span><span class="tool-d">Tirage au sort d'un jeu</span></span></button>
+        </div>
+      </div>
+      <button type="button" class="tool-back" id="outils-back" onclick="outilsHome()" style="display:none">‹ Outils</button>
+      <div id="outils-panel-tool" style="display:none"></div>
       <!-- Tabs internes -->
-      <div style="display:flex;gap:6px;margin-bottom:16px;background:var(--glass);border-radius:var(--r-lg);padding:4px">
+      <div style="display:none">
         <button class="btn btn-primary btn-sm" id="outils-tab-counter" onclick="switchOutilsTab('counter')"
           style="flex:1;border-radius:10px">Compteur</button>
         <button class="btn btn-glass btn-sm" id="outils-tab-dice" onclick="switchOutilsTab('dice')"
@@ -1151,6 +1354,8 @@ body::before {
   </main>
 </div>
 
+<nav class="bnav" aria-label="Navigation principale"><div class="bnav-in"><button type="button" class="bnav-tab active" data-tab="home" onclick="bnavGo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Jouer</button><button type="button" class="bnav-tab" data-tab="history" onclick="bnavGo('history')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button><button type="button" class="bnav-tab" data-tab="stats" onclick="bnavGo('stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Stats</button><button type="button" class="bnav-tab" data-tab="tournoi" onclick="bnavGo('tournoi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>Tournoi</button><button type="button" class="bnav-tab" data-tab="outils" onclick="bnavGo('outils')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Outils</button></div></nav>
+
 <!-- SHARE CARD (caché, utilisé pour la génération image) -->
 <div id="share-card" style="position:fixed;top:-9999px;left:-9999px;z-index:-1;width:400px"></div>
 
@@ -1191,7 +1396,8 @@ body::before {
             onkeydown="if(event.key==='Enter'){addModalPlayer();renderPlayerSuggestions('')}">
           <button class="btn btn-glass btn-sm" onclick="addModalPlayer();renderPlayerSuggestions('')" style="flex-shrink:0">+ Ajouter</button>
         </div>
-        <div id="player-suggestions" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div>
+        <div class="home-label" id="pm-habit-label" style="margin:14px 0 2px;display:none">Joueurs habituels</div>
+        <div id="player-suggestions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
       </div>
 
       <div style="display:flex;gap:8px;margin-bottom:10px">
@@ -1535,6 +1741,14 @@ const GAMES_DEF = {
     img:'https://cf.geekdo-images.com/saRfGEGSPFHzMtDsECf6xg__opengraph/img/HXClHNWjSWuCJLyLrXYiHJTSbEk=/fit-in/1200x630/filters:strip_icc()/pic6137663.jpg', img_banner:'' },
   dewan:         { id:'dewan', reveal:true, rules:'https://cdn.svc.asmodee.net/production-spacecowboys/uploads/2025/11/SCFC01_FR_DEWAN_RULES_20250612_compressed.pdf',         name:'Dewan',                      emoji:'', desc:'Décompte final · 4 catégories', maxPlayers: 4,
     img:'', img_banner:'' },
+  skyjo:         { id:'skyjo', reveal:false, rules:'https://cdn.shopify.com/s/files/1/0354/4137/7413/files/skyjo-regle-du-jeu.pdf', name:'Skyjo', emoji:'', desc:'Manches · fin à 100 · le moins gagne', maxPlayers: 8,
+    img:'', img_banner:'' },
+  six_qui_prend: { id:'six_qui_prend', reveal:false, rules:'https://cdn.shopify.com/s/files/1/0354/4137/7413/files/6-qui-prend-regle-de-jeu.pdf', name:'6 qui prend\u00a0!', emoji:'', desc:'Têtes de bœuf · fin à 66', maxPlayers: 10,
+    img:'', img_banner:'' },
+  yams:          { id:'yams', reveal:true, rules:'', name:'Yams', emoji:'', desc:'13 cases · bonus à 63', maxPlayers: 10,
+    img:'', img_banner:'' },
+  catan:         { id:'catan', reveal:true, rules:'https://media.play-in.com/pdf/rules_games/catan_regles_fr.pdf', name:'Catan', emoji:'', desc:'Décompte final · 10 points', maxPlayers: 4,
+    img:'', img_banner:'' },
   flip7:         { id:'flip7', reveal:false, rules:'https://media.play-in.com/pdf/rules_games/flip_7_fr.pdf',         name:'Flip 7',                     emoji:'', desc:'Stop ou encore · 200 pts', maxPlayers: 18,
     img:'https://catchupgames.com/wp-content/uploads/2022/10/vq1w6Btk.jpg', img_banner:'' },
   iaww:          { id:'iaww', reveal:true, rules:'https://trukmuchspot.fr/wp-content/uploads/2020/03/Wonderful-World-regles.pdf',          name:"It's a Wonderful World",     emoji:'', desc:'Décompte final · 4 tours', maxPlayers: 5,
@@ -1568,6 +1782,8 @@ const GAMES_DEF = {
   splendor:      { id:'splendor',     reveal:true,  rules:'https://ludovox-fr.exactdn.com/wp-content/uploads/ressources/RExSplendorFR.pdf', name:'Splendor',         emoji:'', desc:'Cartes + Nobles · 15 pts', maxPlayers: 4,
     img:'', img_banner:'' },
   sushi_go:      { id:'sushi_go',     reveal:false, rules:'https://www.cocktailgames.com/wp-content/uploads/2016/03/Sushi_go_regles_BD.pdf', name:'Sushi Go',          emoji:'', desc:'3 manches + bonus Dessert', maxPlayers: 5,
+    img:'', img_banner:'' },
+  libre:         { id:'libre',        reveal:true,  rules:'', name:'Jeu libre', emoji:'', desc:'Ta grille de score pour n\'importe quel jeu', maxPlayers: 20,
     img:'', img_banner:'' },
   cartographers: { id:'cartographers',reveal:false, rules:'https://regle.escaleajeux.fr/cargr_rg.pdf', name:'Cartographers',     emoji:'', desc:'4 saisons · objectifs + pièces − monstres', maxPlayers: 100,
     img:'', img_banner:'' },
@@ -1841,18 +2057,17 @@ document.addEventListener('visibilitychange', () => {
 // ============================================================
 function showView(name, keep) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   // Compatibilité : history et stats redirigent vers scores
   const viewName = (name === 'history' || name === 'stats') ? 'scores' : name;
   document.getElementById('view-' + viewName).classList.add('active');
-  const idx = { home:0, scores:1, outils:2, tournoi:3 }[viewName];
-  if (idx != null) document.querySelectorAll('.nav-tab')[idx].classList.add('active');
   if (name === 'history' || name === 'scores') { renderHistory(); switchScoresTab('history'); }
   if (name === 'stats')   { renderStats(); switchScoresTab('stats'); }
-  if (name === 'counter' || name === 'outils') { renderCounters(); switchOutilsTab('counter'); }
+  if (name === 'counter') { renderCounters(); switchOutilsTab('counter'); }
+  if (name === 'outils') outilsHome();
   if (name === 'dice')    { initDiceView(); switchOutilsTab('dice'); }
   if (name === 'tournoi' && !keep) tnOpenView();
   if (name === 'home')    checkRestoreSession();
+  designAfterView(name);
 }
 
 function switchScoresTab(tab) {
@@ -1871,6 +2086,7 @@ function switchScoresTab(tab) {
 }
 
 function switchOutilsTab(tab) {
+  outilsShowPanel(tab === 'dice' ? 'outils-panel-dice' : 'outils-panel-counter');
   document.getElementById('outils-panel-counter').style.display = tab === 'counter' ? '' : 'none';
   document.getElementById('outils-panel-dice').style.display    = tab === 'dice'    ? '' : 'none';
   document.getElementById('outils-tab-counter').className = 'btn btn-sm' + (tab === 'counter' ? ' btn-primary' : ' btn-glass');
@@ -1887,6 +2103,7 @@ function switchOutilsTab(tab) {
 //  GAME SELECTION
 // ============================================================
 function checkRestoreSession() {
+  homeRenderResume();
   const saved = restoreCurrentSession();
   const existing = document.getElementById('restore-banner');
   if (existing) existing.remove();
@@ -1910,7 +2127,7 @@ function checkRestoreSession() {
       onmouseout="this.style.transform='scale(1)'">
       <span style="font-size:16px">⚡</span>
       <div style="text-align:left">
-        <div style="font-size:12px;font-weight:700;color:rgba(100,210,255,1);line-height:1.2">${esc(g?.name || saved.selectedGameId)}</div>
+        <div style="font-size:12px;font-weight:700;color:rgba(100,210,255,1);line-height:1.2">${esc(saved.session.gameName || g?.name || saved.selectedGameId)}</div>
         <div style="font-size:10px;color:rgba(255,255,255,.5);line-height:1.2">Partie en cours · ${ageStr}</div>
       </div>
     </button>`;
@@ -1933,7 +2150,7 @@ function openRestoreModal() {
       <div style="text-align:center;padding:8px 0 4px">
         <div style="font-size:32px;margin-bottom:8px">⚡</div>
         <div class="modal-title" style="margin-bottom:4px">Partie en cours</div>
-        <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px">${esc(g?.name || saved.selectedGameId)}</div>
+        <div style="font-size:14px;font-weight:700;color:var(--accent);margin-bottom:4px">${esc(saved.session.gameName || g?.name || saved.selectedGameId)}</div>
         <div style="font-size:13px;color:var(--text-2);margin-bottom:20px">${esc(players)}</div>
       </div>
       <div class="modal-actions">
@@ -1968,7 +2185,6 @@ function doRestoreSession() {
 
   // Activer la vue game sans passer par showView (évite les side effects)
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   const gameView = document.getElementById('view-game');
   if (gameView) gameView.classList.add('active');
 
@@ -2014,7 +2230,8 @@ function doDiscardSession() {
 }
 
 function renderGameGrid() {
-  document.getElementById('game-grid').innerHTML = Object.values(GAMES).map(g => {
+  const order = Object.values(GAMES).filter(g => g.id !== 'libre');
+  document.getElementById('game-grid').innerHTML = order.map(g => {
     const bgStyle = safeUrl(g.img) ? `background-image:url('${esc(cssUrl(g.img))}')` : '';
     return `<div class="game-card" id="gc-${g.id}" onclick="selectGame('${g.id}')">
       <div class="game-card-bg" style="${bgStyle}"></div>
@@ -2026,6 +2243,7 @@ function renderGameGrid() {
       </div>
     </div>`;
   }).join('');
+  homeFilter();
 }
 
 function selectGame(id) {
@@ -2033,6 +2251,7 @@ function selectGame(id) {
   document.querySelectorAll('.game-card').forEach(c => c.classList.remove('selected'));
   document.getElementById('gc-' + id).classList.add('selected');
   quickPlayers = [];
+  if (id === 'libre') { openFreeGridPicker(); return; }
   openPlayersModal(id);
 }
 
@@ -2050,6 +2269,10 @@ function openPlayersModal(id) {
   sessionNameValue = '';
   document.getElementById('modal-player-input').value = '';
   renderModalPlayers();
+  if (id === 'libre' && freeGrid) {
+    document.getElementById('players-modal-title').textContent = freeGrid.name;
+    document.getElementById('players-modal-desc').textContent = 'Jeu libre · ' + freeModeLabel(freeGrid);
+  }
   document.getElementById('modal-players').classList.add('open');
   setTimeout(() => document.getElementById('modal-player-input').focus(), 200);
 }
@@ -2080,55 +2303,10 @@ function removeQuickPlayer(i) {
   renderModalPlayers();
 }
 
-function renderModalPlayers() {
-  const list = document.getElementById('players-modal-list');
-  const btn = document.getElementById('modal-start-btn');
-  if (!list) return;
-  if (!quickPlayers.length) {
-    list.innerHTML = '<div style="font-size:13px;color:var(--text-2);padding:4px 0">Ajoute au moins 2 joueurs pour lancer</div>';
-  } else {
-    list.innerHTML = quickPlayers.map((p, i) => `
-      <div style="display:flex;align-items:center;gap:8px;
-        background:${i===firstPlayerIdx?'rgba(255,214,10,.08)':'var(--glass)'};
-        border:1px solid ${i===firstPlayerIdx?'rgba(255,214,10,.35)':'var(--border)'};
-        border-radius:var(--r-lg);padding:9px 12px">
-        ${i===firstPlayerIdx?'<span style="font-size:15px">1️⃣</span>':''}
-        <span style="flex:1;font-size:14px;font-weight:${i===firstPlayerIdx?'700':'600'};
-          color:${i===firstPlayerIdx?'var(--gold)':'var(--text)'}">${esc(p.name)}</span>
-        <button onclick="removeQuickPlayer(${i})"
-          style="background:none;border:none;color:var(--text-3);font-size:16px;cursor:pointer;padding:0 4px;line-height:1">×</button>
-      </div>`).join('');
-  }
-  if (btn) btn.disabled = quickPlayers.length < 2;
-  const shuffleBtn = document.getElementById('modal-shuffle-btn');
-  if (shuffleBtn) shuffleBtn.disabled = quickPlayers.length < 2;
-}
 
 // Alias anciens noms
 function renderQuickPlayers() { renderModalPlayers(); }
 
-function renderPlayerSuggestions(query) {
-  const el = document.getElementById('player-suggestions');
-  if (!el) return;
-  // Tous les prénoms connus depuis l'historique
-  const known = [...new Set(sessions.flatMap(s => s.players?.map(p => p.name) || []))];
-  const already = quickPlayers.map(p => p.name.toLowerCase());
-  const q = (query || '').toLowerCase().trim();
-  const filtered = known
-    .filter(n => !already.includes(n.toLowerCase()))
-    .filter(n => !q || n.toLowerCase().startsWith(q))
-    .sort()
-    .slice(0, 8);
-  playerSuggestions = filtered;
-  if (!filtered.length) { el.innerHTML = ''; return; }
-  el.innerHTML = filtered.map((n, i) => `
-    <button onclick="pickSuggestion(${i});renderPlayerSuggestions('')"
-      style="padding:5px 12px;border-radius:20px;border:1px solid rgba(100,210,255,.25);
-      background:rgba(100,210,255,.08);color:var(--accent);font-size:12px;font-weight:600;
-      font-family:inherit;cursor:pointer;transition:background .15s"
-      onmouseover="this.style.background='rgba(100,210,255,.18)'"
-      onmouseout="this.style.background='rgba(100,210,255,.08)'">${n}</button>`).join('');
-}
 
 let playerSuggestions = []; // prénoms proposés actuellement (le bouton ne transporte que l'index)
 function pickSuggestion(i) {
@@ -2318,11 +2496,12 @@ let sessionNameValue = '';
 
 function startGame() {
   if (!selectedGameId || quickPlayers.length < 2) return;
+  if (selectedGameId === 'libre' && !freeGrid) { openFreeGridPicker(); return; }
   const g = GAMES[selectedGameId];
   mancheIdx = 0;
   session = {
     id: Date.now().toString(),
-    gameId: selectedGameId, gameName: g.name, gameEmoji: g.emoji,
+    gameId: selectedGameId, gameName: g.id === 'libre' ? freeGrid.name : g.name, gameEmoji: g.emoji,
     gameBanner: g.img_banner || g.img || '',
     sessionName: sessionNameValue.trim() || '',
     players: quickPlayers.map((p, i) => ({ id: i.toString(), ...p })),
@@ -2350,8 +2529,11 @@ function startGame() {
   if (g.id === 'splendor')      initSplendor();
   if (g.id === 'sushi_go')      initSushiGo();
   if (g.id === 'cartographers') initCartographers();
+  if (g.id === 'libre')         initFree();
+  if (isLowGame(g.id))          initLowGame();
+  if (g.id === 'yams')          initYams();
+  if (g.id === 'catan')         initCatan();
   showView('game');
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
   renderCurrentManche();
   requestWakeLock();
 }
@@ -3000,7 +3182,7 @@ function gameHeroHTML(gameId, subtitle, navHTML) {
       <div class="game-hero-overlay" style="${hasBanner ? 'background:linear-gradient(to bottom, rgba(0,0,0,.05) 0%, rgba(0,0,0,.55) 100%)' : ''}"></div>
       <div class="game-hero-content">
         <div class="game-hero-left">
-          <div class="game-hero-title">${esc(g?.name || '')}</div>
+          <div class="game-hero-title">${esc(gameId === 'libre' && session ? session.gameName : (g?.name || ''))}</div>
           <div class="game-hero-sub">${subtitle}</div>
           ${rulesBtn}
         </div>
@@ -4688,6 +4870,10 @@ function renderCurrentManche() {
   if (session.gameId === 'splendor')      renderSplendorScores();
   if (session.gameId === 'sushi_go')      renderSushiGoManche();
   if (session.gameId === 'cartographers') renderCartographersSaison();
+  if (session.gameId === 'libre')         renderFreeGame();
+  if (isLowGame(session.gameId))          renderLowGame();
+  if (session.gameId === 'yams')          renderYams();
+  if (session.gameId === 'catan')         renderCatan();
   saveCurrentSession();
 }
 
@@ -4784,6 +4970,10 @@ function openManchesModal() {
     });
   }
 
+  if (gameId === 'libre') html = freeManchesHTML();
+  if (isLowGame(gameId))  html = lowManchesHTML();
+  if (gameId === 'yams')  html = yamsManchesHTML();
+
   document.getElementById('modal-manches-content').innerHTML = `<div class="manches-panel">${html}</div>`;
   document.getElementById('modal-manches').classList.add('open');
 }
@@ -4798,8 +4988,14 @@ function goToManche(i) {
 //  FINISH GAME
 // ============================================================
 function finishGame(gameId) {
+  if (gameId === 'catan' && catanNeedsWinner()) { toast('Indique qui a atteint 10 points pendant son tour'); renderCatan(); return; }
   let results = [];
   const { players, data } = session;
+
+  if (gameId === 'libre') results = freeResults();
+  if (isLowGame(gameId))  results = lowResults();
+  if (gameId === 'yams')  results = yamsResults();
+  if (gameId === 'catan') results = catanResults();
 
   if (gameId === 'flip7') {
     data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
@@ -5639,13 +5835,1860 @@ function cartoUpdate(sid, pid, field, val) {
 }
 
 // ============================================================
+//  JEU LIBRE : grille de score personnalisée pour n'importe quel jeu
+// ============================================================
+// Une grille = { id, name, mode: 'final' | 'rounds', winner: 'high' | 'low', suspense,
+//   cats: [{ id, label, mult, per, tb: '' | 'high' | 'low' }]   (décompte final)
+//   target, rounds }                                             (manches)
+// Points d'une catégorie = arrondi inférieur (quantité / per) × mult
+// La grille est copiée dans la partie (session.data.grid) : l'historique, le détail
+// et les parties importées par d'autres joueurs restent lisibles même si la grille change.
+const FREE_GRIDS_KEY = 'ptg_free_grids';
+let freeGrid = null;   // grille choisie pour la prochaine partie
+let freeDraft = null;  // grille en cours d'édition
+let freeDraftIdx = -1; // index dans la liste enregistrée (-1 = nouvelle)
+
+function freeNewId(prefix) { return (prefix || 'g') + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36); }
+function freeInt(v, min, max, dflt) {
+  const n = parseInt(v);
+  return isFinite(n) ? Math.max(min, Math.min(max, n)) : dflt;
+}
+function sanitizeGrid(raw) {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const used = new Set();
+  const cats = listOf(raw.cats).slice(0, 30).map((c, i) => {
+    c = (c && typeof c === 'object') ? c : {};
+    let id = cleanId(c.id, 'c' + i);
+    while (used.has(id)) id = 'c' + i + '_' + used.size;
+    used.add(id);
+    return {
+      id,
+      label: cleanText(c.label, 40) || ('Catégorie ' + (i + 1)),
+      mult: freeInt(c.mult, -1000, 1000, 1),
+      per: freeInt(c.per, 1, 1000, 1),
+      tb: c.tb === 'high' || c.tb === 'low' ? c.tb : ''
+    };
+  });
+  return {
+    id: cleanId(raw.id, freeNewId()),
+    name: cleanText(raw.name, 40) || 'Jeu libre',
+    mode: raw.mode === 'rounds' ? 'rounds' : 'final',
+    winner: raw.winner === 'low' ? 'low' : 'high',
+    suspense: raw.suspense !== false,
+    cats,
+    target: freeInt(raw.target, 0, 100000, 0),
+    rounds: freeInt(raw.rounds, 0, 100, 0),
+    updatedAt: freeInt(raw.updatedAt, 0, 9e15, 0)
+  };
+}
+function freeGridOf(s) { return sanitizeGrid(s && s.data && s.data.grid) || sanitizeGrid({ name: s && s.gameName }); }
+function freeModeLabel(g) {
+  if (g.mode === 'rounds') {
+    const bits = ['Manches'];
+    if (g.target) bits.push('fin à ' + g.target + ' pts');
+    if (g.rounds) bits.push(g.rounds + ' manches');
+    bits.push(g.winner === 'low' ? 'le moins gagne' : 'le plus gagne');
+    return bits.join(' · ');
+  }
+  const n = g.cats.filter(c => !c.tb).length;
+  return 'Décompte final · ' + n + ' catégorie' + (n > 1 ? 's' : '') + (g.winner === 'low' ? ' · le moins gagne' : '');
+}
+
+// ---------- Grilles enregistrées (appareil + compte) ----------
+function loadFreeGrids() {
+  try {
+    const list = JSON.parse(localStorage.getItem(FREE_GRIDS_KEY) || '[]');
+    return Array.isArray(list) ? list.map(sanitizeGrid).filter(Boolean) : [];
+  } catch (e) { return []; }
+}
+function storeFreeGrids(list) { localStorage.setItem(FREE_GRIDS_KEY, JSON.stringify(list)); }
+// Au moment de la connexion : on réunit les grilles du compte et celles de l'appareil
+function syncFreeGrids() {
+  if (!currentUser) return;
+  const uid = currentUser.uid;
+  db.ref(REF + '/users/' + uid + '/free_grids').once('value').then(snap => {
+    const remote = Object.values(snap.val() || {}).map(sanitizeGrid).filter(Boolean);
+    const byId = {};
+    loadFreeGrids().concat(remote).forEach(g => { if (!byId[g.id] || g.updatedAt > byId[g.id].updatedAt) byId[g.id] = g; });
+    const merged = Object.values(byId).sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    storeFreeGrids(merged);
+    const remoteIds = new Set(remote.map(g => g.id));
+    merged.filter(g => !remoteIds.has(g.id)).forEach(g => db.ref(REF + '/users/' + uid + '/free_grids/' + g.id).set(g).catch(() => {}));
+  }).catch(err => console.error('Grilles non synchronisées', err));
+}
+// Grilles des parties de l'historique (y compris importées d'un ami) pas encore enregistrées
+function freeHistoryGrids() {
+  const saved = new Set(loadFreeGrids().map(g => g.id));
+  const seen = new Set(), out = [];
+  sessions.slice().sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt)).forEach(s => {
+    if (s.gameId !== 'libre') return;
+    const g = freeGridOf(s);
+    if (!g || saved.has(g.id) || seen.has(g.id)) return;
+    seen.add(g.id); out.push(g);
+  });
+  return out;
+}
+
+// ---------- Choix de la grille ----------
+function openFreeGridPicker() {
+  const saved = loadFreeGrids(), hist = freeHistoryGrids();
+  const row = (g, i, src) => `
+    <div class="tn-part" style="margin-bottom:6px">
+      <div style="flex:1;min-width:0">
+        <div style="font-size:14px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.name)}</div>
+        <div style="font-size:11px;color:var(--text-2);margin-top:2px">${esc(freeModeLabel(g))}</div>
+      </div>
+      ${src === 'saved' ? `<button class="btn btn-glass btn-sm" onclick="freeEditGrid(${i})">Modifier</button>` : ''}
+      <button class="btn btn-primary btn-sm" onclick="freePickGrid(${i},'${src}')">Jouer</button>
+    </div>`;
+  appModal(`
+    <div class="modal-title">Jeu libre</div>
+    <div style="font-size:13px;color:var(--text-2);line-height:1.5;margin-bottom:14px">
+      Crée la grille de score de n'importe quel jeu : catégories de fin de partie ou score par manche.
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-bottom:16px" onclick="freeNewGrid()">+ Nouvelle grille</button>
+    ${saved.length ? `<div class="section-title" style="margin-top:0">Mes grilles</div>${saved.map((g, i) => row(g, i, 'saved')).join('')}` : ''}
+    ${hist.length ? `<div class="section-title">Grilles de mes parties</div>${hist.map((g, i) => row(g, i, 'hist')).join('')}` : ''}
+    <div class="modal-actions" style="margin-top:12px">
+      <button class="btn btn-glass btn-sm" onclick="closeAppModal()">Fermer</button>
+    </div>`);
+}
+function freePickGrid(i, src) {
+  const g = (src === 'hist' ? freeHistoryGrids() : loadFreeGrids())[i];
+  if (!g) return;
+  closeAppModal();
+  freeGrid = g;
+  openPlayersModal('libre');
+}
+
+// ---------- Éditeur de grille ----------
+function freeNewGrid() {
+  freeDraftIdx = -1;
+  freeDraft = sanitizeGrid({ name: '', cats: [{ label: '' }] });
+  freeDraft.name = '';
+  freeDraft.cats[0].label = '';
+  freeOpenEditor();
+}
+function freeEditGrid(i) {
+  const g = loadFreeGrids()[i];
+  if (!g) return;
+  freeDraftIdx = i;
+  freeDraft = JSON.parse(JSON.stringify(g));
+  freeOpenEditor();
+}
+function freeOpenEditor() {
+  appModal(`<div class="modal-title">${freeDraftIdx >= 0 ? 'Modifier la grille' : 'Nouvelle grille'}</div>
+    <div id="free-editor" style="max-height:62vh;overflow-y:auto;padding-right:2px"></div>
+    <div id="free-editor-err" style="font-size:12px;color:var(--red);min-height:16px;margin-top:6px"></div>
+    <div class="modal-actions">
+      ${freeDraftIdx >= 0 ? '<button class="btn btn-danger btn-sm" onclick="freeDeleteGrid()">Supprimer</button>' : ''}
+      <button class="btn btn-glass btn-sm" onclick="openFreeGridPicker()">Retour</button>
+      <button class="btn btn-primary btn-sm" onclick="freeSaveAndPlay()">Enregistrer et jouer</button>
+    </div>`);
+  renderFreeEditor();
+}
+function freeSeg(field, val, label) {
+  const on = freeDraft[field] === val;
+  return `<button type="button" class="tn-seg${on ? ' on' : ''}" onclick="freeDraftSet('${field}','${val}',true)">${label}</button>`;
+}
+function renderFreeEditor() {
+  const el = document.getElementById('free-editor');
+  if (!el || !freeDraft) return;
+  const d = freeDraft;
+  const catRow = (c, i) => `
+    <div class="card" style="margin-bottom:8px;padding:10px 12px">
+      <div style="display:flex;gap:8px;align-items:center">
+        <input class="field" style="flex:1;font-size:13px;padding:8px 10px" maxlength="40" placeholder="Ex : Forêts, Pièces, Objectifs…"
+          value="${esc(c.label)}" oninput="freeCatSet(${i},'label',this.value)">
+        <button class="btn-circle" style="flex-shrink:0" onclick="freeCatRemove(${i})" title="Retirer">×</button>
+      </div>
+      <select class="field" style="display:block;width:100%;margin-top:8px;font-size:12px;padding:8px 10px" onchange="freeCatSet(${i},'tb',this.value,true)">
+        <option value="" ${c.tb === '' ? 'selected' : ''}>Compte dans le score</option>
+        <option value="high" ${c.tb === 'high' ? 'selected' : ''}>Départage : le plus grand gagne</option>
+        <option value="low" ${c.tb === 'low' ? 'selected' : ''}>Départage : le plus petit gagne</option>
+      </select>
+      ${c.tb ? '' : `
+      <div style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:12px;color:var(--text-2)">
+        <input class="field" type="number" inputmode="numeric" style="flex:none;width:68px;font-size:14px;padding:7px 6px;text-align:center"
+          value="${esc(c.mult)}" oninput="freeCatSet(${i},'mult',this.value)">
+        <span>point(s) par</span>
+        <input class="field" type="number" inputmode="numeric" min="1" style="flex:none;width:60px;font-size:14px;padding:7px 6px;text-align:center"
+          value="${esc(c.per)}" oninput="freeCatSet(${i},'per',this.value)">
+        <span>unité(s)</span>
+      </div>`}
+    </div>`;
+  el.innerHTML = `
+    <label class="tn-lbl" style="margin-bottom:12px">Nom du jeu
+      <input class="field" maxlength="40" placeholder="Ex : Terraforming Mars" value="${esc(d.name)}" oninput="freeDraftSet('name',this.value)">
+    </label>
+    <div class="tn-lbl-t">Type de partie</div>
+    <div class="tn-segs" style="margin-bottom:12px">${freeSeg('mode', 'final', 'Décompte final')}${freeSeg('mode', 'rounds', 'Score par manche')}</div>
+    <div class="tn-lbl-t">Qui gagne ?</div>
+    <div class="tn-segs" style="margin-bottom:14px">${freeSeg('winner', 'high', 'Le plus de points')}${freeSeg('winner', 'low', 'Le moins de points')}</div>
+    ${d.mode === 'final' ? `
+      <div class="tn-lbl-t">Catégories</div>
+      <div style="font-size:11px;color:var(--text-3);margin-bottom:8px;line-height:1.4">
+        Les joueurs saisissent des quantités, l'app calcule. Ex : « 3 points par 1 unité » = 3 points par forêt,
+        « 1 point par 3 unités » = 1 point pour 3 pièces, « -1 point par 1 unité » = pénalité.
+      </div>
+      ${d.cats.map(catRow).join('')}
+      <button class="btn btn-glass btn-full" style="margin-bottom:12px" onclick="freeCatAdd()">+ Ajouter une catégorie</button>
+      <label style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);cursor:pointer">
+        <input type="checkbox" ${d.suspense ? 'checked' : ''} onchange="freeDraftSet('suspense',this.checked)">
+        Suspense : totaux cachés jusqu'au podium
+      </label>` : `
+      <label class="tn-lbl" style="margin-bottom:10px">Score qui termine la partie <span style="font-weight:400;opacity:.8">0 = pas de limite</span>
+        <input class="field" type="number" inputmode="numeric" min="0" value="${esc(d.target)}" oninput="freeDraftSet('target',this.value)">
+      </label>
+      <label class="tn-lbl">Nombre de manches <span style="font-weight:400;opacity:.8">0 = libre</span>
+        <input class="field" type="number" inputmode="numeric" min="0" max="100" value="${esc(d.rounds)}" oninput="freeDraftSet('rounds',this.value)">
+      </label>
+      <div style="font-size:11px;color:var(--text-3);margin-top:8px;line-height:1.4">
+        Ex : Skyjo = fin à 100, le moins gagne. Les scores négatifs se saisissent avec le bouton ±.
+      </div>`}`;
+}
+function freeDraftSet(field, value, rerender) {
+  if (!freeDraft) return;
+  if (field === 'target') freeDraft.target = freeInt(value, 0, 100000, 0);
+  else if (field === 'rounds') freeDraft.rounds = freeInt(value, 0, 100, 0);
+  else if (field === 'suspense') freeDraft.suspense = !!value;
+  else if (field === 'name') freeDraft.name = String(value).slice(0, 40);
+  else if (field === 'mode') freeDraft.mode = value === 'rounds' ? 'rounds' : 'final';
+  else if (field === 'winner') freeDraft.winner = value === 'low' ? 'low' : 'high';
+  if (rerender) renderFreeEditor();
+}
+function freeCatSet(i, field, value, rerender) {
+  const c = freeDraft && freeDraft.cats[i];
+  if (!c) return;
+  if (field === 'label') c.label = String(value).slice(0, 40);
+  else if (field === 'mult') c.mult = freeInt(value, -1000, 1000, 0);
+  else if (field === 'per') c.per = freeInt(value, 1, 1000, 1);
+  else if (field === 'tb') c.tb = value === 'high' || value === 'low' ? value : '';
+  if (rerender) renderFreeEditor();
+}
+function freeCatAdd() {
+  if (freeDraft.cats.length >= 30) { toast('30 catégories maximum'); return; }
+  freeDraft.cats.push({ id: freeNewId('c'), label: '', mult: 1, per: 1, tb: '' });
+  renderFreeEditor();
+  const inputs = document.querySelectorAll('#free-editor input[maxlength="40"]');
+  if (inputs.length) inputs[inputs.length - 1].focus();
+}
+function freeCatRemove(i) {
+  freeDraft.cats.splice(i, 1);
+  renderFreeEditor();
+}
+function freeSaveAndPlay() {
+  const err = document.getElementById('free-editor-err');
+  const d = freeDraft;
+  if (!cleanText(d.name, 40)) { if (err) err.textContent = 'Donne un nom au jeu'; return; }
+  if (d.mode === 'final') {
+    d.cats = d.cats.filter(c => cleanText(c.label, 40));
+    if (!d.cats.some(c => !c.tb)) { renderFreeEditor(); if (err) err.textContent = 'Ajoute au moins une catégorie qui compte dans le score'; return; }
+  }
+  d.updatedAt = Date.now();
+  const g = sanitizeGrid(d);
+  const list = loadFreeGrids();
+  if (freeDraftIdx >= 0 && list[freeDraftIdx]) list[freeDraftIdx] = g; else list.push(g);
+  list.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+  storeFreeGrids(list);
+  if (currentUser) db.ref(REF + '/users/' + currentUser.uid + '/free_grids/' + g.id).set(g).catch(e => console.error('Grille non synchronisée', e));
+  freeDraft = null;
+  closeAppModal();
+  freeGrid = g;
+  openPlayersModal('libre');
+}
+function freeDeleteGrid() {
+  const list = loadFreeGrids();
+  const g = list[freeDraftIdx];
+  if (!g || !confirm('Supprimer la grille « ' + g.name + ' » ? Les parties déjà jouées ne sont pas touchées.')) return;
+  list.splice(freeDraftIdx, 1);
+  storeFreeGrids(list);
+  if (currentUser) db.ref(REF + '/users/' + currentUser.uid + '/free_grids/' + g.id).remove().catch(() => {});
+  freeDraft = null;
+  openFreeGridPicker();
+}
+
+// ---------- Partie ----------
+function initFree() {
+  if (session.data.grid) return; // restauration
+  const g = freeGrid;
+  session.data = { grid: g };
+  if (g.mode === 'final') session.data.scores = Object.fromEntries(session.players.map(p => [p.id, {}]));
+  else session.data.manches = [{ scores: {} }];
+}
+function freePts(cat, qty) { return cat.tb ? 0 : Math.floor((parseInt(qty) || 0) / cat.per) * cat.mult; }
+function freeTotals(s) {
+  const g = freeGridOf(s), out = {};
+  (s.players || []).forEach(p => {
+    if (g.mode === 'final') {
+      const d = (s.data && s.data.scores && s.data.scores[p.id]) || {};
+      out[p.id] = g.cats.reduce((sum, c) => sum + freePts(c, d[c.id]), 0);
+    } else {
+      out[p.id] = listOf(s.data && s.data.manches).reduce((sum, m) => sum + (parseInt(m && m.scores && m.scores[p.id]) || 0), 0);
+    }
+  });
+  return out;
+}
+// Partie à manches terminée : score cible atteint, ou dernière manche prévue jouée
+function freeEnded() {
+  const g = freeGridOf(session);
+  if (g.mode !== 'rounds') return false;
+  const tots = freeTotals(session);
+  if (g.target && session.players.some(p => tots[p.id] >= g.target)) return true;
+  return !!(g.rounds && session.data.manches.length >= g.rounds && mancheIdx === session.data.manches.length - 1);
+}
+function renderFreeGame() {
+  if (freeGridOf(session).mode === 'rounds') renderFreeRounds(); else renderFreeFinal();
+}
+function renderFreeFinal() {
+  const { players, data } = session;
+  const g = freeGridOf(session);
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('libre', g.suspense ? 'Saisis les quantités · totaux au podium' : 'Saisis les quantités · les points sont calculés',
+        '<button class="btn btn-primary btn-sm" onclick="finishGame(\'libre\')">Résultats →</button>')}
+      <div style="display:flex;margin:0 0 4px">
+        <div style="flex:1"></div>
+        <div style="display:flex;gap:6px">
+          ${players.map(p => `<div style="width:72px;text-align:center;font-size:11px;color:var(--text-2);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</div>`).join('')}
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:10px">
+        ${g.cats.map(c => `
+          <div class="agr-row">
+            <div class="agr-label">
+              <div class="agr-label-text">${esc(c.label)}</div>
+              <div class="agr-label-hint">${c.tb ? 'Départage · le plus ' + (c.tb === 'high' ? 'grand' : 'petit') + ' gagne' : c.mult + ' pt' + (Math.abs(c.mult) > 1 ? 's' : '') + ' par ' + (c.per > 1 ? c.per : 'unité')}</div>
+            </div>
+            <div style="display:flex;gap:6px">
+              ${players.map(p => `<div style="width:72px">
+                <input type="text" inputmode="numeric" class="agr-field${c.mult < 0 && !c.tb ? ' neg' : ''}" style="width:100%" placeholder="—"
+                  value="${esc((data.scores[p.id] || {})[c.id] || '')}" oninput="freeQtyInput('${p.id}','${c.id}',this.value)">
+              </div>`).join('')}
+            </div>
+          </div>`).join('')}
+      </div>
+      ${g.suspense ? '' : `
+      <div class="card score-total-live" style="background:var(--glass-md)">
+        <div style="display:flex;align-items:center;gap:6px">
+          <div style="flex:1;font-size:14px;font-weight:700;color:var(--accent)">Total</div>
+          <div style="display:flex;gap:6px">
+            ${players.map(p => `<div style="width:72px;text-align:center"><div style="font-size:22px;font-weight:700;color:var(--text)" id="free-tot-${p.id}">0</div></div>`).join('')}
+          </div>
+        </div>
+      </div>`}
+      <div class="manche-footer">
+        <button class="btn btn-primary btn-full" onclick="finishGame('libre')">Voir les résultats</button>
+      </div>
+    </div>`;
+  freeUpdateTotals();
+}
+function freeQtyInput(pid, cid, val) {
+  const scores = session.data.scores;
+  if (!scores[pid]) scores[pid] = {};
+  scores[pid][cid] = Math.max(0, parseInt(val) || 0);
+  freeUpdateTotals();
+  saveCurrentSessionDebounced();
+}
+function freeUpdateTotals() {
+  const tots = freeTotals(session);
+  session.players.forEach(p => {
+    const el = document.getElementById('free-tot-' + p.id);
+    if (el) el.textContent = tots[p.id];
+  });
+}
+function renderFreeRounds() {
+  const { players, data } = session;
+  const g = freeGridOf(session);
+  if (!data.manches.length) data.manches.push({ scores: {} });
+  if (mancheIdx > data.manches.length - 1) mancheIdx = data.manches.length - 1;
+  const m = data.manches[mancheIdx];
+  if (!m.scores) m.scores = {};
+  const tots = freeTotals(session);
+  const reached = g.target ? players.filter(p => tots[p.id] >= g.target) : [];
+  const ended = freeEnded();
+  const best = g.winner === 'low' ? Math.min(...players.map(p => tots[p.id])) : Math.max(...players.map(p => tots[p.id]));
+  const sub = [g.target ? 'Fin à ' + g.target + ' pts' : '', g.rounds ? g.rounds + ' manches' : '', g.winner === 'low' ? 'le moins gagne' : 'le plus gagne'].filter(Boolean).join(' · ');
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('libre', sub,
+        '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>' +
+        '<button class="game-hero-btn" onclick="prevManche()"' + (mancheIdx === 0 ? ' disabled' : '') + '>‹</button>' +
+        '<span class="game-hero-num">' + (mancheIdx + 1) + '/' + (g.rounds || data.manches.length) + '</span>' +
+        '<button class="game-hero-btn" onclick="freeNextRound()"' + (ended ? ' disabled' : '') + '>›</button>')}
+      ${reached.length ? `<div class="end-alert"><strong>${esc(reached.map(p => p.name).join(' & '))}</strong> ${reached.length > 1 ? 'ont' : 'a'} atteint ${g.target} points : fin de la partie !</div>` : ''}
+      ${players.map(p => {
+        const v = parseInt(m.scores[p.id]) || 0;
+        const isBest = tots[p.id] === best && data.manches.some(x => x.scores && x.scores[p.id]);
+        return `<div class="player-card-a${isBest ? ' leader' : ''}">
+          <div class="pca-header">
+            <span class="pca-name">${esc(p.name)}</span>
+            <span class="pca-total${isBest ? ' leader' : ''}">Total : ${tots[p.id]} pts</span>
+          </div>
+          <div class="pca-controls">
+            <button class="btn-circle" onclick="freeRoundStep('${p.id}',-1)">−</button>
+            <input type="text" inputmode="numeric" class="score-input" id="free-inp-${p.id}" value="${esc(m.scores[p.id] === undefined ? '' : v)}" placeholder="0"
+              oninput="freeRoundInput('${p.id}',this.value)" onblur="safeRerender(event, renderFreeRounds)">
+            <button class="btn-circle" onclick="freeRoundStep('${p.id}',1)">+</button>
+            <button class="btn-circle" onclick="freeRoundNeg('${p.id}')" title="Changer le signe">±</button>
+          </div>
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        ${ended
+          ? `<button class="btn btn-primary btn-full" onclick="finishGame('libre')">Voir les résultats</button>`
+          : `<button class="btn btn-glass" style="flex:1" onclick="finishGame('libre')">Terminer</button>
+             <button class="btn btn-primary" style="flex:2" onclick="freeNextRound()">Manche suivante →</button>`}
+      </div>
+    </div>`;
+}
+function freeRoundInput(pid, val) {
+  const m = session.data.manches[mancheIdx];
+  const t = String(val).trim();
+  if (t === '' || t === '-') delete m.scores[pid];
+  else m.scores[pid] = Math.max(-100000, Math.min(100000, parseInt(t) || 0));
+  saveCurrentSessionDebounced();
+}
+function freeRoundStep(pid, d) {
+  const m = session.data.manches[mancheIdx];
+  m.scores[pid] = (parseInt(m.scores[pid]) || 0) + d;
+  renderFreeRounds();
+}
+function freeRoundNeg(pid) {
+  const m = session.data.manches[mancheIdx];
+  m.scores[pid] = -(parseInt(m.scores[pid]) || 0);
+  renderFreeRounds();
+}
+function freeNextRound() {
+  const g = freeGridOf(session), data = session.data;
+  if (freeEnded()) { renderFreeRounds(); return; }
+  if (mancheIdx < data.manches.length - 1) mancheIdx++;
+  else if (!g.rounds || data.manches.length < g.rounds) { data.manches.push({ scores: {} }); mancheIdx = data.manches.length - 1; }
+  renderFreeRounds();
+  saveCurrentSessionDebounced();
+}
+function freeResults() {
+  const g = freeGridOf(session);
+  const tots = freeTotals(session);
+  const tbs = g.mode === 'final' ? g.cats.filter(c => c.tb) : [];
+  return session.players.map(p => {
+    const d = (session.data.scores && session.data.scores[p.id]) || {};
+    return { ...p, total: tots[p.id], _tb: tbs.map(c => (parseInt(d[c.id]) || 0) * (c.tb === 'high' ? 1 : -1)) };
+  }).sort((a, b) => {
+    const diff = g.winner === 'low' ? a.total - b.total : b.total - a.total;
+    if (diff) return diff;
+    for (let i = 0; i < tbs.length; i++) { if (b._tb[i] !== a._tb[i]) return b._tb[i] - a._tb[i]; }
+    return 0;
+  });
+}
+
+// ---------- Historique, détail, carte de partage, manches ----------
+function freeRows(s, pid) {
+  const g = freeGridOf(s);
+  if (g.mode === 'rounds') {
+    return listOf(s.data && s.data.manches).map((m, i) => ({ label: 'Manche ' + (i + 1), pts: parseInt(m && m.scores && m.scores[pid]) || 0 }));
+  }
+  const d = (s.data && s.data.scores && s.data.scores[pid]) || {};
+  return g.cats.filter(c => parseInt(d[c.id])).map(c => ({
+    label: c.label, qty: parseInt(d[c.id]) || 0, pts: c.tb ? null : freePts(c, d[c.id])
+  }));
+}
+function freeDetailHTML(s, pid) {
+  return freeRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}${r.pts === null ? ' <span style="color:var(--text-3);font-size:10px">(départage)</span>' : ''}</span>
+      ${r.qty !== undefined ? `<span style="font-weight:600;font-size:13px">${esc(r.qty)}</span>` : ''}
+      ${r.pts !== null ? `<span style="color:${r.pts < 0 ? 'var(--red)' : 'var(--accent)'};font-weight:700;font-size:11px;margin-left:6px">${r.pts >= 0 ? '+' : ''}${esc(r.pts)} pts</span>` : ''}
+    </div>`).join('');
+}
+function freeManchesHTML() {
+  const { players, data } = session;
+  const tots = freeTotals(session);
+  let html = '';
+  data.manches.forEach((m, mi) => {
+    html += `<div class="manche-summary" onclick="goToManche(${mi});closeModal('modal-manches')">
+      <div class="manche-summary-num">Manche ${mi + 1}</div>
+      <div class="manche-summary-scores">${players.map(p => `${esc(p.name)}: ${parseInt(m.scores && m.scores[p.id]) || 0}`).join(' · ')}</div>
+      <span style="color:var(--text-3)">›</span>
+    </div>`;
+  });
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+    <strong style="color:var(--text)">Totaux</strong><br>
+    ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} pts</strong>`).join(' · ')}
+  </div>`;
+  return html;
+}
+
+// ============================================================
+//  SKYJO et 6 QUI PREND! : manches, le plus petit total gagne
+// ============================================================
+// Skyjo : fin dès qu'un joueur atteint 100 points. Le joueur qui a terminé la manche voit son score
+// de manche doublé s'il n'a pas strictement le plus petit score ET si ce score est positif.
+// 6 qui prend! : on note les têtes de bœuf ramassées ; fin dès qu'un joueur atteint 66 têtes.
+const LOW_GAMES = {
+  skyjo:         { target: 100, warn: 80, unit: 'pts',   unitOne: 'pt',   negatives: true,  closer: true  },
+  six_qui_prend: { target: 66,  warn: 50, unit: 'têtes', unitOne: 'tête', negatives: false, closer: false }
+};
+function isLowGame(gid) { return !!LOW_GAMES[gid]; }
+function lowWinsSession(s) { return isLowGame(s.gameId) || (s.gameId === 'libre' && freeGridOf(s).winner === 'low'); }
+function lowUnit(gid, n) { const c = LOW_GAMES[gid]; return Math.abs(n) > 1 ? c.unit : c.unitOne; }
+
+function initLowGame() {
+  if (session.data.manches) return; // restauration
+  session.data = { manches: [{ scores: {}, closer: null }] };
+}
+// Score compté pour un joueur dans une manche (avec le doublement Skyjo)
+function lowRoundPts(gid, players, m, pid) {
+  const raw = parseInt(m && m.scores && m.scores[pid]) || 0;
+  if (!LOW_GAMES[gid].closer || !m || m.closer !== pid || raw <= 0) return raw;
+  if (players.some(p => m.scores[p.id] === undefined || m.scores[p.id] === null)) return raw; // manche pas encore complète
+  const othersMin = Math.min(...players.filter(p => p.id !== pid).map(p => parseInt(m.scores && m.scores[p.id]) || 0));
+  return othersMin <= raw ? raw * 2 : raw; // pas strictement le plus petit : doublé
+}
+function lowDoubled(gid, players, m, pid) {
+  return lowRoundPts(gid, players, m, pid) !== (parseInt(m && m.scores && m.scores[pid]) || 0);
+}
+function lowTotals(s) {
+  const out = {};
+  (s.players || []).forEach(p => {
+    out[p.id] = listOf(s.data && s.data.manches).reduce((sum, m) => sum + lowRoundPts(s.gameId, s.players, m, p.id), 0);
+  });
+  return out;
+}
+function lowEnded() {
+  const c = LOW_GAMES[session.gameId], tots = lowTotals(session);
+  return session.players.some(p => tots[p.id] >= c.target);
+}
+function renderLowGame() {
+  const gid = session.gameId, c = LOW_GAMES[gid];
+  const { players, data } = session;
+  if (!data.manches.length) data.manches.push({ scores: {}, closer: null });
+  if (mancheIdx > data.manches.length - 1) mancheIdx = data.manches.length - 1;
+  const m = data.manches[mancheIdx];
+  if (!m.scores) m.scores = {};
+  const tots = lowTotals(session);
+  const ended = lowEnded();
+  const reached = players.filter(p => tots[p.id] >= c.target);
+  const played = data.manches.some(x => x.scores && Object.keys(x.scores).length);
+  const best = Math.min(...players.map(p => tots[p.id]));
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML(gid, 'Fin à ' + c.target + ' ' + c.unit + ' · le moins gagne',
+        '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>' +
+        '<button class="game-hero-btn" onclick="prevManche()"' + (mancheIdx === 0 ? ' disabled' : '') + '>‹</button>' +
+        '<span class="game-hero-num">' + (mancheIdx + 1) + '/' + data.manches.length + '</span>' +
+        '<button class="game-hero-btn" onclick="lowNextRound()">›</button>')}
+      ${reached.length ? `<div class="end-alert"><strong>${esc(reached.map(p => p.name).join(' & '))}</strong> ${reached.length > 1 ? 'ont' : 'a'} atteint ${c.target} ${c.unit} : fin de la partie !</div>` : ''}
+      ${c.closer ? `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:8px">Qui a terminé la manche ?</div>
+        <div class="tn-segs">${players.map(p => `<button type="button" class="tn-seg${m.closer === p.id ? ' on' : ''}" style="min-width:0" onclick="lowSetCloser('${p.id}')">${esc(p.name)}</button>`).join('')}</div>
+      </div>` : ''}
+      ${players.map(p => {
+        const has = m.scores[p.id] !== undefined;
+        const v = parseInt(m.scores[p.id]) || 0;
+        const counted = lowRoundPts(gid, players, m, p.id);
+        const doubled = lowDoubled(gid, players, m, p.id);
+        const t = tots[p.id];
+        const isBest = played && t === best;
+        const danger = t >= c.warn && t < c.target;
+        const out = t >= c.target;
+        const cls = out ? ' danger-zone' : danger ? ' danger-zone' : isBest ? ' leader' : '';
+        const col = out ? 'var(--red)' : danger ? 'var(--gold)' : isBest ? 'var(--green)' : 'var(--text-2)';
+        return `<div class="player-card-a${cls}">
+          <div class="pca-header">
+            <span class="pca-name">${esc(p.name)}${c.closer && m.closer === p.id ? ' <span style="font-size:11px;color:var(--accent);font-weight:500">a terminé</span>' : ''}</span>
+            <span class="pca-total" style="color:${col}">Total : ${t} ${lowUnit(gid, t)}</span>
+          </div>
+          <div class="pca-controls">
+            <button class="btn-circle" onclick="lowStep('${p.id}',-1)">−</button>
+            <input type="text" inputmode="numeric" class="score-input" id="low-inp-${p.id}" placeholder="0" value="${has ? esc(v) : ''}"
+              oninput="lowInput('${p.id}',this.value)" onblur="safeRerender(event, renderLowGame)">
+            <button class="btn-circle" onclick="lowStep('${p.id}',1)">+</button>
+            ${c.negatives ? `<button class="btn-circle" onclick="lowNeg('${p.id}')" title="Changer le signe">±</button>` : ''}
+          </div>
+          ${doubled ? `<div style="font-size:12px;color:var(--gold);margin-top:8px">Pas le plus petit score : ${v} → ${counted} (doublé)</div>` : ''}
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        ${ended
+          ? `<button class="btn btn-primary btn-full" onclick="finishGame('${gid}')">Voir les résultats</button>`
+          : `<button class="btn btn-glass" style="flex:1" onclick="finishGame('${gid}')">Terminer</button>
+             <button class="btn btn-primary" style="flex:2" onclick="lowNextRound()">Manche suivante →</button>`}
+      </div>
+    </div>`;
+}
+function lowInput(pid, val) {
+  const c = LOW_GAMES[session.gameId], m = session.data.manches[mancheIdx];
+  const t = String(val).trim();
+  if (t === '' || t === '-') delete m.scores[pid];
+  else {
+    let n = parseInt(t) || 0;
+    if (!c.negatives) n = Math.max(0, n);
+    m.scores[pid] = Math.max(-1000, Math.min(1000, n));
+  }
+  saveCurrentSessionDebounced();
+}
+function lowStep(pid, d) {
+  const c = LOW_GAMES[session.gameId], m = session.data.manches[mancheIdx];
+  let n = (parseInt(m.scores[pid]) || 0) + d;
+  if (!c.negatives) n = Math.max(0, n);
+  m.scores[pid] = n;
+  renderLowGame();
+  saveCurrentSessionDebounced();
+}
+function lowNeg(pid) {
+  const m = session.data.manches[mancheIdx];
+  m.scores[pid] = -(parseInt(m.scores[pid]) || 0);
+  renderLowGame();
+  saveCurrentSessionDebounced();
+}
+function lowSetCloser(pid) {
+  const m = session.data.manches[mancheIdx];
+  m.closer = m.closer === pid ? null : pid;
+  renderLowGame();
+  saveCurrentSessionDebounced();
+}
+function lowNextRound() {
+  const data = session.data;
+  if (mancheIdx < data.manches.length - 1) { mancheIdx++; renderLowGame(); return; }
+  if (lowEnded()) { renderLowGame(); return; }
+  const m = data.manches[mancheIdx];
+  if (LOW_GAMES[session.gameId].closer && !m.closer && Object.keys(m.scores || {}).length) {
+    toast('Indique qui a terminé la manche'); return;
+  }
+  data.manches.push({ scores: {}, closer: null });
+  mancheIdx = data.manches.length - 1;
+  renderLowGame();
+  saveCurrentSessionDebounced();
+}
+function lowResults() {
+  const tots = lowTotals(session);
+  return session.players.map(p => ({ ...p, total: tots[p.id] })).sort((a, b) => a.total - b.total);
+}
+function lowRows(s, pid) {
+  const gid = s.gameId;
+  return listOf(s.data && s.data.manches).map((m, i) => {
+    const raw = parseInt(m && m.scores && m.scores[pid]) || 0;
+    const pts = lowRoundPts(gid, s.players || [], m, pid);
+    const tags = [];
+    if (LOW_GAMES[gid].closer && m && m.closer === pid) tags.push('a terminé');
+    if (pts !== raw) tags.push('doublé');
+    return { label: 'Manche ' + (i + 1) + (tags.length ? ' · ' + tags.join(', ') : ''), raw, pts };
+  });
+}
+function lowDetailHTML(s, pid) {
+  const gid = s.gameId;
+  return lowRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      ${r.pts !== r.raw ? `<span style="color:var(--text-3);font-size:11px;margin-right:6px">${esc(r.raw)} →</span>` : ''}
+      <span style="color:var(--accent);font-weight:700;font-size:12px">${esc(r.pts)} ${lowUnit(gid, r.pts)}</span>
+    </div>`).join('');
+}
+function lowManchesHTML() {
+  const { players, data, gameId } = session;
+  const tots = lowTotals(session);
+  let html = '';
+  data.manches.forEach((m, mi) => {
+    html += `<div class="manche-summary" onclick="goToManche(${mi});closeModal('modal-manches')">
+      <div class="manche-summary-num">Manche ${mi + 1}</div>
+      <div class="manche-summary-scores">${players.map(p => `${esc(p.name)}: ${lowRoundPts(gameId, players, m, p.id)}${lowDoubled(gameId, players, m, p.id) ? ' (doublé)' : ''}`).join(' · ')}</div>
+      <span style="color:var(--text-3)">›</span>
+    </div>`;
+  });
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+    <strong style="color:var(--text)">Totaux</strong><br>
+    ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} ${lowUnit(gameId, tots[p.id])}</strong>`).join(' · ')}
+  </div>`;
+  return html;
+}
+
+// ============================================================
+//  YAMS (grille standard, 13 cases)
+// ============================================================
+// Partie haute : on saisit le nombre de dés, points = nombre × valeur. Bonus +35 si la partie haute fait 63 ou plus.
+// Brelan, carré, chance : total des 5 dés. Full 25, petite suite 30, grande suite 40, Yams 50. Une case barrée vaut 0.
+const YAMS_UP = [1, 2, 3, 4, 5, 6].map(v => ({ id: 'y' + v, label: 'Les ' + v, face: v }));
+const YAMS_LOW = [
+  { id: 'brelan', label: 'Brelan',       kind: 'sum', hint: '3 dés identiques · total des 5 dés' },
+  { id: 'carre',  label: 'Carré',        kind: 'sum', hint: '4 dés identiques · total des 5 dés' },
+  { id: 'full',   label: 'Full',         kind: 'fix', pts: 25, hint: '3 dés identiques + 2 dés identiques' },
+  { id: 'ps',     label: 'Petite suite', kind: 'fix', pts: 30, hint: '4 dés qui se suivent' },
+  { id: 'gs',     label: 'Grande suite', kind: 'fix', pts: 40, hint: '5 dés qui se suivent' },
+  { id: 'yams',   label: 'Yams',         kind: 'fix', pts: 50, hint: '5 dés identiques' },
+  { id: 'chance', label: 'Chance',       kind: 'sum', hint: 'Total des 5 dés', noBar: true }
+];
+const YAMS_BOXES = YAMS_UP.length + YAMS_LOW.length; // 13
+let yamsPid = null; // joueur dont la feuille est affichée
+
+function yamsSheet(s, pid) {
+  const all = s && s.data && s.data.sheets;
+  const d = all && all[pid];
+  return (d && typeof d === 'object') ? d : {};
+}
+function yamsHas(d, id) { return typeof d[id] === 'number' && isFinite(d[id]); }
+function yamsPts(d, id) {
+  if (!yamsHas(d, id)) return 0;
+  const up = YAMS_UP.find(b => b.id === id);
+  return up ? d[id] * up.face : d[id];
+}
+function yamsUpper(d) { return YAMS_UP.reduce((t, b) => t + yamsPts(d, b.id), 0); }
+function yamsBonus(d) { return yamsUpper(d) >= 63 ? 35 : 0; }
+function yamsTotal(d) { return yamsUpper(d) + yamsBonus(d) + YAMS_LOW.reduce((t, b) => t + yamsPts(d, b.id), 0); }
+function yamsFilled(d) { return YAMS_UP.concat(YAMS_LOW).filter(b => yamsHas(d, b.id)).length; }
+function yamsEnded() { return session.players.every(p => yamsFilled(yamsSheet(session, p.id)) === YAMS_BOXES); }
+
+function initYams() {
+  yamsPid = null;
+  if (!session.data || typeof session.data !== 'object') session.data = {};
+  if (!session.data.sheets) session.data.sheets = {};
+}
+function yamsSet(pid, id, v) {
+  const all = session.data.sheets || (session.data.sheets = {});
+  const d = all[pid] || (all[pid] = {});
+  if (v === null) delete d[id]; else d[id] = v;
+  saveCurrentSessionDebounced();
+}
+function yamsValid(id, n) {
+  if (!Number.isInteger(n)) return false;
+  if (YAMS_UP.some(b => b.id === id)) return n >= 0 && n <= 5;
+  const b = YAMS_LOW.find(x => x.id === id);
+  if (!b || b.kind !== 'sum') return false;
+  return (n === 0 && !b.noBar) || (n >= 5 && n <= 30);
+}
+function yamsRule(id) {
+  if (YAMS_UP.some(b => b.id === id)) return 'De 0 à 5 dés (0 = case barrée)';
+  const b = YAMS_LOW.find(x => x.id === id);
+  return b.noBar ? 'Chance : total des 5 dés, de 5 à 30' : b.label + ' : total des 5 dés, de 5 à 30 (0 = case barrée)';
+}
+function yamsPtsLabel(d, id) {
+  if (!yamsHas(d, id)) return '—';
+  const p = yamsPts(d, id);
+  return p === 0 ? 'barré' : '+' + p;
+}
+function yamsInput(pid, id, val) {
+  const t = String(val).trim();
+  const el = document.getElementById('yams-' + id);
+  if (t === '') { yamsSet(pid, id, null); if (el) el.classList.remove('neg'); yamsLive(pid); return; }
+  const n = /^\d{1,3}$/.test(t) ? parseInt(t, 10) : NaN;
+  const ok = yamsValid(id, n);
+  if (el) el.classList.toggle('neg', !ok);
+  yamsSet(pid, id, ok ? n : null);
+  yamsLive(pid);
+}
+function yamsBlur(event, id) {
+  const el = document.getElementById('yams-' + id);
+  if (el && el.classList.contains('neg')) toast(yamsRule(id));
+  safeRerender(event, renderYams);
+}
+function yamsStep(pid, id, delta) {
+  const d = yamsSheet(session, pid);
+  let n = yamsHas(d, id) ? d[id] + delta : (delta > 0 ? 1 : 0);
+  n = Math.max(0, Math.min(5, n));
+  yamsSet(pid, id, n);
+  renderYams();
+}
+function yamsFix(pid, id, success) {
+  const b = YAMS_LOW.find(x => x.id === id);
+  if (!b || b.kind !== 'fix') return;
+  const d = yamsSheet(session, pid), target = success ? b.pts : 0;
+  yamsSet(pid, id, yamsHas(d, id) && d[id] === target ? null : target);
+  renderYams();
+}
+// Mise à jour sans re-rendu (garde le clavier ouvert pendant la saisie)
+function yamsLive(pid) {
+  const d = yamsSheet(session, pid);
+  YAMS_UP.concat(YAMS_LOW).forEach(b => { const e = document.getElementById('yams-pts-' + b.id); if (e) e.textContent = yamsPtsLabel(d, b.id); });
+  const up = yamsUpper(d);
+  const set = (id, txt) => { const e = document.getElementById(id); if (e) e.textContent = txt; };
+  set('yams-up', up + ' / 63');
+  set('yams-bonus', up >= 63 ? '+35' : 'il manque ' + (63 - up));
+  set('yams-total', yamsTotal(d));
+  set('yams-pill-' + pid, yamsTotal(d));
+  set('yams-count-' + pid, yamsFilled(d) + '/' + YAMS_BOXES);
+}
+function yamsPick(pid) {
+  yamsPid = pid;
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  renderYams();
+}
+function yamsNext() {
+  const ps = session.players, i = ps.findIndex(p => p.id === yamsPid);
+  for (let k = 1; k <= ps.length; k++) {
+    const p = ps[(i + k) % ps.length];
+    if (yamsFilled(yamsSheet(session, p.id)) < YAMS_BOXES) { yamsPick(p.id); return; }
+  }
+  renderYams();
+}
+function renderYams() {
+  const { players } = session;
+  if (!session.data.sheets) session.data.sheets = {};
+  if (!players.some(p => p.id === yamsPid)) {
+    yamsPid = (players.find(p => yamsFilled(yamsSheet(session, p.id)) < YAMS_BOXES) || players[0]).id;
+  }
+  const pid = yamsPid, cur = players.find(p => p.id === pid);
+  const d = yamsSheet(session, pid);
+  const ended = yamsEnded();
+  const totals = players.map(p => yamsTotal(yamsSheet(session, p.id)));
+  const best = Math.max(...totals);
+  const up = yamsUpper(d);
+  const field = (id, ph) => `<input type="text" inputmode="numeric" class="agr-field" id="yams-${id}" style="width:56px"
+      value="${yamsHas(d, id) ? esc(d[id]) : ''}" placeholder="${ph}"
+      oninput="yamsInput('${pid}','${id}',this.value)" onblur="yamsBlur(event,'${id}')">`;
+  const pts = id => `<div id="yams-pts-${id}" style="width:50px;text-align:right;font-size:12px;font-weight:700;color:${yamsHas(d, id) && yamsPts(d, id) > 0 ? 'var(--green)' : 'var(--text-3)'}">${yamsPtsLabel(d, id)}</div>`;
+  const label = (txt, hint) => `<div class="agr-label"><div class="agr-label-text">${txt}</div><div class="agr-label-hint">${hint}</div></div>`;
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('yams', '13 cases · bonus +35 à 63', '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>')}
+      <div class="tn-segs" style="margin-bottom:12px">${players.map((p, i) => `
+        <button type="button" class="tn-seg${p.id === pid ? ' on' : ''}" style="min-width:76px;padding:8px 6px;text-align:center" onclick="yamsPick('${p.id}')">
+          <div style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</div>
+          <div id="yams-pill-${p.id}" style="font-size:18px;font-weight:700;color:${totals[i] === best && best > 0 ? 'var(--green)' : 'inherit'}">${totals[i]}</div>
+          <div style="font-size:10px;color:var(--text-3)" id="yams-count-${p.id}">${yamsFilled(yamsSheet(session, p.id))}/${YAMS_BOXES}</div>
+        </button>`).join('')}</div>
+      ${ended ? `<div class="end-alert">Toutes les cases sont remplies : <strong>fin de la partie !</strong></div>` : ''}
+
+      <div class="card" style="margin-bottom:10px">
+        <div class="agr-section-head">Feuille de ${esc(cur.name)} · partie haute</div>
+        ${YAMS_UP.map(b => `<div class="agr-row" style="align-items:center">
+          ${label(b.label, 'Nombre de dés de ' + b.face)}
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="btn-circle" onclick="yamsStep('${pid}','${b.id}',-1)">−</button>
+            ${field(b.id, '—')}
+            <button class="btn-circle" onclick="yamsStep('${pid}','${b.id}',1)">+</button>
+            ${pts(b.id)}
+          </div>
+        </div>`).join('')}
+        <div class="agr-row" style="align-items:center">
+          ${label('Total partie haute', 'Bonus +35 à partir de 63')}
+          <div style="text-align:right">
+            <div id="yams-up" style="font-size:15px;font-weight:700">${up} / 63</div>
+            <div id="yams-bonus" style="font-size:12px;font-weight:700;color:${up >= 63 ? 'var(--green)' : 'var(--text-3)'}">${up >= 63 ? '+35' : 'il manque ' + (63 - up)}</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:10px">
+        <div class="agr-section-head">Partie basse</div>
+        ${YAMS_LOW.map(b => {
+          if (b.kind === 'sum') return `<div class="agr-row" style="align-items:center">
+            ${label(b.label, b.hint + (b.noBar ? '' : ' · 0 si barré'))}
+            <div style="display:flex;align-items:center;gap:6px">${field(b.id, b.noBar ? '5-30' : '—')}${pts(b.id)}</div>
+          </div>`;
+          const okOn = yamsHas(d, b.id) && d[b.id] === b.pts, barOn = yamsHas(d, b.id) && d[b.id] === 0;
+          const btn = (on, col, txt, success) => `<button onclick="yamsFix('${pid}','${b.id}',${success})"
+              style="padding:8px 10px;border-radius:10px;border:1px solid ${on ? col : 'var(--border)'};background:${on ? 'rgba(255,255,255,.08)' : 'var(--glass)'};color:${on ? col : 'var(--text-2)'};font-family:inherit;font-size:12px;font-weight:600;cursor:pointer">${txt}</button>`;
+          return `<div class="agr-row" style="align-items:center">
+            ${label(b.label + ' · ' + b.pts, b.hint)}
+            <div style="display:flex;align-items:center;gap:6px">${btn(okOn, 'var(--green)', 'Réussi', true)}${btn(barOn, 'var(--red)', 'Barré', false)}${pts(b.id)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+
+      <div class="card score-total-live" style="background:var(--glass-md)"><div style="display:flex;align-items:center">
+        <div style="flex:1;font-size:14px;font-weight:700;color:var(--accent)">Total de ${esc(cur.name)}</div>
+        <div id="yams-total" style="font-size:22px;font-weight:700">${yamsTotal(d)}</div>
+      </div></div>
+      <div class="manche-footer">
+        ${ended
+          ? `<button class="btn btn-primary btn-full" onclick="finishGame('yams')">Voir les résultats</button>`
+          : `<button class="btn btn-glass" style="flex:1" onclick="finishGame('yams')">Terminer</button>
+             <button class="btn btn-primary" style="flex:2" onclick="yamsNext()">Joueur suivant →</button>`}
+      </div>
+    </div>`;
+}
+function yamsResults() {
+  return session.players.map(p => ({ ...p, total: yamsTotal(yamsSheet(session, p.id)) })).sort((a, b) => b.total - a.total);
+}
+function yamsRows(s, pid) {
+  const d = yamsSheet(s, pid), rows = [];
+  YAMS_UP.forEach(b => {
+    if (yamsHas(d, b.id)) rows.push({ label: b.label, note: d[b.id] ? d[b.id] + ' dé' + (d[b.id] > 1 ? 's' : '') : 'barré', pts: yamsPts(d, b.id) });
+  });
+  if (yamsBonus(d)) rows.push({ label: 'Bonus partie haute (63+)', note: '', pts: 35 });
+  YAMS_LOW.forEach(b => { if (yamsHas(d, b.id)) rows.push({ label: b.label, note: d[b.id] ? '' : 'barré', pts: d[b.id] }); });
+  return rows;
+}
+function yamsDetailHTML(s, pid) {
+  return yamsRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      ${r.note ? `<span style="color:var(--text-3);font-size:11px;margin-right:6px">${esc(r.note)}</span>` : ''}
+      <span style="color:var(--accent);font-weight:700;font-size:12px">${esc(r.pts)} pts</span>
+    </div>`).join('');
+}
+function yamsManchesHTML() {
+  return session.players.map(p => {
+    const d = yamsSheet(session, p.id);
+    return `<div class="manche-summary" onclick="yamsPick('${p.id}');closeModal('modal-manches')">
+      <div class="manche-summary-num">${esc(p.name)}</div>
+      <div class="manche-summary-scores">${yamsFilled(d)}/${YAMS_BOXES} cases · haute ${yamsUpper(d)}${yamsBonus(d) ? ' (+35)' : ''} · total ${yamsTotal(d)}</div>
+      <span style="color:var(--text-3)">›</span>
+    </div>`;
+  }).join('');
+}
+
+// ============================================================
+//  CATAN (jeu de base, 3 ou 4 joueurs)
+// ============================================================
+// Colonie 1, ville 2, carte Point de victoire 1, Route la plus longue 2, Armée la plus puissante 2.
+// La partie prend fin lorsqu'un joueur atteint 10 points ou plus pendant son tour : c'est lui qui gagne.
+const CATAN_ITEMS = [
+  { id: 'colonies', label: 'Colonies', hint: '1 point chacune · 5 maximum', mult: 1, max: 5 },
+  { id: 'villes',   label: 'Villes',   hint: '2 points chacune · 4 maximum', mult: 2, max: 4 },
+  { id: 'pv',       label: 'Cartes Point de victoire', hint: '1 point chacune · 5 dans le jeu', mult: 1, max: 5 }
+];
+const CATAN_CARDS = [
+  { id: 'route', label: 'Route la plus longue',    hint: 'Au moins 5 routes à la suite · +2 points' },
+  { id: 'armee', label: 'Armée la plus puissante', hint: 'Au moins 3 cartes Chevalier jouées · +2 points' }
+];
+function initCatan() {
+  if (!session.data || typeof session.data !== 'object') session.data = {};
+  if (!session.data.cat) session.data.cat = {};
+}
+function catanCount(s, pid, id) {
+  const it = CATAN_ITEMS.find(x => x.id === id);
+  const c = s && s.data && s.data.cat && s.data.cat[pid];
+  const n = c && typeof c[id] === 'number' ? c[id] : 0;
+  return Math.max(0, Math.min(it.max, Math.floor(n) || 0));
+}
+function catanTotal(s, pid) {
+  const data = (s && s.data) || {};
+  return CATAN_ITEMS.reduce((t, it) => t + catanCount(s, pid, it.id) * it.mult, 0)
+    + (data.route === pid ? 2 : 0) + (data.armee === pid ? 2 : 0);
+}
+function catanContenders(s) { return (s.players || []).filter(p => catanTotal(s, p.id) >= 10); }
+function catanWinnerId(s) {
+  const c = catanContenders(s);
+  if (c.length === 1) return c[0].id;
+  if (c.length > 1 && c.some(p => p.id === s.data.winner)) return s.data.winner;
+  return null;
+}
+function catanNeedsWinner() { return catanContenders(session).length > 1 && !catanWinnerId(session); }
+function catanSet(pid, id, v) {
+  const cat = session.data.cat || (session.data.cat = {});
+  const c = cat[pid] || (cat[pid] = {});
+  if (v === null) delete c[id]; else c[id] = v;
+  saveCurrentSessionDebounced();
+}
+function catanInput(pid, id, val) {
+  const it = CATAN_ITEMS.find(x => x.id === id);
+  const t = String(val).trim();
+  const el = document.getElementById('catan-' + id + '-' + pid);
+  const n = /^\d{1,2}$/.test(t) ? parseInt(t, 10) : NaN;
+  const ok = t === '' || (n >= 0 && n <= it.max);
+  if (el) el.classList.toggle('neg', !ok);
+  catanSet(pid, id, t !== '' && ok ? n : null);
+  catanLive();
+}
+function catanBlur(event, pid, id) {
+  const it = CATAN_ITEMS.find(x => x.id === id);
+  const el = document.getElementById('catan-' + id + '-' + pid);
+  if (el && el.classList.contains('neg')) toast(it.label + ' : de 0 à ' + it.max);
+  safeRerender(event, renderCatan);
+}
+function catanStep(pid, id, delta) {
+  const it = CATAN_ITEMS.find(x => x.id === id);
+  catanSet(pid, id, Math.max(0, Math.min(it.max, catanCount(session, pid, id) + delta)));
+  renderCatan();
+}
+function catanSetCard(card, pid) {
+  if (!CATAN_CARDS.some(c => c.id === card)) return;
+  if (pid) session.data[card] = pid; else delete session.data[card];
+  saveCurrentSessionDebounced();
+  renderCatan();
+}
+function catanSetWinner(pid) {
+  session.data.winner = pid;
+  saveCurrentSessionDebounced();
+  renderCatan();
+}
+function catanLive() {
+  session.players.forEach(p => {
+    const t = catanTotal(session, p.id);
+    const e = document.getElementById('catan-total-' + p.id); if (e) e.textContent = t;
+    CATAN_ITEMS.forEach(it => {
+      const e = document.getElementById('catan-pts-' + it.id + '-' + p.id);
+      if (e) e.textContent = '+' + catanCount(session, p.id, it.id) * it.mult;
+    });
+  });
+}
+function renderCatan() {
+  const { players, data } = session;
+  if (!data.cat) data.cat = {};
+  const totals = players.map(p => catanTotal(session, p.id));
+  const best = Math.max(...totals);
+  const contenders = catanContenders(session);
+  const seg = (on, onclick, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="${onclick}">${txt}</button>`;
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('catan', 'Décompte final · 10 points pour gagner', '<button class="btn btn-primary btn-sm" onclick="finishGame(\'catan\')">Résultats →</button>')}
+      ${contenders.length === 1 ? `<div class="end-alert"><strong>${esc(contenders[0].name)}</strong> a 10 points ou plus : fin de la partie !</div>` : ''}
+      ${contenders.length > 1 ? `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px;border-color:rgba(255,214,10,.35)">
+        <div style="font-size:13px;color:var(--text);margin-bottom:4px">Plusieurs joueurs ont 10 points ou plus.</div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:8px">Qui a atteint 10 points pendant son tour ? C'est lui qui gagne.</div>
+        <div class="tn-segs">${contenders.map(p => seg(data.winner === p.id, `catanSetWinner('${p.id}')`, esc(p.name))).join('')}</div>
+      </div>` : ''}
+      ${CATAN_CARDS.map(c => `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">${c.label}</div>
+        <div style="font-size:11px;color:var(--text-2);margin-bottom:8px">${c.hint}</div>
+        <div class="tn-segs">${seg(!data[c.id], `catanSetCard('${c.id}','')`, 'Personne')}${players.map(p => seg(data[c.id] === p.id, `catanSetCard('${c.id}','${p.id}')`, esc(p.name))).join('')}</div>
+      </div>`).join('')}
+      ${players.map((p, i) => `
+      <div class="player-card-a${totals[i] === best && best > 0 ? ' leader' : ''}">
+        <div class="pca-header">
+          <span class="pca-name">${esc(p.name)}</span>
+          <span class="pca-total" style="color:var(--accent)">Total : <span id="catan-total-${p.id}">${totals[i]}</span></span>
+        </div>
+        ${CATAN_ITEMS.map(it => {
+          const c = data.cat[p.id] || {};
+          const has = typeof c[it.id] === 'number';
+          return `<div class="agr-row" style="align-items:center">
+            <div class="agr-label"><div class="agr-label-text">${it.label}</div><div class="agr-label-hint">${it.hint}</div></div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="btn-circle" onclick="catanStep('${p.id}','${it.id}',-1)">−</button>
+              <input type="text" inputmode="numeric" class="agr-field" id="catan-${it.id}-${p.id}" style="width:48px"
+                value="${has ? esc(catanCount(session, p.id, it.id)) : ''}" placeholder="0"
+                oninput="catanInput('${p.id}','${it.id}',this.value)" onblur="catanBlur(event,'${p.id}','${it.id}')">
+              <button class="btn-circle" onclick="catanStep('${p.id}','${it.id}',1)">+</button>
+              <div id="catan-pts-${it.id}-${p.id}" style="width:30px;text-align:right;font-size:12px;font-weight:700;color:${catanCount(session, p.id, it.id) ? 'var(--green)' : 'var(--text-3)'}">+${catanCount(session, p.id, it.id) * it.mult}</div>
+            </div>
+          </div>`;
+        }).join('')}
+        ${CATAN_CARDS.filter(c => data[c.id] === p.id).map(c => `<div style="font-size:12px;color:var(--green);margin-top:6px">${c.label} : +2</div>`).join('')}
+      </div>`).join('')}
+      <div class="manche-footer"><button class="btn btn-primary btn-full" onclick="finishGame('catan')">Voir les résultats</button></div>
+    </div>`;
+}
+function catanResults() {
+  const w = catanWinnerId(session);
+  return session.players.map(p => ({ ...p, total: catanTotal(session, p.id) }))
+    .sort((a, b) => (b.id === w) - (a.id === w) || b.total - a.total);
+}
+function catanRows(s, pid) {
+  const rows = [];
+  CATAN_ITEMS.forEach(it => {
+    const n = catanCount(s, pid, it.id);
+    if (n) rows.push({ label: it.label, note: n + '×', pts: n * it.mult });
+  });
+  CATAN_CARDS.forEach(c => { if (s.data && s.data[c.id] === pid) rows.push({ label: c.label, note: '', pts: 2 }); });
+  return rows;
+}
+function catanDetailHTML(s, pid) {
+  return catanRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      ${r.note ? `<span style="color:var(--text-3);font-size:11px;margin-right:6px">${esc(r.note)}</span>` : ''}
+      <span style="color:var(--accent);font-weight:700;font-size:12px">${esc(r.pts)} pts</span>
+    </div>`).join('');
+}
+
+// ============================================================
+//  NOUVEAU DESIGN (version de test)
+//  Navigation en bas, accueil, joueurs habituels, saisie un joueur à la fois,
+//  pavé numérique, historique, fiches joueurs, outils.
+//  Les couleurs de joueurs n'existent que pendant une partie.
+// ============================================================
+
+function designNorm(s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').trim(); }
+function designInitial(name) { const c = [...String(name || '?').trim()][0] || '?'; return c.toUpperCase(); }
+function designShort(name) {
+  const n = String(name || '').trim();
+  if (n.length <= 7) return n;
+  return n.split(/\s+/).filter(w => /^[A-Za-zÀ-ÿ0-9]/.test(w) && w.length > 2).slice(0, 2).map(w => w[0].toUpperCase()).join('') || n[0];
+}
+function designWhen(d) {
+  const t = new Date(d);
+  if (isNaN(t)) return '';
+  const day = x => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const diff = Math.round((day(new Date()) - day(t)) / 86400000);
+  if (diff <= 0) return "Aujourd'hui";
+  if (diff === 1) return 'Hier';
+  if (diff < 7) return t.toLocaleDateString('fr-FR', { weekday: 'long' }).replace(/^./, c => c.toUpperCase());
+  return t.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
+}
+
+// ---------- Navigation en bas ----------
+function bnavGo(tab) {
+  if (tab === 'history') showView('scores');
+  else showView(tab);
+  const m = document.querySelector('.main');
+  if (m) m.scrollTop = 0;
+  try { window.scrollTo(0, 0); } catch (e) {}
+}
+function designAfterView(name) {
+  const v = (name === 'history' || name === 'stats') ? 'scores' : name;
+  const tab = name === 'stats' ? 'stats' : v === 'scores' ? 'history' : (name === 'counter' || name === 'dice') ? 'outils' : v;
+  document.querySelectorAll('.bnav-tab').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+  document.body.classList.toggle('in-game', v === 'game');
+  document.body.classList.toggle('on-home', v === 'home');
+  const row = document.getElementById('scores-tabs');
+  if (row) row.style.display = name === 'stats' ? 'none' : '';
+  if (v === 'home') { homeRenderRecent(); homeRenderResume(); homeRenderUnsaved(); }
+  if (v !== 'game') kpClose();
+}
+
+// ---------- Accueil ----------
+function homeFilter() {
+  const q = designNorm(document.getElementById('home-search') && document.getElementById('home-search').value);
+  let shown = 0;
+  document.querySelectorAll('#game-grid .game-card').forEach(c => {
+    const n = c.querySelector('.game-name');
+    const ok = !q || designNorm(n ? n.textContent : '').includes(q);
+    c.style.display = ok ? '' : 'none';
+    if (ok) shown++;
+  });
+  const e = document.getElementById('home-empty');
+  if (e) e.style.display = shown ? 'none' : '';
+}
+function homeRenderRecent() {
+  const el = document.getElementById('home-recent');
+  if (!el) return;
+  const seen = new Map();
+  (Array.isArray(sessions) ? sessions : []).filter(s => s && GAMES[s.gameId] && s.gameId !== 'libre')
+    .sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt))
+    .forEach(s => { const e = seen.get(s.gameId); if (e) e.n++; else seen.set(s.gameId, { g: GAMES[s.gameId], last: s.savedAt, n: 1 }); });
+  const list = [...seen.values()].slice(0, 8);
+  if (!list.length) { el.innerHTML = ''; return; }
+  el.innerHTML = `<div class="home-label" style="margin-top:24px">Joués récemment</div>
+    <div class="home-recent">${list.map(x => {
+      const bg = safeUrl(x.g.img) ? `background-image:url('${esc(cssUrl(x.g.img))}')` : '';
+      return `<div class="game-card rcard" role="button" tabindex="0" onclick="selectGame('${x.g.id}')">
+        <div class="game-card-bg" style="${bg}"></div><div class="game-card-overlay"></div>
+        <div class="game-card-content"><div class="game-name">${esc(x.g.name)}</div><div class="game-desc">${esc(designWhen(x.last))} · ${x.n} partie${x.n > 1 ? 's' : ''}</div></div>
+      </div>`;
+    }).join('')}</div>`;
+}
+function homeRenderResume() {
+  const el = document.getElementById('home-resume');
+  if (!el) return;
+  let saved = null;
+  try { saved = restoreCurrentSession(); } catch (e) {}
+  if (!saved || !saved.session) { el.innerHTML = ''; return; }
+  const s = saved.session, g = GAMES[saved.selectedGameId];
+  const age = Math.round((Date.now() - new Date(s.startedAt).getTime()) / 60000);
+  const ageStr = !isFinite(age) || age < 0 ? '' : age < 60 ? age + ' min' : Math.round(age / 60) + ' h';
+  el.innerHTML = `<div class="home-resume">
+    <div style="flex:1;min-width:0">
+      <div class="home-label" style="color:var(--accent)">Partie en cours</div>
+      <div style="font-size:16px;font-weight:700;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.gameName || (g && g.name) || '')}</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.7);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(listOf(s.players).map(p => p && p.name).join(', '))}${ageStr ? ' · il y a ' + ageStr : ''}</div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" onclick="doRestoreSession()">Reprendre</button>
+    <button type="button" class="pm-x" aria-label="Autres choix" onclick="openRestoreModal()">⋯</button>
+  </div>`;
+}
+
+// ---------- Lancer une partie : joueurs habituels ----------
+function renderModalPlayers() {
+  const list = document.getElementById('players-modal-list');
+  const btn = document.getElementById('modal-start-btn');
+  if (!list) return;
+  if (!quickPlayers.length) {
+    list.innerHTML = '<div style="font-size:13px;color:var(--text-2);padding:4px 0">Ajoute au moins 2 joueurs pour lancer</div>';
+  } else {
+    list.innerHTML = quickPlayers.map((p, i) => `
+      <div style="display:flex;align-items:center;gap:8px;
+        background:${i === firstPlayerIdx ? 'rgba(255,214,10,.08)' : 'var(--glass)'};
+        border:1px solid ${i === firstPlayerIdx ? 'rgba(255,214,10,.35)' : 'var(--border)'};
+        border-radius:var(--r-lg);padding:9px 12px">
+        ${i === firstPlayerIdx ? '<span style="font-size:15px">1️⃣</span>' : ''}
+        <span style="flex:1;font-size:14px;font-weight:${i === firstPlayerIdx ? '700' : '600'};
+          color:${i === firstPlayerIdx ? 'var(--gold)' : 'var(--text)'}">${esc(p.name)}</span>
+        <button onclick="removeQuickPlayer(${i})" aria-label="Retirer ${esc(p.name)}"
+          style="background:none;border:none;color:var(--text-3);font-size:16px;cursor:pointer;padding:0 4px;line-height:1">×</button>
+      </div>`).join('');
+  }
+  if (btn) btn.disabled = quickPlayers.length < 2;
+  const shuffleBtn = document.getElementById('modal-shuffle-btn');
+  if (shuffleBtn) shuffleBtn.disabled = quickPlayers.length < 2;
+  const inp = document.getElementById('modal-player-input');
+  renderPlayerSuggestions(inp ? inp.value : '');
+}
+function renderPlayerSuggestions(query) {
+  const el = document.getElementById('player-suggestions');
+  if (!el) return;
+  const freq = new Map();
+  (Array.isArray(sessions) ? sessions : []).forEach(s => listOf(s && s.players).forEach(p => {
+    if (p && p.name) freq.set(p.name, (freq.get(p.name) || 0) + 1);
+  }));
+  const already = quickPlayers.map(p => p.name.toLowerCase());
+  const q = (query || '').toLowerCase().trim();
+  const filtered = [...freq.keys()]
+    .filter(n => !already.includes(n.toLowerCase()))
+    .filter(n => !q || n.toLowerCase().startsWith(q))
+    .sort((a, b) => freq.get(b) - freq.get(a) || a.localeCompare(b, 'fr'))
+    .slice(0, q ? 8 : 10);
+  playerSuggestions = filtered;
+  const lab = document.getElementById('pm-habit-label');
+  if (lab) lab.style.display = filtered.length ? '' : 'none';
+  el.innerHTML = filtered.map((n, i) => `<button type="button" class="pm-pick" onclick="pickSuggestion(${i});renderPlayerSuggestions('')"><span class="pm-av">${esc(designInitial(n))}</span>${esc(n)}</button>`).join('');
+}
+
+// ---------- Historique ----------
+let histGame = '', histChipValues = [''];
+function histPick(i) { histGame = histChipValues[i] || ''; renderHistory(); }
+function renderHistory() {
+  const el = document.getElementById('history-list');
+  if (!el) return;
+  const all = (Array.isArray(sessions) ? sessions : []).filter(Boolean).slice().sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
+  const sum = document.getElementById('history-summary');
+  if (sum) {
+    const now = new Date();
+    const month = all.filter(s => { const d = new Date(s.savedAt); return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear(); });
+    const mName = now.toLocaleDateString('fr-FR', { month: 'long' });
+    sum.innerHTML = all.length ? `<div class="hsum">
+      <div><div class="hsum-v" style="color:var(--accent)">${month.length}</div><div class="hsum-l">partie${month.length > 1 ? 's' : ''} en ${esc(mName)}</div></div>
+      <div><div class="hsum-v">${new Set(month.map(s => s.gameName)).size}</div><div class="hsum-l">jeux différents</div></div>
+      <div><div class="hsum-v">${new Set(month.flatMap(s => listOf(s.players).map(p => p && p.name))).size}</div><div class="hsum-l">joueurs</div></div>
+    </div>` : '';
+  }
+  const byGame = new Map();
+  all.forEach(s => byGame.set(s.gameName, (byGame.get(s.gameName) || 0) + 1));
+  const top = [...byGame.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6).map(e => e[0]);
+  if (histGame && !byGame.has(histGame)) histGame = '';
+  histChipValues = [''].concat(top);
+  const chips = document.getElementById('history-chips');
+  if (chips) chips.innerHTML = top.length > 1 ? histChipValues.map((v, i) => `<button type="button" class="hchip${histGame === v ? ' on' : ''}" onclick="histPick(${i})">${esc(v || 'Tous')}</button>`).join('') : '';
+  const query = (document.getElementById('history-search') && document.getElementById('history-search').value || '').toLowerCase().trim();
+  const list = all.filter(s => (!histGame || s.gameName === histGame) && (!query
+    || String(s.gameName || '').toLowerCase().includes(query)
+    || String(s.sessionName || '').toLowerCase().includes(query)
+    || listOf(s.players).some(p => p && String(p.name || '').toLowerCase().includes(query))));
+  if (!list.length) {
+    el.innerHTML = `<div class="empty"><div>${query ? 'Aucun résultat pour "' + esc(query) + '"' : 'Aucune partie enregistrée'}</div></div>`;
+    homeRenderRecent();
+    return;
+  }
+  const thisYear = new Date().getFullYear();
+  let lastDay = '', html = '';
+  list.forEach(s => {
+    const d = new Date(s.savedAt);
+    const dayLabel = isNaN(d) ? '' : d.toLocaleDateString('fr-FR', Object.assign({ weekday: 'long', day: 'numeric', month: 'long' }, d.getFullYear() !== thisYear ? { year: 'numeric' } : {})).replace(/^./, c => c.toUpperCase());
+    if (dayLabel !== lastDay) { html += `<div class="hday">${esc(dayLabel)}</div>`; lastDay = dayLabel; }
+    const w = s.results && s.results[0];
+    const G = GAMES[s.gameId];
+    const img = safeUrl(s.gameBanner || (G && (G.img || G.img_banner)) || '');
+    const time = isNaN(d) ? '' : d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }).replace(':', 'h');
+    const ps = listOf(s.players);
+    const avs = ps.slice(0, 5).map(p => `<span class="hav">${esc(designInitial(p && p.name))}</span>`).join('') + (ps.length > 5 ? `<span class="hav" style="font-size:9px">+${ps.length - 5}</span>` : '');
+    const unit = w ? (isLowGame(s.gameId) ? lowUnit(s.gameId, w.total) : (Math.abs(Number(w.total)) > 1 ? 'pts' : 'pt')) : '';
+    html += `<div class="hrow" role="button" tabindex="0" onclick="showDetail('${s.id}')">
+      <div class="hthumb"${img ? ` style="background-image:url('${esc(cssUrl(img))}')"` : ''}>${img ? '' : `<span style="font-size:${designShort(s.gameName).length <= 2 ? 26 : 15}px">${esc(designShort(s.gameName))}</span>`}</div>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.gameName)}${s.sessionName ? ' · ' + esc(s.sessionName) : ''}</div>
+        ${w ? `<div style="font-size:13px;color:rgba(255,255,255,.72);margin-top:3px"><span class="hwin">${esc(w.name)}</span> gagne avec ${esc(w.total)} ${unit}${lowWinsSession(s) ? ' · le moins gagne' : ''}</div>` : ''}
+        <div style="display:flex;align-items:center;margin-top:6px;padding-left:6px">${avs}${s.localOnly ? '<span style="font-size:11px;color:rgba(255,255,255,.6);margin-left:10px">sur cet appareil</span>' : ''}</div>
+      </div>
+      <div style="text-align:right;font-size:12px;color:rgba(255,255,255,.6);flex-shrink:0">${esc(time)}<div style="font-size:18px;margin-top:6px">›</div></div>
+    </div>`;
+  });
+  el.innerHTML = html;
+  homeRenderRecent();
+}
+
+// ---------- Stats : joueurs et fiche joueur ----------
+let statsPlayerNames = [];
+function designPlayerStats() {
+  const map = new Map();
+  (Array.isArray(sessions) ? sessions : []).filter(Boolean).forEach(s => listOf(s.players).forEach(p => {
+    if (!p || !p.name) return;
+    const e = map.get(p.name) || { name: p.name, games: 0, wins: 0 };
+    e.games++;
+    if (s.results && s.results[0] && s.results[0].name === p.name) e.wins++;
+    map.set(p.name, e);
+  }));
+  return [...map.values()].sort((a, b) => b.games - a.games || b.wins - a.wins || a.name.localeCompare(b.name, 'fr'));
+}
+function renderStatsPlayers() {
+  const el = document.getElementById('stats-players');
+  if (!el) return;
+  const list = designPlayerStats().slice(0, 40);
+  statsPlayerNames = list.map(p => p.name);
+  el.innerHTML = list.length ? list.map((p, i) => `<div class="plrow" role="button" tabindex="0" onclick="openPlayerProfile(${i})">
+      <span class="pm-av">${esc(designInitial(p.name))}</span>
+      <div style="flex:1;min-width:0"><div style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(p.name)}</div>
+      <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:2px">${p.games} partie${p.games > 1 ? 's' : ''} · ${p.wins} victoire${p.wins > 1 ? 's' : ''}</div></div>
+      <span style="color:rgba(255,255,255,.5);font-size:18px">›</span>
+    </div>`).join('') : '<div style="color:var(--text-2);font-size:13px;padding:6px 0 14px">Aucune partie enregistrée</div>';
+}
+function openPlayerProfile(i) {
+  const name = statsPlayerNames[i];
+  if (name == null) return;
+  const mine = (Array.isArray(sessions) ? sessions : []).filter(s => s && listOf(s.players).some(p => p && p.name === name))
+    .sort((a, b) => new Date(a.savedAt) - new Date(b.savedAt));
+  const isWin = s => !!(s.results && s.results[0] && s.results[0].name === name);
+  const games = mine.length, wins = mine.filter(isWin).length;
+  const pct = games ? Math.round(wins / games * 100) : 0;
+  const since = mine[0] ? new Date(mine[0].savedAt).toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' }) : '';
+  const form = mine.slice(-10);
+  let streak = 0;
+  for (let k = mine.length - 1; k >= 0 && isWin(mine[k]); k--) streak++;
+  // jeux favoris
+  const byGame = new Map();
+  mine.forEach(s => { const e = byGame.get(s.gameName) || { n: 0, w: 0, best: null, date: null, low: lowWinsSession(s), gid: s.gameId };
+    e.n++; if (isWin(s)) e.w++;
+    const r = listOf(s.results).find(x => x && x.name === name);
+    if (r && isFinite(Number(r.total))) {
+      const t = Number(r.total);
+      if (e.best === null || (e.low ? t < e.best : t > e.best)) { e.best = t; e.date = s.savedAt; }
+    }
+    byGame.set(s.gameName, e); });
+  const favs = [...byGame.entries()].sort((a, b) => b[1].n - a[1].n).slice(0, 3);
+  const maxN = favs.length ? favs[0][1].n : 1;
+  // rivalités
+  const riv = new Map();
+  mine.forEach(s => {
+    const res = listOf(s.results), me = res.findIndex(x => x && x.name === name);
+    if (me < 0) return;
+    res.forEach((x, j) => {
+      if (!x || x.name === name) return;
+      const e = riv.get(x.name) || { me: 0, them: 0 };
+      if (Number(x.total) === Number(res[me].total) && !RACE_TIEBREAK.has(s.gameId)) { /* égalité */ }
+      else if (me < j) e.me++; else e.them++;
+      riv.set(x.name, e);
+    });
+  });
+  const rivs = [...riv.entries()].sort((a, b) => (b[1].me + b[1].them) - (a[1].me + a[1].them)).slice(0, 3);
+  const fmtDate = d => d ? new Date(d).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) : '';
+  appModal(`<div style="max-height:78vh;overflow-y:auto;padding:0 2px 4px">
+    <div style="display:flex;justify-content:flex-end"><button type="button" class="pm-x" aria-label="Fermer" onclick="closeAppModal()">×</button></div>
+    <div style="display:flex;flex-direction:column;align-items:center;margin-top:-18px">
+      <div style="width:78px;height:78px;border-radius:39px;border:2px solid rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center"><span class="tool-big" style="font-size:40px">${esc(designInitial(name))}</span></div>
+      <div class="tool-big" style="font-size:42px;margin-top:10px;text-align:center">${esc(name)}</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.65);margin-top:4px">${games} partie${games > 1 ? 's' : ''}${since ? ' depuis ' + esc(since) : ''}</div>
+    </div>
+    <div class="hsum" style="margin-top:16px">
+      <div><div class="hsum-v">${games}</div><div class="hsum-l">parties</div></div>
+      <div><div class="hsum-v" style="color:var(--gold)">${wins}</div><div class="hsum-l">victoires</div></div>
+      <div><div class="hsum-v">${pct} %</div><div class="hsum-l">de victoires</div></div>
+    </div>
+    ${form.length ? `<div class="pf-lbl">Forme du moment · ${form.length} dernière${form.length > 1 ? 's' : ''} partie${form.length > 1 ? 's' : ''}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap">${form.map(s => `<span class="pf-sq${isWin(s) ? ' w' : ''}" title="${esc(s.gameName)}"></span>`).join('')}</div>
+    <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:8px">${streak >= 2 ? streak + ' victoires d\'affilée' : streak === 1 ? 'A gagné la dernière partie' : 'Pas de victoire à la dernière partie'}</div>` : ''}
+    ${favs.length ? `<div class="pf-lbl">Jeux favoris</div><div style="display:flex;flex-direction:column;gap:12px">${favs.map(([g, e]) => `<div>
+      <div style="display:flex;justify-content:space-between;gap:10px;font-size:14px"><span style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g)}</span><span style="color:rgba(255,255,255,.7);flex-shrink:0">${e.n} partie${e.n > 1 ? 's' : ''} · ${e.w} victoire${e.w > 1 ? 's' : ''}</span></div>
+      <div style="height:6px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px"><div style="width:${Math.round(e.n / maxN * 100)}%;height:6px;border-radius:3px;background:var(--accent)"></div></div></div>`).join('')}</div>` : ''}
+    ${favs.some(f => f[1].best !== null) ? `<div class="pf-lbl">Records</div>${favs.filter(f => f[1].best !== null).map(([g, e]) => `<div class="pf-rec">
+      <span style="flex:1;font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g)}${e.low ? ' <span style="font-weight:400;color:rgba(255,255,255,.6);font-size:12px">le moins gagne</span>' : ''}</span>
+      <span class="tool-big" style="font-size:22px;color:var(--gold)">${esc(e.best)}</span><span style="font-size:12px;color:rgba(255,255,255,.6);width:56px;text-align:right">${esc(fmtDate(e.date))}</span></div>`).join('')}` : ''}
+    ${rivs.length ? `<div class="pf-lbl">Rivalités</div><div style="display:flex;flex-direction:column;gap:12px">${rivs.map(([o, e]) => `<div>
+      <div style="display:flex;justify-content:space-between;font-size:14px;font-weight:600"><span>${esc(name)} <span class="tool-big" style="font-size:20px;${e.me >= e.them ? '' : 'color:rgba(255,255,255,.6)'}">${e.me}</span></span><span><span class="tool-big" style="font-size:20px;${e.them > e.me ? '' : 'color:rgba(255,255,255,.6)'}">${e.them}</span> ${esc(o)}</span></div>
+      <div style="display:flex;gap:3px;height:6px;margin-top:5px"><div style="flex:${e.me || 0.0001};border-radius:3px;background:rgba(255,255,255,.85)"></div><div style="flex:${e.them || 0.0001};border-radius:3px;background:rgba(255,255,255,.22)"></div></div></div>`).join('')}</div>` : ''}
+  </div>`);
+}
+
+// ---------- En partie : un joueur à la fois et couleurs ----------
+let opmIdx = 0, opmAll = false, opmSid = null, opmObs = null;
+function designPlayerColor(i) { return RACE_COLORS[i % RACE_COLORS.length]; }
+function opmApply() {
+  try { opmApplyInner(); } catch (e) { console.warn('opm', e); }
+}
+function opmApplyInner() {
+  const root = document.getElementById('view-game');
+  if (!root || typeof session === 'undefined' || !session || !Array.isArray(session.players)) return;
+  if (session.id !== opmSid) { opmSid = session.id; opmIdx = 0; opmAll = false; }
+  const ps = session.players, n = ps.length;
+  if (opmIdx >= n) opmIdx = 0;
+  kpMark(root);
+  // pastilles de couleur devant les prénoms des cartes joueurs
+  const names = root.querySelectorAll('.player-card-a .pca-name');
+  if (names.length === n) names.forEach((el, i) => {
+    if (!el.querySelector('.pdot')) el.insertAdjacentHTML('afterbegin', `<span class="pdot" style="background:${designPlayerColor(i)}"></span>`);
+  });
+  // colonnes de joueurs (décompte final)
+  const screen = root.querySelector('.manche-screen') || root.firstElementChild;
+  const cols = [];
+  if (screen && n >= 2) screen.querySelectorAll('div').forEach(el => {
+    if (el.closest('#opm-box')) return;
+    const kids = el.children;
+    if (kids.length !== n) return;
+    const w = kids[0].style && kids[0].style.width;
+    if (!w || !/px$/.test(w)) return;
+    for (let i = 1; i < n; i++) if (kids[i].style.width !== w) return;
+    cols.push(el);
+  });
+  const heads = cols.filter(c => [...c.children].every((k, i) => k.textContent.trim() === String(ps[i].name).trim()));
+  const able = n >= 3 && cols.length - heads.length >= 2 && window.innerWidth < 700;
+  const on = able && !opmAll;
+  root.classList.toggle('opm', on);
+  cols.forEach(c => {
+    c.classList.add('opm-cols');
+    c.classList.toggle('opm-head', heads.includes(c));
+    [...c.children].forEach((k, i) => k.classList.toggle('opm-on', i === opmIdx));
+  });
+  let box = document.getElementById('opm-box');
+  opmFooter(root, on);
+  if (!able) { if (box) box.remove(); return; }
+  if (!box && screen) {
+    box = document.createElement('div');
+    box.id = 'opm-box';
+    const hero = screen.querySelector('.game-hero');
+    if (hero && hero.parentNode === screen) hero.insertAdjacentElement('afterend', box);
+    else screen.insertBefore(box, screen.firstChild);
+  }
+  if (!box) return;
+  const stats = opmStats(cols.filter(c => !heads.includes(c)), screen);
+  const cur = ps[opmIdx], nxt = ps[(opmIdx + 1) % n];
+  box.innerHTML = on ? `
+    <div class="opm-strip">${ps.map((p, i) => `<button type="button" class="opm-p${i === opmIdx ? ' on' : ''}" style="--pc:${designPlayerColor(i)}" onclick="opmPick(${i})">
+      <span class="opm-pn">${esc(p.name)}</span><span class="opm-pt" id="opm-t-${i}">${esc(stats[i].total)}</span><span class="opm-pp${stats[i].full ? ' full' : ''}" id="opm-p-${i}">${stats[i].filled}/${stats[i].fields}</span></button>`).join('')}</div>
+    <div class="opm-bar"><div class="opm-title">Feuille de <span style="color:${designPlayerColor(opmIdx)}">${esc(cur.name)}</span></div>
+      <button type="button" class="opm-next" onclick="opmNext()">Suivant : ${esc(nxt.name)}</button></div>
+    <button type="button" class="opm-toggle" onclick="opmToggle()">Voir tous les joueurs côte à côte</button>`
+    : `<button type="button" class="opm-toggle" onclick="opmToggle()">Saisir un joueur à la fois</button>`;
+}
+function opmStats(cols, screen) {
+  const ps = session.players, n = ps.length;
+  const bar = screen && screen.querySelector('.totals-bar');
+  const pills = bar && bar.children.length === n ? [...bar.children].map(c => { const v = c.querySelector('.total-pill-val'); return v ? v.textContent.trim() : ''; }) : null;
+  return ps.map((p, i) => {
+    let fields = 0, filled = 0;
+    cols.forEach(c => { const k = c.children[i]; if (!k) return; k.querySelectorAll('input').forEach(inp => { fields++; if (String(inp.value).trim() !== '') filled++; }); });
+    return { fields, filled, full: fields > 0 && filled === fields, total: pills ? pills[i] : '' };
+  });
+}
+function opmRefresh() {
+  const root = document.getElementById('view-game');
+  if (!root || !root.classList.contains('opm') || !session) return;
+  const screen = root.querySelector('.manche-screen') || root.firstElementChild;
+  const cols = [...root.querySelectorAll('.opm-cols:not(.opm-head)')];
+  opmStats(cols, screen).forEach((st, i) => {
+    const t = document.getElementById('opm-t-' + i), pp = document.getElementById('opm-p-' + i);
+    if (t) t.textContent = st.total;
+    if (pp) { pp.textContent = st.filled + '/' + st.fields; pp.classList.toggle('full', st.full); }
+  });
+}
+function opmPick(i) {
+  opmIdx = i;
+  opmApply();
+  const box = document.getElementById('opm-box');
+  if (box) box.scrollIntoView({ block: 'start', behavior: 'smooth' });
+}
+function opmNext() { if (session) opmPick((opmIdx + 1) % session.players.length); }
+function opmToggle() { opmAll = !opmAll; opmApply(); }
+function designInitGame() {
+  const root = document.getElementById('view-game');
+  if (!root || opmObs) return;
+  opmObs = new MutationObserver(() => opmApply());
+  opmObs.observe(root, { childList: true });
+  root.addEventListener('input', () => setTimeout(opmRefresh, 0));
+}
+
+// ---------- Pavé numérique ----------
+let kpInput = null;
+function kpMark(root) {
+  root.querySelectorAll('input[inputmode="numeric"], input[type="number"]').forEach(i => {
+    if (i.dataset.kp) return;
+    i.dataset.kp = '1';
+    if (i.type !== 'number') i.setAttribute('inputmode', 'none');
+  });
+}
+function kpBuild() {
+  let k = document.getElementById('kp');
+  if (k) return k;
+  k = document.createElement('div');
+  k.id = 'kp';
+  k.className = 'kp';
+  k.setAttribute('role', 'group');
+  k.setAttribute('aria-label', 'Pavé numérique');
+  const key = (v, label, cls) => `<button type="button" class="kp-k${cls ? ' ' + cls : ''}" data-k="${v}">${label}</button>`;
+  k.innerHTML = `<div class="kp-in"><div class="kp-head" id="kp-head"></div><div class="kp-grid">
+    ${['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(d => key(d, d)).join('')}
+    ${key('neg', '±', 'small')}${key('0', '0')}${key('del', 'Effacer', 'small')}
+    ${key('close', 'Fermer', 'small')}${key('next', 'Suivant', 'go')}
+  </div></div>`;
+  // garder le champ actif quand on appuie sur une touche
+  k.addEventListener('mousedown', e => e.preventDefault());
+  k.addEventListener('click', e => { const b = e.target.closest('[data-k]'); if (b) kpKey(b.dataset.k); });
+  document.body.appendChild(k);
+  return k;
+}
+function kpLabel(inp) {
+  let who = '';
+  const card = inp.closest('.player-card-a');
+  if (card) { const n = card.querySelector('.pca-name'); if (n) who = (n.childNodes.length ? [...n.childNodes].filter(x => x.nodeType === 3).map(x => x.textContent).join('') : n.textContent).trim(); }
+  const root = document.getElementById('view-game');
+  if (!who && root && root.classList.contains('opm') && session) who = session.players[opmIdx] && session.players[opmIdx].name;
+  const row = inp.closest('.agr-row');
+  const what = row && row.querySelector('.agr-label-text') ? row.querySelector('.agr-label-text').textContent.trim() : '';
+  return '<span>' + (who ? `Saisie pour <strong>${esc(who)}</strong>` : 'Saisie') + (what ? ` · ${esc(what)}` : '') + '</span>';
+}
+function kpOpen(inp) {
+  kpInput = inp;
+  const k = kpBuild();
+  document.getElementById('kp-head').innerHTML = kpLabel(inp);
+  k.classList.add('open');
+  document.body.classList.add('kp-open');
+  setTimeout(() => { try { inp.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {} }, 60);
+}
+function kpClose(blur) {
+  const k = document.getElementById('kp');
+  if (k) k.classList.remove('open');
+  document.body.classList.remove('kp-open');
+  const inp = kpInput;
+  kpInput = null;
+  if (blur && inp && inp.isConnected) inp.blur();
+}
+function kpTargets() {
+  return [...document.querySelectorAll('#view-game input[data-kp]')].filter(i => i.offsetParent !== null && !i.disabled && !i.readOnly);
+}
+function kpKey(key) {
+  const inp = kpInput;
+  if (!inp || !inp.isConnected) { kpClose(); return; }
+  if (key === 'close') { kpClose(true); return; }
+  if (key === 'next') { kpNext(); return; }
+  let v = String(inp.value || '');
+  if (key === 'del') v = v.slice(0, -1);
+  else if (key === 'neg') v = v.startsWith('-') ? v.slice(1) : '-' + v;
+  else {
+    if (v.replace('-', '').length >= 4) return;
+    v = (v === '0' ? '' : v === '-0' ? '-' : v) + key;
+  }
+  inp.value = v;
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+  if (!inp.isConnected) {
+    const again = inp.id && document.getElementById(inp.id);
+    if (again) { kpInput = again; again.focus(); } else kpClose();
+  }
+}
+function kpNext() {
+  const list = kpTargets(), i = list.indexOf(kpInput);
+  if (list[i + 1]) { list[i + 1].focus(); return; }
+  const root = document.getElementById('view-game');
+  if (root && root.classList.contains('opm') && session && opmIdx < session.players.length - 1) {
+    const from = kpInput;
+    opmPick(opmIdx + 1);
+    const first = kpTargets()[0];
+    if (first && first !== from) { first.focus(); return; }
+  }
+  kpClose(true);
+}
+document.addEventListener('focusin', e => {
+  const t = e.target;
+  if (t && t.matches && t.matches('#view-game input[data-kp]')) kpOpen(t);
+});
+document.addEventListener('focusout', e => {
+  setTimeout(() => {
+    const a = document.activeElement;
+    if (kpInput && !(a && a.matches && a.matches('#view-game input[data-kp]'))) kpClose();
+  }, 80);
+});
+
+// ---------- Outils ----------
+let toolTimer = { dur: 60, left: 60, run: false, iv: null, end: 0 };
+let toolPickIv = null;
+function outilsHome() {
+  ['outils-panel-counter', 'outils-panel-dice', 'outils-panel-tool'].forEach(id => { const e = document.getElementById(id); if (e) e.style.display = 'none'; });
+  const h = document.getElementById('outils-home'); if (h) h.style.display = '';
+  const b = document.getElementById('outils-back'); if (b) b.style.display = 'none';
+  toolStop();
+}
+function outilsShowPanel(id) {
+  ['outils-panel-counter', 'outils-panel-dice', 'outils-panel-tool'].forEach(x => { const e = document.getElementById(x); if (e) e.style.display = x === id ? '' : 'none'; });
+  const h = document.getElementById('outils-home'); if (h) h.style.display = 'none';
+  const b = document.getElementById('outils-back'); if (b) b.style.display = '';
+}
+function toolStop() {
+  clearInterval(toolTimer.iv); toolTimer.iv = null; toolTimer.run = false;
+  clearInterval(toolPickIv); toolPickIv = null;
+}
+function toolFinger() { quickPlayers = []; openFingerChooser(); }
+function toolOpen(kind) {
+  toolStop();
+  outilsShowPanel('outils-panel-tool');
+  const el = document.getElementById('outils-panel-tool');
+  if (kind === 'timer') { toolTimer.left = toolTimer.dur; toolRenderTimer(); }
+  if (kind === 'coin') el.innerHTML = `<h2 class="page-h1">Pile ou face</h2>
+    <div class="coin" id="coin">?</div>
+    <div id="coin-res" style="text-align:center;font-size:15px;color:rgba(255,255,255,.75);margin:18px 0;min-height:20px"></div>
+    <button type="button" class="btn btn-primary btn-full" onclick="toolCoin()">Lancer la pièce</button>`;
+  if (kind === 'teams') toolRenderTeams();
+  if (kind === 'pick') toolRenderPick();
+}
+// Sablier
+function toolFmt(s) { s = Math.max(0, Math.ceil(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+function toolRenderTimer() {
+  const el = document.getElementById('outils-panel-tool');
+  const r = 88, c = 2 * Math.PI * r, f = toolTimer.dur ? toolTimer.left / toolTimer.dur : 0;
+  el.innerHTML = `<h2 class="page-h1">Sablier</h2>
+    <div style="position:relative;width:220px;height:220px;margin:6px auto 0">
+      <svg width="220" height="220" viewBox="0 0 220 220" aria-hidden="true" style="transform:rotate(-90deg)">
+        <circle cx="110" cy="110" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/>
+        <circle id="timer-ring" cx="110" cy="110" r="${r}" fill="none" stroke="${toolTimer.left <= 10 && toolTimer.run ? 'var(--red)' : 'var(--accent)'}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c * (1 - f)}"/>
+      </svg>
+      <div id="timer-val" class="tool-big" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:64px">${toolFmt(toolTimer.left)}</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0">
+      ${[[30, '30 s'], [60, '1 min'], [120, '2 min'], [180, '3 min'], [300, '5 min']].map(([s, l]) => `<button type="button" class="hchip${toolTimer.dur === s ? ' on' : ''}" onclick="toolTimerSet(${s})">${l}</button>`).join('')}
+    </div>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="btn btn-glass" style="flex:1" onclick="toolTimerReset()">Réinitialiser</button>
+      <button type="button" class="btn btn-primary" style="flex:2" onclick="toolTimerToggle()">${toolTimer.run ? 'Pause' : toolTimer.left < toolTimer.dur && toolTimer.left > 0 ? 'Reprendre' : 'Démarrer'}</button>
+    </div>`;
+}
+function toolTimerSet(s) { toolStop(); toolTimer.dur = s; toolTimer.left = s; toolRenderTimer(); }
+function toolTimerReset() { toolStop(); toolTimer.left = toolTimer.dur; toolRenderTimer(); }
+function toolTimerToggle() {
+  if (toolTimer.run) { toolStop(); toolRenderTimer(); return; }
+  if (toolTimer.left <= 0) toolTimer.left = toolTimer.dur;
+  raceSfx.init();
+  toolTimer.run = true;
+  toolTimer.end = Date.now() + toolTimer.left * 1000;
+  toolRenderTimer();
+  toolTimer.iv = setInterval(() => {
+    toolTimer.left = (toolTimer.end - Date.now()) / 1000;
+    if (toolTimer.left <= 0) {
+      toolTimer.left = 0; toolStop(); toolRenderTimer();
+      const v = document.getElementById('timer-val');
+      if (v) { v.textContent = 'Fini !'; v.classList.add('timer-done'); }
+      [0, 0.35, 0.7].forEach(t => raceSfx.tone(880, t, 0.25, 'square', 0.09));
+      try { if (navigator.vibrate) navigator.vibrate([300, 120, 300, 120, 300]); } catch (e) {}
+      return;
+    }
+    const v = document.getElementById('timer-val'), ring = document.getElementById('timer-ring');
+    if (v) v.textContent = toolFmt(toolTimer.left);
+    if (ring) {
+      const c = 2 * Math.PI * 88;
+      ring.setAttribute('stroke-dashoffset', c * (1 - toolTimer.left / toolTimer.dur));
+      ring.setAttribute('stroke', toolTimer.left <= 10 ? 'var(--red)' : 'var(--accent)');
+    }
+  }, 100);
+}
+// Pile ou face
+function toolCoin() {
+  const coin = document.getElementById('coin'), res = document.getElementById('coin-res');
+  if (!coin) return;
+  const r = Math.random() < 0.5 ? 'Pile' : 'Face';
+  coin.classList.remove('flip'); void coin.offsetWidth; coin.classList.add('flip');
+  coin.textContent = '';
+  if (res) res.textContent = '';
+  setTimeout(() => { coin.textContent = r; if (res) res.textContent = 'C\'est ' + r.toLowerCase() + ' !'; }, 1200);
+}
+// Équipes
+let toolTeam = { names: null, k: 2 };
+function toolRenderTeams() {
+  if (!toolTeam.names) {
+    const last = (Array.isArray(sessions) ? sessions : []).filter(Boolean).sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt))[0];
+    toolTeam.names = last ? listOf(last.players).map(p => p && p.name).filter(Boolean) : [];
+  }
+  const el = document.getElementById('outils-panel-tool');
+  el.innerHTML = `<h2 class="page-h1">Équipes</h2>
+    <div style="display:flex;gap:8px;margin-bottom:12px">
+      <input class="field" id="team-input" placeholder="Prénom" maxlength="20" style="flex:1" onkeydown="if(event.key==='Enter')toolTeamAdd()">
+      <button type="button" class="btn btn-glass btn-sm" onclick="toolTeamAdd()">Ajouter</button>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px">${toolTeam.names.map((n, i) => `<button type="button" class="pm-pick" onclick="toolTeamDel(${i})" aria-label="Retirer ${esc(n)}"><span class="pm-av">${esc(designInitial(n))}</span>${esc(n)} <span style="color:rgba(255,255,255,.5)">×</span></button>`).join('') || '<div style="font-size:13px;color:var(--text-2)">Ajoute les prénoms des joueurs</div>'}</div>
+    <div class="pf-lbl">Nombre d'équipes</div>
+    <div class="tn-segs">${[2, 3, 4].map(k => `<button type="button" class="tn-seg${toolTeam.k === k ? ' on' : ''}" style="min-width:0" onclick="toolTeam.k=${k};toolRenderTeams()">${k}</button>`).join('')}</div>
+    <button type="button" class="btn btn-primary btn-full" style="margin-top:16px" onclick="toolTeamGo()"${toolTeam.names.length < toolTeam.k ? ' disabled' : ''}>Former les équipes</button>
+    <div id="team-out" style="margin-top:16px"></div>`;
+}
+function toolTeamAdd() {
+  const inp = document.getElementById('team-input');
+  const n = inp ? inp.value.trim() : '';
+  if (!n) return;
+  if (toolTeam.names.some(x => x.toLowerCase() === n.toLowerCase())) { toast('Déjà dans la liste'); return; }
+  toolTeam.names.push(n.slice(0, 20));
+  toolRenderTeams();
+  const again = document.getElementById('team-input'); if (again) again.focus();
+}
+function toolTeamDel(i) { toolTeam.names.splice(i, 1); toolRenderTeams(); }
+function toolTeamGo() {
+  const a = toolTeam.names.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  const teams = Array.from({ length: toolTeam.k }, () => []);
+  a.forEach((n, i) => teams[i % toolTeam.k].push(n));
+  const out = document.getElementById('team-out');
+  if (out) out.innerHTML = teams.map((t, i) => `<div style="padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)">
+    <div class="home-label">Équipe ${i + 1}</div><div style="font-size:16px;font-weight:600;margin-top:6px">${t.map(esc).join(', ')}</div></div>`).join('');
+}
+// Quel jeu ?
+let toolPickN = 4;
+function toolRenderPick() {
+  const el = document.getElementById('outils-panel-tool');
+  el.innerHTML = `<h2 class="page-h1">Quel jeu ?</h2>
+    <div class="pf-lbl" style="margin-top:0">Nombre de joueurs</div>
+    <div style="display:flex;align-items:center;gap:14px">
+      <button type="button" class="btn-circle" onclick="toolPickN=Math.max(2,toolPickN-1);toolRenderPick()" aria-label="Moins">−</button>
+      <div class="tool-big" style="font-size:40px;min-width:40px;text-align:center">${toolPickN}</div>
+      <button type="button" class="btn-circle" onclick="toolPickN=Math.min(20,toolPickN+1);toolRenderPick()" aria-label="Plus">+</button>
+    </div>
+    <div id="pick-out" style="min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:20px 0"></div>
+    <button type="button" class="btn btn-primary btn-full" onclick="toolPickGo()">Tirer un jeu au sort</button>`;
+}
+function toolPickGo() {
+  const list = Object.values(GAMES).filter(g => g.id !== 'libre' && (g.maxPlayers || 0) >= toolPickN);
+  const out = document.getElementById('pick-out');
+  if (!out) return;
+  if (!list.length) { out.innerHTML = '<div style="color:var(--text-2)">Aucun jeu pour ce nombre de joueurs</div>'; return; }
+  const final = list[Math.floor(Math.random() * list.length)];
+  clearInterval(toolPickIv);
+  let steps = 0;
+  const total = 18;
+  const tick = () => {
+    steps++;
+    const g = steps >= total ? final : list[Math.floor(Math.random() * list.length)];
+    out.innerHTML = `<div class="tool-big" style="font-size:${steps >= total ? 48 : 36}px;text-align:center;${steps >= total ? 'color:var(--gold)' : 'opacity:.75'}">${esc(g.name)}</div>`;
+    if (steps >= total) {
+      clearInterval(toolPickIv); toolPickIv = null;
+      out.innerHTML += `<button type="button" class="btn btn-glass" style="margin-top:16px" onclick="showView('home');selectGame('${final.id}')">Jouer à ${esc(final.name)}</button>`;
+      raceSfx.init(); raceSfx.lead();
+    }
+  };
+  toolPickIv = setInterval(tick, 90);
+}
+
+// ---------- Un joueur à la fois : bouton du bas et garde-fou avant les résultats ----------
+function opmFinishButtons(root) {
+  return [...root.querySelectorAll('button')].filter(b => /finishGame\(/.test(b.getAttribute('onclick') || ''));
+}
+function opmMissing() {
+  const root = document.getElementById('view-game');
+  if (!root || !root.classList.contains('opm') || !session) return [];
+  const screen = root.querySelector('.manche-screen') || root.firstElementChild;
+  const cols = [...root.querySelectorAll('.opm-cols:not(.opm-head)')];
+  const st = opmStats(cols, screen);
+  return session.players.filter((p, i) => st[i].fields > 0 && st[i].filled === 0);
+}
+function opmGuard(e) {
+  const miss = opmMissing();
+  if (!miss.length) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const call = (e.currentTarget.getAttribute('onclick') || '').match(/finishGame\('([a-z0-9_]+)'\)/);
+  const gid = call ? call[1] : (session && session.gameId);
+  const names = miss.map(p => '<strong>' + esc(p.name) + '</strong>');
+  const list = names.length > 1 ? names.slice(0, -1).join(', ') + ' et ' + names[names.length - 1] : names[0];
+  appModal(`<div style="padding:4px 0 2px">
+      <div class="modal-title" style="margin-bottom:8px">Il reste des joueurs à remplir</div>
+      <div style="font-size:14px;color:var(--text-2);line-height:1.5;margin-bottom:18px">${list} ${miss.length > 1 ? "n'ont" : "n'a"} encore rien rempli. Tu veux voir les résultats quand même ?</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-glass btn-sm" onclick="closeAppModal();opmPick(${session.players.indexOf(miss[0])})">Continuer la saisie</button>
+      <button class="btn btn-primary btn-sm" onclick="closeAppModal();finishGame('${gid}')">Voir les résultats</button>
+    </div>`);
+}
+function opmFooter(root, on) {
+  const footer = root.querySelector('.manche-footer');
+  opmFinishButtons(root).forEach(b => {
+    if (!b.dataset.opmGuard) { b.dataset.opmGuard = '1'; b.addEventListener('click', opmGuard, true); }
+  });
+  if (!footer) return;
+  const fin = opmFinishButtons(footer);
+  let nxt = document.getElementById('opm-footnext');
+  const last = !on || !session || opmIdx >= session.players.length - 1;
+  fin.forEach(b => { b.style.display = last ? '' : 'none'; });
+  if (last) { if (nxt) nxt.remove(); return; }
+  if (!nxt) {
+    nxt = document.createElement('button');
+    nxt.type = 'button';
+    nxt.id = 'opm-footnext';
+    nxt.className = 'btn btn-primary btn-full';
+    nxt.onclick = () => opmNext();
+    footer.appendChild(nxt);
+  }
+  const p = session.players[opmIdx + 1];
+  nxt.textContent = 'Joueur suivant : ' + p.name + ' →';
+}
+
+// ---------- Partie terminée mais pas enregistrée ----------
+const LAST_FINISHED_KEY = 'ptg_last_finished';
+function designRememberFinished() {
+  try {
+    if (!session || !Array.isArray(session.results)) return;
+    localStorage.setItem(LAST_FINISHED_KEY, JSON.stringify({ session, selectedGameId, at: Date.now() }));
+  } catch (e) {}
+}
+function designForgetFinished(id) {
+  try {
+    const raw = localStorage.getItem(LAST_FINISHED_KEY);
+    if (!raw) return;
+    if (!id || (JSON.parse(raw).session || {}).id === id) localStorage.removeItem(LAST_FINISHED_KEY);
+  } catch (e) { try { localStorage.removeItem(LAST_FINISHED_KEY); } catch (e2) {} }
+}
+function designUnsaved() {
+  try {
+    const raw = localStorage.getItem(LAST_FINISHED_KEY);
+    if (!raw) return null;
+    const x = JSON.parse(raw);
+    const s = x && x.session ? sanitizeSession(x.session) : null;
+    if (!s || !Array.isArray(s.results) || !s.results.length) return null;
+    if (Date.now() - (x.at || 0) > 14 * 86400000) { localStorage.removeItem(LAST_FINISHED_KEY); return null; }
+    if ((Array.isArray(sessions) ? sessions : []).some(o => o && o.id === s.id)) { localStorage.removeItem(LAST_FINISHED_KEY); return null; }
+    if (session && session.id === s.id) return null;
+    let cur = null;
+    try { cur = restoreCurrentSession(); } catch (e) {}
+    if (cur && cur.session && cur.session.id === s.id) return null;
+    return { s, gid: x.selectedGameId || s.gameId, at: x.at };
+  } catch (e) { return null; }
+}
+function homeRenderUnsaved() {
+  const el = document.getElementById('home-unsaved');
+  if (!el) return;
+  const u = designUnsaved();
+  if (!u) { el.innerHTML = ''; return; }
+  const w = u.s.results[0];
+  const unit = isLowGame(u.s.gameId) ? lowUnit(u.s.gameId, w.total) : (Math.abs(Number(w.total)) > 1 ? 'pts' : 'pt');
+  el.innerHTML = `<div class="home-resume" style="border-color:rgba(255,214,10,.5)">
+    <div style="flex:1;min-width:0">
+      <div class="home-label" style="color:var(--gold)">Partie terminée, pas enregistrée</div>
+      <div style="font-size:16px;font-weight:700;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.s.gameName)}</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.72);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span class="hwin">${esc(w.name)}</span> gagne avec ${esc(w.total)} ${unit} · ${esc(designWhen(new Date(u.at)).toLowerCase())}</div>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" onclick="designSaveUnsaved()">Enregistrer</button>
+    <button type="button" class="pm-x" aria-label="Oublier cette partie" onclick="designDropUnsaved()">×</button>
+  </div>`;
+}
+function designSaveUnsaved() {
+  const u = designUnsaved();
+  if (!u) { homeRenderUnsaved(); return; }
+  if (session) { toast('Termine ou abandonne la partie en cours d\'abord'); return; }
+  session = u.s;
+  selectedGameId = u.gid;
+  saveAndFinish();
+  homeRenderUnsaved();
+  renderHistory();
+}
+function designDropUnsaved() {
+  appModal(`<div style="padding:4px 0 2px">
+      <div class="modal-title" style="margin-bottom:8px">Oublier cette partie ?</div>
+      <div style="font-size:14px;color:var(--text-2);line-height:1.5;margin-bottom:18px">Elle ne pourra plus être enregistrée.</div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-glass btn-sm" onclick="closeAppModal()">Annuler</button>
+      <button class="btn btn-primary btn-sm" onclick="closeAppModal();designForgetFinished();homeRenderUnsaved()">Oublier</button>
+    </div>`);
+}
+window.addEventListener('resize', () => { clearTimeout(window.__opmRz); window.__opmRz = setTimeout(opmApply, 150); });
+
+// Clavier : les cases cliquables (jeux récents, parties, joueurs) s'ouvrent aussi avec Entrée ou Espace
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  const t = e.target;
+  if (t && t.getAttribute && t.getAttribute('role') === 'button' && t.tagName !== 'BUTTON') { e.preventDefault(); t.click(); }
+});
+
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => { designInitGame(); designAfterView('home'); });
+else { designInitGame(); designAfterView('home'); }
+
+// ============================================================
 //  SHOW RESULTS
 // ============================================================
 function showResults(results) {
+  designRememberFinished();
   session.results = results;
   session.finished = true;
   const game = GAMES[session.gameId];
-  if (game && game.reveal === true) {
+  const reveal = session.gameId === 'libre' ? freeGridOf(session).mode === 'final' : !!(game && game.reveal === true);
+  const race = raceSteps(session, results);
+  if (race) {
+    launchRace(results, race);
+  } else if (reveal) {
     launchReveal(results);
   } else {
     launchSimplePodium(results);
@@ -5682,7 +7725,6 @@ function launchSimplePodium(results) {
     </div>`;
 
   document.body.appendChild(overlay);
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
 
   // Apparition rapide de toutes les cartes
   results.forEach((r, rank) => {
@@ -5786,7 +7828,6 @@ function launchReveal(results) {
     </div>`;
 
   document.body.appendChild(overlay);
-  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
 
   // ---- Toutes les cartes apparaissent ensemble ----
   setTimeout(() => {
@@ -5849,7 +7890,504 @@ function animateScore(elemId, target, duration, isWinner) {
   requestAnimationFrame(update);
 }
 
+// ============================================================
+//  RÉVÉLATION « LA COURSE » : on rejoue la partie manche par manche
+// ============================================================
+// Utilisée pour les jeux à manches. Les totaux cumulés avancent manche par manche, les joueurs se
+// doublent en direct, puis le classement final s'affiche. La dernière étape recale toujours les
+// totaux sur les résultats officiels (bonus de fin, desserts...), donc l'arrivée est exacte.
+const RACE_COLORS = ['#64D2FF', '#FF9F0A', '#BF5AF2', '#30D158', '#FF375F', '#5E5CE6', '#66D4CF', '#FF8A80', '#C7A27C', '#E5E5EA'];
+let raceRun = null;
+
+function raceSteps(s, results) {
+  const P = (s && s.players) || [], gid = s && s.gameId, d = (s && s.data) || {};
+  if (P.length < 2 || P.length > 20 || !Array.isArray(results) || results.length !== P.length) return null;
+  const num = v => { const n = parseInt(v, 10); return isFinite(n) ? n : 0; };
+  const steps = [];
+  const add = (label, gain, tag) => steps.push({
+    label,
+    gains: Object.fromEntries(P.map(p => [p.id, gain(p.id)])),
+    tags: Object.fromEntries(P.map(p => [p.id, tag ? tag(p.id) : '']))
+  });
+  const ms = listOf(d.manches);
+  let finalLabel = 'Décompte final', low = false, target = null, unit = 'pts';
+  if (gid === 'flip7') {
+    target = 200;
+    ms.forEach((m, i) => add('Manche ' + (i + 1), pid => num(m && m.scores && m.scores[pid]), pid => m && m.bonus && m.bonus[pid] ? 'flip7' : ''));
+  } else if (gid === 'skull_king') {
+    ms.forEach((m, i) => {
+      if (!m || !m.players) return;
+      const x = pid => m.players[pid] || {};
+      if (!P.some(p => (x(p.id).mise ?? '') !== '' && (x(p.id).plis ?? '') !== '')) return; // manche pas jouée
+      add('Manche ' + (m.num || i + 1), pid => skPts(x(pid).mise ?? '', x(pid).plis ?? '', x(pid).bonus ?? '', m.cards));
+    });
+  } else if (gid === 'azul') {
+    finalLabel = 'Bonus de fin';
+    ms.forEach((m, i) => add('Manche ' + (i + 1), pid => num(m && m.scores && m.scores[pid])));
+  } else if (gid === 'small_world') {
+    ms.forEach((m, i) => add('Tour ' + (i + 1), pid => num(m && m.scores && m.scores[pid])));
+  } else if (gid === 'sushi_go') {
+    finalLabel = 'Desserts';
+    ms.forEach((m, i) => add('Manche ' + (i + 1), pid => num(m && m.scores && m.scores[pid])));
+  } else if (gid === 'cartographers') {
+    [['printemps', 'Printemps'], ['ete', 'Été'], ['automne', 'Automne'], ['hiver', 'Hiver']].forEach(([k, label]) => {
+      const S = d.saisons && d.saisons[k];
+      add(label, pid => { const x = (S && S[pid]) || {}; return num(x.obj1) + num(x.obj2) + num(x.pieces) - num(x.monstres); });
+    });
+  } else if (isLowGame(gid)) {
+    const c = LOW_GAMES[gid];
+    low = true; target = c.target; unit = c.unit;
+    ms.forEach((m, i) => add('Manche ' + (i + 1), pid => lowRoundPts(gid, P, m, pid), pid => lowDoubled(gid, P, m, pid) ? 'double' : ''));
+  } else if (gid === 'libre' && freeGridOf(s).mode === 'rounds') {
+    const g = freeGridOf(s);
+    low = g.winner === 'low'; target = g.target || null;
+    ms.forEach((m, i) => add('Manche ' + (i + 1), pid => num(m && m.scores && m.scores[pid])));
+  } else return raceCountMode(s, results, P);
+  // manches vides en fin de partie (manche suivante ouverte mais pas jouée)
+  const empty = st => P.every(p => !st.gains[p.id] && !st.tags[p.id]);
+  while (steps.length && empty(steps[steps.length - 1])) steps.pop();
+  if (steps.length < 2) return raceCountMode(s, results, P);
+  // recalage sur les totaux officiels
+  const cum = Object.fromEntries(P.map(p => [p.id, 0]));
+  steps.forEach(st => P.forEach(p => { cum[p.id] += st.gains[p.id]; }));
+  const byId = Object.fromEntries(results.map(r => [r.id, r]));
+  if (P.some(p => !byId[p.id] || !isFinite(Number(byId[p.id].total)))) return null;
+  const diff = Object.fromEntries(P.map(p => [p.id, Number(byId[p.id].total) - cum[p.id]]));
+  if (P.some(p => diff[p.id] !== 0)) {
+    add(finalLabel, pid => diff[pid]);
+    steps[steps.length - 1].isFinal = true;
+  }
+  return { steps, low, target, unit, gid };
+}
+
+// Jeux sans manches (ou une seule) : tout le monde part ensemble, les points montent à la même
+// vitesse et chacun s'arrête à son score ; le gagnant monte en dernier.
+function raceCountMode(s, results, P) {
+  const byId = Object.fromEntries(results.map(r => [r.id, r]));
+  if (P.some(p => !byId[p.id] || !isFinite(Number(byId[p.id].total)))) return null;
+  const low = lowWinsSession(s);
+  return {
+    mode: 'count', gid: s.gameId, low, target: null,
+    unit: isLowGame(s.gameId) ? LOW_GAMES[s.gameId].unit : 'pts',
+    steps: [{ label: 'Décompte final', gains: Object.fromEntries(P.map(p => [p.id, Number(byId[p.id].total)])), tags: Object.fromEntries(P.map(p => [p.id, ''])) }]
+  };
+}
+// Jeux qui ont une règle de départage : à total égal, l'ordre des résultats fait foi
+const RACE_TIEBREAK = new Set(['kingdomino', 'faraway', 'narak', 'conspiracy', 'maraudeurs', 'iaww', 'pillards', 'splendor', 'catan', 'dewan', 'libre']);
+
+// Petits sons de la course (Web Audio, rien à télécharger). Réglage gardé sur l'appareil.
+const raceSfx = {
+  ctx: null,
+  on() { try { return localStorage.getItem('ptg_race_sound') !== '0'; } catch (e) { return true; } },
+  init() {
+    if (!this.on()) return;
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!this.ctx) this.ctx = new AC();
+      if (this.ctx.state === 'suspended') this.ctx.resume();
+    } catch (e) { this.ctx = null; }
+  },
+  tone(freq, start, dur, type, vol) {
+    if (!this.ctx || !this.on()) return;
+    try {
+      const c = this.ctx, t = c.currentTime + start, o = c.createOscillator(), g = c.createGain();
+      o.type = type || 'sine';
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol || 0.1, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(c.destination);
+      o.start(t); o.stop(t + dur + 0.05);
+    } catch (e) {}
+  },
+  tick(k) { this.tone(520 * Math.pow(2, Math.min(k, 12) / 24), 0, 0.09, 'triangle', 0.07); },
+  lead() { this.tone(660, 0, 0.12, 'square', 0.04); this.tone(990, 0.1, 0.2, 'square', 0.04); },
+  roll(dur) {
+    for (let t = 0, i = 0; t < dur; i++) {
+      this.tone(110 + (i % 2) * 9, t, 0.06, 'triangle', 0.04 + 0.07 * t / dur);
+      t += Math.max(0.035, 0.12 - 0.085 * t / dur);
+    }
+  },
+  fanfare() { [523, 659, 784, 1047].forEach((f, i) => this.tone(f, i * 0.12, i === 3 ? 0.8 : 0.16, 'triangle', 0.11)); }
+};
+function raceToggleSound() {
+  const on = !raceSfx.on();
+  try { localStorage.setItem('ptg_race_sound', on ? '1' : '0'); } catch (e) {}
+  if (on) raceSfx.init();
+  const b = document.getElementById('race-sound');
+  if (b) b.textContent = on ? 'Son activé' : 'Son coupé';
+}
+
+function raceNames(list) {
+  const n = list.map(p => '<b>' + esc(p.name) + '</b>');
+  return n.length > 1 ? n.slice(0, -1).join(', ') + ' et ' + n[n.length - 1] : n[0];
+}
+function raceFmt(g) { return g > 0 ? '+' + g : g < 0 ? '−' + Math.abs(g) : '0'; }
+
+// Un fait marquant par manche, le plus important d'abord
+function raceEvents(race, players, before) {
+  const low = race.low;
+  const order = c => players.slice().sort((a, b) => low ? c[a.id] - c[b.id] : c[b.id] - c[a.id]);
+  const leaders = c => { const v = players.map(p => c[p.id]); const best = low ? Math.min(...v) : Math.max(...v); return players.filter(p => c[p.id] === best); };
+  return race.steps.map((st, k) => {
+    const prev = before[k], next = before[k + 1];
+    if (race.target) {
+      const crossed = players.filter(p => prev[p.id] < race.target && next[p.id] >= race.target);
+      if (crossed.length) return {
+        kind: 'goal', ids: crossed.map(p => p.id),
+        html: low ? `${raceNames(crossed)} ${crossed.length > 1 ? 'atteignent' : 'atteint'} ${race.target} : fin de la partie`
+                  : `${raceNames(crossed)} ${crossed.length > 1 ? 'franchissent' : 'franchit'} la ligne des ${race.target} !`
+      };
+    }
+    const L0 = k ? leaders(prev) : [], L1 = leaders(next);
+    const same = (a, b) => a.length === b.length && a.every(p => b.some(q => q.id === p.id));
+    if (L1.length === 1 && !same(L0, L1)) return { kind: 'lead', ids: [L1[0].id], html: `${raceNames(L1)} ${k ? 'prend la tête !' : 'démarre en tête'}` };
+    if (L1.length > 1 && L1.length < players.length && !same(L0, L1)) return { kind: 'lead', ids: L1.map(p => p.id), html: `Égalité en tête : ${raceNames(L1)}` };
+    const flip = players.filter(p => st.tags[p.id] === 'flip7');
+    if (flip.length) return { kind: 'tag', ids: flip.map(p => p.id), html: `Flip 7 pour ${raceNames(flip)} !` };
+    const dbl = players.filter(p => st.tags[p.id] === 'double');
+    if (dbl.length) return { kind: 'tag', ids: dbl.map(p => p.id), html: `Score doublé pour ${raceNames(dbl)}` };
+    if (k) {
+      const o0 = order(prev), o1 = order(next);
+      let best = null, up = 0;
+      players.forEach(p => { const dp = o0.indexOf(p) - o1.indexOf(p); if (dp > up) { up = dp; best = p; } });
+      if (best && up >= 2) return { kind: 'climb', ids: [best.id], html: `${raceNames([best])} remonte de ${up} places` };
+    }
+    const g = players.map(p => st.gains[p.id]);
+    const top = low ? Math.min(...g) : Math.max(...g);
+    const tops = players.filter(p => st.gains[p.id] === top);
+    if (tops.length === 1 && g.some(x => x !== top)) return { kind: 'best', ids: [tops[0].id], html: `${st.isFinal ? 'Meilleur bonus' : 'Meilleure manche'} : ${raceNames(tops)} (${raceFmt(top)})` };
+    return null;
+  });
+}
+
+function launchRace(results, race) {
+  raceStop();
+  raceSfx.init();
+  const players = session.players.slice();
+  const n = players.length, K = race.steps.length;
+  const before = [Object.fromEntries(players.map(p => [p.id, 0]))];
+  race.steps.forEach((st, k) => before.push(Object.fromEntries(players.map(p => [p.id, before[k][p.id] + (st.gains[p.id] || 0)]))));
+  let lo = 0, hi = 1;
+  before.forEach(c => players.forEach(p => { lo = Math.min(lo, c[p.id]); hi = Math.max(hi, c[p.id]); }));
+  if (race.target) hi = Math.max(hi, race.target);
+  const span = hi - lo;
+  hi += span * 0.06;
+  if (lo < 0) lo -= span * 0.04;
+  const pct = v => (v - lo) / (hi - lo) * 100;
+  // Rythme : une manche dure de 0,45 s à 1,5 s selon leur nombre, la dernière est ralentie
+  const D = Math.max(1400, Math.min(2600, Math.round(24000 / K)));
+  const sched = [];
+  let t = 1600;
+  const count = race.mode === 'count';
+  const maxAbs = Math.max(1, ...players.map(p => Math.abs(race.steps[0].gains[p.id] || 0)));
+  const countEvents = [];
+  if (count) {
+    // Une seule montée, plus longue avec beaucoup de joueurs, qui ralentit sur la fin
+    const Dc = Math.max(7000, Math.min(12000, 5000 + 1000 * n));
+    sched.push({ start: t, dur: Dc, banner: null });
+    const tot = race.steps[0].gains, groups = {};
+    players.forEach(p => { const a = Math.abs(tot[p.id]); (groups[a] = groups[a] || []).push(p); });
+    const levels = Object.keys(groups).map(Number).sort((a, b) => a - b);
+    const tAt = a => t + (1 - Math.pow(1 - a / maxAbs, 1 / 2.2)) * Dc;
+    let remaining = n;
+    levels.forEach((a, li) => {
+      const g = groups[a];
+      remaining -= g.length;
+      if (li === levels.length - 1) return; // les derniers : c'est l'arrivée
+      countEvents.push({ t: tAt(a), ids: g.map(p => p.id), html: `${raceNames(g)} ${g.length > 1 ? "s'arrêtent" : "s'arrête"} à ${esc(tot[g[0].id])}` });
+      if (remaining === 2 && n >= 3 && !race.low) {
+        const duo = players.filter(p => Math.abs(tot[p.id]) > a);
+        countEvents.push({ t: tAt(a) + 350, ids: duo.map(p => p.id), html: `Duel final : ${raceNames(duo)}`, duel: true });
+      }
+    });
+    t += Dc;
+  } else race.steps.forEach((st, k) => {
+    const last = k === K - 1 && K >= 3;
+    if (last) t += 2200;
+    const dur = last ? Math.round(D * 1.8) : D;
+    sched.push({ start: t, dur, banner: last ? t - 2200 : null });
+    t += dur;
+  });
+  const laneH = n <= 6 ? 58 : n <= 10 ? 46 : n <= 14 ? 38 : 32;
+  const unitOf = v => race.low && isLowGame(race.gid) ? lowUnit(race.gid, v) : (Math.abs(v) > 1 ? 'pts' : 'pt');
+  const flag = '<svg class="race-flag" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 14V2.5M3.5 3h9l-2.2 3 2.2 3h-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  const note = race.target
+    ? (race.low ? `Ligne rouge : ${race.target} ${unitOf(race.target)}, fin de la partie` : `Ligne d'arrivée : ${race.target} pts`)
+    : '';
+
+  const overlay = document.createElement('div');
+  overlay.className = 'reveal-overlay race-overlay';
+  overlay.id = 'reveal-overlay';
+  overlay.innerHTML = `
+    <div class="race-wrap">
+      <div class="race-ctrl">
+        <button type="button" class="race-ctrl-btn" id="race-sound" onclick="raceToggleSound()">${raceSfx.on() ? 'Son activé' : 'Son coupé'}</button>
+        <button type="button" class="race-ctrl-btn" id="race-skip" onclick="raceSkip()">Passer</button>
+      </div>
+      <div class="race-game">${esc(session.gameName)}</div>
+      <div class="race-sub">Résultats${race.low ? ' · le moins gagne' : ''}</div>
+      <div class="race-head">
+        <div class="race-live" id="race-live">
+          <div class="race-round"><span id="race-round-label">Départ</span></div>
+          <div class="race-prog"${race.mode === 'count' ? ' hidden' : ''}>${race.steps.map((_, k) => `<i id="race-seg-${k}"></i>`).join('')}</div>
+          <div class="race-event" id="race-event"></div>
+        </div>
+        <div class="race-winner" id="race-winner"></div>
+      </div>
+      <div class="race-lanes" id="race-lanes" style="height:${n * laneH}px">
+        ${players.map((p, i) => `
+        <div class="race-lane" id="race-lane-${i}" style="height:${laneH}px;transform:translateY(${i * laneH}px);--c:${RACE_COLORS[i % RACE_COLORS.length]}">
+          <div class="race-lane-in" style="animation-delay:${i * 70}ms">
+            <div class="race-pos" id="race-pos-${i}">1</div>
+            <div class="race-name">${flag}<span>${esc(p.name)}</span></div>
+            <div class="race-track">
+              ${lo < 0 ? `<div class="race-zero" style="left:${pct(0)}%"></div>` : ''}
+              ${race.target ? `<div class="race-goal${race.low ? ' low' : ''}" style="left:${pct(race.target)}%"></div>` : ''}
+              <div class="race-fill" id="race-fill-${i}"></div>
+              <div class="race-chips" id="race-chips-${i}"></div>
+            </div>
+            <div class="race-score" id="race-score-${i}">0</div>
+          </div>
+        </div>`).join('')}
+        <div class="race-banner" id="race-banner"></div>
+      </div>
+      ${note ? `<div class="race-note">${note}</div>` : ''}
+      <div id="rev-btns" class="reveal-buttons" style="max-width:520px;flex-wrap:wrap">
+        <button class="btn btn-glass" style="flex:1" onclick="showLiveDetail()">📋 Détail</button>
+        <button class="btn btn-glass" style="flex:1" onclick="shareLiveResults()">📤 Partager</button>
+        <button class="btn btn-glass" style="flex:1" onclick="closeReveal();openRematch()">🔁 Rejouer</button>
+        <button class="btn btn-glass" style="flex:1" onclick="closeReveal();newGame()">Nouvelle partie</button>
+        <button class="btn btn-primary" style="flex:1" onclick="closeReveal();saveAndFinish()">Sauvegarder</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+
+  const $ = id => document.getElementById(id);
+  raceRun = {
+    results, race, players, before, sched, D, K, laneH, pct, unitOf,
+    T_END: t + 900,
+    idx: Object.fromEntries(players.map((p, i) => [p.id, i])),
+    lanes: players.map((p, i) => $('race-lane-' + i)),
+    ins: players.map((p, i) => $('race-lane-' + i).firstElementChild),
+    fills: players.map((p, i) => $('race-fill-' + i)),
+    scores: players.map((p, i) => $('race-score-' + i)),
+    poses: players.map((p, i) => $('race-pos-' + i)),
+    flags: players.map((p, i) => $('race-lane-' + i).querySelector('.race-flag')),
+    chips: players.map((p, i) => $('race-chips-' + i)),
+    events: count ? [null] : raceEvents(race, players, before),
+    count, maxAbs, countEvents,
+    timers: []
+  };
+  raceStart(raceRun);
+}
+
+function raceStart(R) {
+  R.k = -1; R.done = false; R.bannerDone = {}; R.cevDone = {};
+  R.disp = R.players.map(p => p.id);
+  R.t0 = performance.now();
+  raceApply(R, R.before[0]);
+  let reduce = false;
+  try { reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduce) { raceFinish(R); return; }
+  R.raf = requestAnimationFrame(raceFrame);
+}
+
+function raceFrame() {
+  const R = raceRun;
+  if (!R || R.done) return;
+  const t = performance.now() - R.t0;
+  R.sched.forEach((s, i) => {
+    if (s.banner !== null && t >= s.banner && !R.bannerDone[i]) { R.bannerDone[i] = true; raceBanner(R, i); }
+  });
+  let k = -1, f = 0;
+  R.sched.forEach((s, i) => { if (t >= s.start) { k = i; f = Math.min(1, (t - s.start) / (s.dur * 0.65)); } });
+  if (k !== R.k) { R.k = k; if (k >= 0) raceOnStep(R, k); }
+  if (t >= R.T_END) { raceFinish(R); return; }
+  const vals = {};
+  if (R.count) {
+    R.countEvents.forEach((ev, i) => { if (t >= ev.t && !R.cevDone[i]) { R.cevDone[i] = true; raceCountEvent(R, ev); } });
+    const s0 = R.sched[0], x = Math.max(0, Math.min(1, (t - s0.start) / s0.dur));
+    const c = R.maxAbs * (1 - Math.pow(1 - x, 2.2));
+    R.players.forEach(p => { const tot = R.race.steps[0].gains[p.id] || 0; vals[p.id] = Math.sign(tot) * Math.min(Math.abs(tot), c); });
+  } else {
+    const e = 1 - Math.pow(1 - f, 3);
+    R.players.forEach(p => { vals[p.id] = k < 0 ? 0 : R.before[k][p.id] + (R.race.steps[k].gains[p.id] || 0) * e; });
+  }
+  raceApply(R, vals);
+  R.raf = requestAnimationFrame(raceFrame);
+}
+
+// Place les couloirs, les barres, les scores et les drapeaux de tête pour des valeurs données
+function raceApply(R, vals, finalOrder) {
+  const low = R.race.low;
+  const r = id => Math.round(vals[id]);
+  const ord = finalOrder || R.players.map(p => p.id).sort((a, b) => (low ? r(a) - r(b) : r(b) - r(a)) || R.disp.indexOf(a) - R.disp.indexOf(b));
+  if (ord.join('|') !== R.disp.join('|') || R.k < 0) {
+    R.disp = ord;
+    ord.forEach((id, pos) => { R.lanes[R.idx[id]].style.transform = `translateY(${pos * R.laneH}px)`; });
+  }
+  ord.forEach((id, pos) => {
+    if (finalOrder) return;
+    let rk = pos + 1;
+    while (rk > 1 && r(ord[rk - 2]) === r(id)) rk--;
+    const el = R.poses[R.idx[id]];
+    if (el.textContent !== String(rk)) el.textContent = rk;
+  });
+  const z = R.pct(0), top = r(ord[0]);
+  R.players.forEach((p, i) => {
+    const v = vals[p.id], x = R.pct(v);
+    R.fills[i].style.left = Math.min(x, z) + '%';
+    R.fills[i].style.width = Math.abs(x - z) + '%';
+    R.fills[i].classList.toggle('neg', v < 0);
+    const txt = String(Math.round(v));
+    if (R.scores[i].textContent !== txt) R.scores[i].textContent = txt;
+    R.flags[i].classList.toggle('on', !finalOrder && R.k >= 0 && r(p.id) === top);
+  });
+}
+
+function raceOnStep(R, k) {
+  const st = R.race.steps[k];
+  const lab = document.getElementById('race-round-label');
+  if (lab) { lab.textContent = st.label; lab.classList.remove('pop'); void lab.offsetWidth; lab.classList.add('pop'); }
+  R.race.steps.forEach((_, j) => {
+    const seg = document.getElementById('race-seg-' + j);
+    if (seg) seg.className = j < k ? 'done' : j === k ? 'cur' : '';
+  });
+  if (R.count) { raceSfx.tick(0); return; }
+  // Le fait marquant tombe quand les barres ont presque fini d'avancer
+  const ev = R.events[k], evEl = document.getElementById('race-event');
+  if (evEl && R.D >= 700) evEl.classList.add('fade');
+  R.timers.push(setTimeout(() => {
+    if (evEl && (ev || R.D >= 700)) {
+      evEl.innerHTML = ev ? ev.html : '';
+      evEl.classList.remove('pop', 'fade'); void evEl.offsetWidth; if (ev) evEl.classList.add('pop');
+    }
+    if (ev) ev.ids.forEach(id => {
+      const el = R.ins[R.idx[id]];
+      el.classList.add('hit');
+      R.timers.push(setTimeout(() => el.classList.remove('hit'), Math.max(600, R.D * 0.8)));
+    });
+    if (ev && (ev.kind === 'lead' || ev.kind === 'goal')) raceSfx.lead();
+  }, Math.round(R.sched[k].dur * 0.55)));
+  R.players.forEach((p, i) => {
+    const g = st.gains[p.id] || 0, tag = st.tags[p.id];
+    if (!g && !tag) return;
+    const good = R.race.low ? g < 0 : g > 0;
+    const c = document.createElement('div');
+    c.className = 'race-chip ' + (tag ? 'gold' : good ? 'up' : 'down');
+    c.textContent = raceFmt(g) + (tag === 'flip7' ? ' Flip 7' : tag === 'double' ? ' ×2' : '');
+    c.style.left = Math.max(6, Math.min(90, R.pct(R.before[k + 1][p.id]))) + '%';
+    R.chips[i].appendChild(c);
+    R.timers.push(setTimeout(() => c.remove(), 2200));
+  });
+  raceSfx.tick(k);
+}
+
+function raceCountEvent(R, ev) {
+  const evEl = document.getElementById('race-event');
+  if (evEl && (R.players.length <= 10 || ev.duel)) {
+    evEl.innerHTML = ev.html;
+    evEl.classList.remove('pop'); void evEl.offsetWidth; evEl.classList.add('pop');
+  }
+  ev.ids.forEach(id => {
+    const el = R.ins[R.idx[id]];
+    el.classList.add('hit');
+    R.timers.push(setTimeout(() => el.classList.remove('hit'), 700));
+  });
+  if (ev.duel) raceSfx.roll(1.2); else raceSfx.tick(3);
+}
+
+function raceBanner(R, i) {
+  const st = R.race.steps[i], el = document.getElementById('race-banner'), lanes = document.getElementById('race-lanes');
+  if (!el) return;
+  el.textContent = st.isFinal ? st.label : 'Dernière ligne droite';
+  el.classList.remove('show'); void el.offsetWidth; el.classList.add('show');
+  if (lanes) { lanes.classList.add('dim'); R.timers.push(setTimeout(() => lanes.classList.remove('dim'), 1850)); }
+  raceSfx.roll(1.9);
+}
+
+function raceFinish(R) {
+  if (!R || R.done) return;
+  R.done = true;
+  cancelAnimationFrame(R.raf);
+  R.timers.forEach(clearTimeout); R.timers = [];
+  R.chips.forEach(c => { c.innerHTML = ''; });
+  const lanes = document.getElementById('race-lanes');
+  if (lanes) lanes.classList.remove('dim');
+  R.race.steps.forEach((_, j) => { const seg = document.getElementById('race-seg-' + j); if (seg) seg.className = 'done'; });
+  const res = R.results;
+  const ranks = [];
+  const shared = !RACE_TIEBREAK.has(R.race.gid);
+  res.forEach((r, i) => { ranks.push(i > 0 && shared && Number(r.total) === Number(res[i - 1].total) ? ranks[i - 1] : i + 1); });
+  const tieBroken = !shared && res.length > 1 && Number(res[0].total) === Number(res[1].total);
+  const vals = Object.fromEntries(res.map(r => [r.id, Number(r.total)]));
+  raceApply(R, vals, res.map(r => r.id));
+  res.forEach((r, i) => {
+    const li = R.idx[r.id], pos = R.poses[li];
+    pos.textContent = ranks[i] === 1 ? '1er' : ranks[i] + 'e';
+    pos.className = 'race-pos pop' + (ranks[i] <= 3 ? ' rk' + ranks[i] : '');
+    R.lanes[li].classList.toggle('win', ranks[i] === 1);
+    R.ins[li].classList.remove('hit');
+  });
+  const winners = res.filter((r, i) => ranks[i] === 1);
+  const live = document.getElementById('race-live'), win = document.getElementById('race-winner');
+  if (live) live.classList.add('hide');
+  if (win) {
+    const tot = Number(winners[0].total);
+    const label = winners.map(w => w.name).join(' & ');
+    const fs = label.length <= 10 ? 54 : label.length <= 18 ? 40 : 30;
+    win.innerHTML = `<div class="race-win-k">${winners.length > 1 ? 'Victoire partagée' : tieBroken ? 'Vainqueur au départage' : 'Vainqueur'}</div>
+      <div class="race-win-n" style="font-size:${fs}px">${esc(label)}</div>
+      <div class="race-win-s">${esc(tot)} ${R.unitOf(tot)}</div>`;
+    win.classList.add('show');
+  }
+  const skip = document.getElementById('race-skip');
+  if (skip) { skip.textContent = 'Revoir la course'; skip.setAttribute('onclick', 'raceReplay()'); }
+  raceSfx.fanfare();
+  try { if (navigator.vibrate) navigator.vibrate([40, 60, 40]); } catch (e) {}
+  try { launchConfetti(); } catch (e) {}
+  R.timers.push(setTimeout(() => { const b = document.getElementById('rev-btns'); if (b) b.classList.add('show'); }, 1100));
+}
+
+function raceSkip() {
+  if (raceRun && !raceRun.done) raceFinish(raceRun);
+}
+
+function raceReplay() {
+  const R = raceRun;
+  if (!R) return;
+  cancelAnimationFrame(R.raf);
+  R.timers.forEach(clearTimeout); R.timers = [];
+  R.players.forEach((p, i) => {
+    R.lanes[i].classList.remove('win');
+    R.poses[i].className = 'race-pos';
+    R.ins[i].classList.remove('hit');
+  });
+  const live = document.getElementById('race-live'), win = document.getElementById('race-winner'), ev = document.getElementById('race-event');
+  if (live) live.classList.remove('hide');
+  if (win) win.classList.remove('show');
+  if (ev) ev.innerHTML = '';
+  const lab = document.getElementById('race-round-label');
+  if (lab) lab.textContent = 'Départ';
+  R.race.steps.forEach((_, j) => { const seg = document.getElementById('race-seg-' + j); if (seg) seg.className = ''; });
+  const skip = document.getElementById('race-skip');
+  if (skip) { skip.textContent = 'Passer'; skip.setAttribute('onclick', 'raceSkip()'); }
+  raceSfx.init();
+  raceStart(R);
+}
+
+function raceStop() {
+  if (!raceRun) return;
+  cancelAnimationFrame(raceRun.raf);
+  raceRun.timers.forEach(clearTimeout);
+  raceRun.done = true;
+  raceRun = null;
+}
+
 function closeReveal() {
+  raceStop();
   const o = document.getElementById('reveal-overlay');
   if (o) o.remove();
 }
@@ -5864,6 +8402,7 @@ function openRematch() {
   const g = GAMES[session.gameId];
   // Copier les joueurs de la dernière partie
   window._rematchGameId = session.gameId;
+  window._rematchGrid = session.gameId === 'libre' ? freeGridOf(session) : null;
   window._rematchPlayers = session.players.map(p => ({ name: p.name, emoji: p.emoji || '' }));
 
   const existing = document.getElementById('modal-rematch');
@@ -5879,7 +8418,7 @@ function openRematch() {
     overlay.innerHTML = `
       <div class="modal">
         <div class="modal-handle"></div>
-        <div class="modal-title" style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em">🔁 Rejouer — ${esc(g?.name || session.gameId)}</div>
+        <div class="modal-title" style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.06em">🔁 Rejouer — ${esc(session.gameName || g?.name || session.gameId)}</div>
         <p style="font-size:12px;color:var(--text-2);margin-bottom:14px">Modifie la liste si besoin puis relance.</p>
 
         <!-- Liste joueurs -->
@@ -5935,6 +8474,7 @@ function startRematch() {
   const overlay = document.getElementById('modal-rematch');
   if (overlay) overlay.remove();
   selectedGameId = window._rematchGameId;
+  if (selectedGameId === 'libre') freeGrid = window._rematchGrid;
   quickPlayers = window._rematchPlayers.map(p => ({ name: p.name, emoji: p.emoji || '' }));
   startGame();
 }
@@ -5966,9 +8506,9 @@ function renderDuel() {
     const r1 = s.results?.find(r => r.name === p1);
     const r2 = s.results?.find(r => r.name === p2);
     if (!r1 || !r2) return;
-    if (r1.total > r2.total) w1++;
-    else if (r2.total > r1.total) w2++;
-    else draws++;
+    if (r1.total === r2.total) draws++;
+    else if (s.results.indexOf(r1) < s.results.indexOf(r2)) w1++;
+    else w2++;
     scores1.push(r1.total);
     scores2.push(r2.total);
     if (!lastGame || new Date(s.savedAt) > new Date(lastGame.savedAt)) lastGame = s;
@@ -6027,6 +8567,7 @@ function generateShareCode() {
 // Sans compte : la partie reste sur l'appareil (localOnly) et pourra être ajoutée au compte plus tard
 function saveAndFinish() {
   if (!session) return;
+  designForgetFinished(session.id);
   const s = { ...session, savedAt: new Date().toISOString() };
   if (currentUser) s.userId = currentUser.uid; else s.localOnly = true;
   sessions.push(s); saveLocal();
@@ -6187,52 +8728,6 @@ function newGame() {
 // ============================================================
 //  HISTORY
 // ============================================================
-function renderHistory() {
-  const el = document.getElementById('history-list');
-  if (!el) return;
-  const query = (document.getElementById('history-search')?.value || '').toLowerCase().trim();
-  const sorted = [...sessions]
-    .filter(s => {
-      if (!query) return true;
-      return s.gameName?.toLowerCase().includes(query)
-          || s.sessionName?.toLowerCase().includes(query)
-          || s.players?.some(p => p.name?.toLowerCase().includes(query));
-    })
-    .sort((a, b) => new Date(b.savedAt) - new Date(a.savedAt));
-  if (!sorted.length) {
-    el.innerHTML = `<div class="empty"><div>${query ? 'Aucun résultat pour "' + esc(query) + '"' : 'Aucune partie enregistrée'}</div></div>`;
-    return;
-  }
-  el.innerHTML = sorted.map(s => {
-    const w = s.results?.[0];
-    const date = new Date(s.savedAt).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
-    const g = GAMES[s.gameId];
-    const banner = s.gameBanner || g?.img_banner || g?.img || '';
-    if (banner) {
-      return `<div class="history-row has-banner" onclick="showDetail('${s.id}')">
-        <div style="position:absolute;inset:0;background-image:url('${esc(cssUrl(banner))}');background-size:cover;background-position:center;filter:brightness(.32)"></div>
-        <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.75) 0%,rgba(0,0,0,.15) 100%)"></div>
-        <div style="position:relative;z-index:1;flex:1;min-width:0">
-          ${s.sessionName ? `<div style="font-size:10px;color:rgba(100,210,255,.8);font-weight:600;margin-bottom:2px">📌 ${esc(s.sessionName)}</div>` : ''}
-          <div style="font-size:15px;font-weight:700;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.9)">${esc(s.gameName)}</div>
-          <div style="font-size:12px;color:rgba(255,255,255,.65);margin-top:2px">${date} · ${esc(s.players.map(p => p.name).join(', '))}${s.localOnly ? ' · sur cet appareil' : ''}</div>
-          ${w ? `<div style="font-size:12px;font-weight:700;color:#4ade80;margin-top:3px">${esc(w.name)} · ${esc(w.total)} pts</div>` : ''}
-        </div>
-        <div style="position:relative;z-index:1;color:rgba(255,255,255,.5);font-size:18px;flex-shrink:0;margin-left:8px">›</div>
-      </div>`;
-    }
-    return `<div class="history-row" onclick="showDetail('${s.id}')">
-      <div style="font-size:20px;color:var(--accent);font-weight:700;min-width:24px;font-family:'Bebas Neue',sans-serif;flex-shrink:0">${esc(s.gameName.charAt(0))}</div>
-      <div class="history-meta">
-        ${s.sessionName ? `<div style="font-size:10px;color:var(--accent);font-weight:600;margin-bottom:2px">📌 ${esc(s.sessionName)}</div>` : ''}
-        <div class="history-game">${esc(s.gameName)}</div>
-        <div class="history-date">${date} · ${esc(s.players.map(p => p.name).join(', '))}${s.localOnly ? ' · sur cet appareil' : ''}</div>
-        ${w ? `<div class="history-winner">${esc(w.name)} · ${esc(w.total)} pts</div>` : ''}
-      </div>
-      <div class="history-arrow">›</div>
-    </div>`;
-  }).join('');
-}
 
 const SCORE_LABELS = {
   agricola:     { champs:'Champs', paturages:'Pâturages', cereales:'Céréales', legumes:'Légumes', moutons:'Moutons', sangliers:'Sangliers', boeufs:'Bœufs', stables:'Étables', cases_vides:'Cases vides', habitation:'Habitation', membres:'Membres famille', amenagements:'Aménagements', speciaux:'Pts spéciaux', mendicite:'Mendicité' },
@@ -6271,6 +8766,11 @@ function renderDetailContent(s, opts) {
     const pid = r.id;
     const d = s.data?.scores?.[pid] || {};
     const gid = s.gameId;
+
+    if (gid === 'libre') return freeDetailHTML(s, pid);
+    if (isLowGame(gid))  return lowDetailHTML(s, pid);
+    if (gid === 'yams')  return yamsDetailHTML(s, pid);
+    if (gid === 'catan') return catanDetailHTML(s, pid);
 
     // Cas spécial Flip7 : scores stockés dans data.manches[i].scores[pid]
     if (gid === 'flip7') {
@@ -6578,6 +9078,7 @@ function deleteSession() {
 //  STATS
 // ============================================================
 function renderStats() {
+  renderStatsPlayers();
   if (!sessions.length) {
     document.getElementById('stats-grid').innerHTML = '';
     document.getElementById('palmares').innerHTML = '<div class="empty"><div>Aucune partie sauvegardée</div></div>';
@@ -6632,7 +9133,8 @@ function renderStats() {
   // Grouper par jeu
   const gameMap = Object.create(null);
   sessions.forEach(s => {
-    const gid = s.gameId;
+    const gid = s.gameId === 'libre' ? 'libre:' + String(s.gameName || '').toLowerCase() : s.gameId;
+    const lowWins = lowWinsSession(s);
     if (!gameMap[gid]) gameMap[gid] = {
       name: s.gameName || GAMES[gid]?.name || gid,
       sessions: [], wins: Object.create(null), record: null
@@ -6643,7 +9145,7 @@ function renderStats() {
       gameMap[gid].wins[p.name].games++;
       // Record : meilleur score individuel
       const result = s.results?.find(r => r.name === p.name);
-      if (result && (gameMap[gid].record === null || result.total > gameMap[gid].record.total)) {
+      if (result && (gameMap[gid].record === null || (lowWins ? result.total < gameMap[gid].record.total : result.total > gameMap[gid].record.total))) {
         gameMap[gid].record = { name: p.name, total: result.total, date: s.savedAt, gameName: s.gameName };
       }
     });
@@ -6776,11 +9278,12 @@ function tnFormatLabel(info) {
     swiss: 'Système suisse · ' + (info.rounds || 3) + ' rondes' }[info.format] || 'Élimination directe';
   return f + (info.matchType === 'multi' ? ' · tables de ' + (info.tableSize || 4) : '');
 }
-function tnGameNames() { return Object.values(GAMES).map(g => g.name).sort(); }
+function tnGameNames() { return Object.values(GAMES).filter(g => g.id !== 'libre').map(g => g.name).sort(); }
 function tnGameKey(name) {
-  const n = String(name || '').trim().toLowerCase();
+  const norm = v => String(v || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const n = norm(name);
   if (!n) return null;
-  return Object.keys(GAMES).find(k => String(GAMES[k].name).toLowerCase() === n) || null;
+  return Object.keys(GAMES).find(k => k !== 'libre' && norm(GAMES[k].name) === n) || null;
 }
 function tnKnownPlayers() {
   const names = new Set();
@@ -9469,6 +11972,7 @@ auth.onAuthStateChanged(user => {
   if (user) {
     // Charger les sessions de CET utilisateur depuis Firebase
     loadUserSessions();
+    syncFreeGrids();
     // Connexion faite pendant le podium : juste fermer la fenêtre de connexion
     if (document.getElementById('reveal-overlay')) closeModal('modal-auth');
   } else {
@@ -9603,6 +12107,7 @@ function confirmClearDevice() {
     </div>`);
 }
 function clearDevice() {
+  designForgetFinished();
   sessions = sessions.filter(s => !s.localOnly);
   saveLocal();
   doDiscardSession();
@@ -10206,6 +12711,11 @@ function generateDetailShareCard(s) {
     const d = s.data?.scores?.[pid] || {};
     const gid = s.gameId;
     const rows = [];
+
+    if (gid === 'libre') return freeRows(s, pid).filter(r => r.pts !== null).map(r => ({ label: r.label, val: r.qty !== undefined ? r.qty + '×' : undefined, pts: r.pts }));
+    if (isLowGame(gid))  return lowRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
+    if (gid === 'yams')  return yamsRows(s, pid).map(r => ({ label: r.label, val: r.note || undefined, pts: r.pts }));
+    if (gid === 'catan') return catanRows(s, pid).map(r => ({ label: r.label, val: r.note || undefined, pts: r.pts }));
 
     if (gid === 'kingdomino') {
       let domaines = [];
