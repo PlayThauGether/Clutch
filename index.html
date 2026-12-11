@@ -704,6 +704,10 @@ body.on-home #restore-banner { display: none; }
 .pm-x { width: 44px; height: 44px; flex-shrink: 0; border: none; background: transparent; color: rgba(255,255,255,.6); font-size: 20px; cursor: pointer; }
 .pm-pick { min-height: 40px; padding: 0 14px 0 6px; border-radius: 20px; border: 1px solid rgba(255,255,255,.16); background: transparent; color: #fff; font: 500 14px Inter, sans-serif; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
 .pm-pick .pm-av { width: 28px; height: 28px; font-size: 12px; }
+/* Joueurs habituels : une seule ligne qui défile sur le côté, quel que soit leur nombre */
+.pm-sugg { display: flex; flex-wrap: nowrap; gap: 8px; margin: 8px -20px 0; padding: 0 20px 4px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.pm-sugg::-webkit-scrollbar { display: none; }
+.pm-sugg .pm-pick { flex-shrink: 0; white-space: nowrap; }
 
 /* En partie : un joueur à la fois */
 .opm-strip { display: flex; gap: 8px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; }
@@ -1408,7 +1412,7 @@ body.kp-open .main { padding-bottom: 380px; }
           <button class="btn btn-glass btn-sm" onclick="addModalPlayer();renderPlayerSuggestions('')" style="flex-shrink:0">+ Ajouter</button>
         </div>
         <div class="home-label" id="pm-habit-label" style="margin:14px 0 2px;display:none">Joueurs habituels</div>
-        <div id="player-suggestions" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"></div>
+        <div id="player-suggestions" class="pm-sugg"></div>
       </div>
 
       <div style="display:flex;gap:8px;margin-bottom:10px">
@@ -7052,10 +7056,11 @@ function renderPlayerSuggestions(query) {
     .filter(n => !already.includes(n.toLowerCase()))
     .filter(n => !q || n.toLowerCase().startsWith(q))
     .sort((a, b) => freq.get(b) - freq.get(a) || a.localeCompare(b, 'fr'))
-    .slice(0, q ? 8 : 10);
+    .slice(0, q ? 12 : 20);
   playerSuggestions = filtered;
   const lab = document.getElementById('pm-habit-label');
   if (lab) lab.style.display = filtered.length ? '' : 'none';
+  el.scrollLeft = 0;
   el.innerHTML = filtered.map((n, i) => `<button type="button" class="pm-pick" onclick="pickSuggestion(${i});renderPlayerSuggestions('')"><span class="pm-av">${esc(designInitial(n))}</span>${esc(n)}</button>`).join('');
 }
 
@@ -13377,7 +13382,14 @@ document.addEventListener('focusout', () => { setTimeout(() => { if (!kbTyping(d
 document.addEventListener('focusin', e => {
   const el = e.target;
   if (!el || !el.matches || !el.matches('.modal input, .modal textarea')) return;
-  setTimeout(() => { try { el.scrollIntoView({ block: 'nearest' }); } catch (x) {} }, 320);
+  setTimeout(() => {
+    try {
+      el.scrollIntoView({ block: 'nearest' });
+      // Champ prénom : on montre aussi la ligne des joueurs habituels juste en dessous
+      const sug = el.id === 'modal-player-input' && document.getElementById('player-suggestions');
+      if (sug && sug.children.length) sug.scrollIntoView({ block: 'nearest' });
+    } catch (x) {}
+  }, 320);
 });
 
 // ---- SERVICE WORKER ----
