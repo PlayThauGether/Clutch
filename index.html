@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://apis.google.com https://www.google.com https://www.recaptcha.net https://*.firebasedatabase.app https://*.firebaseio.com; connect-src 'self' https://*.googleapis.com https://www.google.com https://*.firebasedatabase.app wss://*.firebasedatabase.app https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://accounts.google.com https://apis.google.com https://www.google.com https://recaptcha.google.com https://www.recaptcha.net; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#0d1117">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -485,6 +485,20 @@ body::before {
 .modal-handle { width: 36px; height: 4px; background: var(--glass-hi); border-radius: 2px; margin: 10px auto 18px; }
 .modal-title { font-size: 18px; font-weight: 700; margin-bottom: 16px; }
 .modal-actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 18px; }
+/* Fenêtres : les boutons d'action restent visibles en bas, même clavier ouvert */
+.modal .modal-actions:last-child {
+  position: sticky; bottom: calc(-1 * max(env(safe-area-inset-bottom), 24px)); z-index: 2;
+  margin-left: -20px; margin-right: -20px; margin-bottom: calc(-1 * max(env(safe-area-inset-bottom), 24px));
+  padding: 12px 20px max(env(safe-area-inset-bottom), 16px);
+  background: rgb(15,22,41); border-top: 1px solid var(--border);
+}
+#modal-players .modal { overflow-y: auto !important; overscroll-behavior: contain; }
+body.kb-open .bnav { display: none !important; }
+.modal { scroll-padding-bottom: 96px; }
+#modal-players .modal .modal-actions:last-child { bottom: 0; margin-bottom: -20px; }
+/* iPhone : la fenêtre se cale au-dessus du clavier */
+.modal-overlay.open { top: var(--vv-top, 0px); bottom: auto; height: var(--vv-h, 100%); }
+.modal-overlay.open .modal { max-height: min(88dvh, calc(var(--vv-h, 100dvh) - 12px)); }
 
 /* ---- END GAME ALERT ---- */
 .end-alert {
@@ -13341,6 +13355,30 @@ function confirmImportCode() {
 init();
 loadGameImages();
 loadAudioConfig();
+
+// ---- CLAVIER : les fenêtres restent au-dessus du clavier ----
+(function keyboardFit() {
+  const vv = window.visualViewport;
+  if (!vv) return;
+  const root = document.documentElement;
+  const fit = () => {
+    root.style.setProperty('--vv-h', vv.height + 'px');
+    root.style.setProperty('--vv-top', vv.offsetTop + 'px');
+  };
+  vv.addEventListener('resize', fit);
+  vv.addEventListener('scroll', fit);
+  fit();
+})();
+// Pendant qu'on tape au clavier, la barre du bas se cache (elle remonterait au-dessus du clavier)
+const kbTyping = el => !!(el && el.matches && el.matches('input, textarea, [contenteditable="true"]') && !el.readOnly &&
+  el.getAttribute('inputmode') !== 'none' && !/^(button|checkbox|radio|range|file|color|submit|reset)$/.test(el.type || ''));
+document.addEventListener('focusin', e => { document.body.classList.toggle('kb-open', kbTyping(e.target)); });
+document.addEventListener('focusout', () => { setTimeout(() => { if (!kbTyping(document.activeElement)) document.body.classList.remove('kb-open'); }, 60); });
+document.addEventListener('focusin', e => {
+  const el = e.target;
+  if (!el || !el.matches || !el.matches('.modal input, .modal textarea')) return;
+  setTimeout(() => { try { el.scrollIntoView({ block: 'nearest' }); } catch (x) {} }, 320);
+});
 
 // ---- SERVICE WORKER ----
 if ('serviceWorker' in navigator) {
