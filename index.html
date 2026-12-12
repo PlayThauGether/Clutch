@@ -1788,6 +1788,10 @@ const GAMES_DEF = {
     img:'', img_banner:'' },
   catan:         { id:'catan', reveal:true, rules:'https://media.play-in.com/pdf/rules_games/catan_regles_fr.pdf', name:'Catan', emoji:'', desc:'Décompte final · 10 points', maxPlayers: 4,
     img:'', img_banner:'' },
+  tarot:         { id:'tarot', reveal:false, rules:'https://www.fftarot.fr/assets/documents/R-RO201206.pdf', name:'Tarot', emoji:'', desc:'Donnes · règles FFT', maxPlayers: 5, minPlayers: 3,
+    img:'', img_banner:'' },
+  uno:           { id:'uno', reveal:false, rules:'https://www.joueclub.fr/contenu/les-regles-officielles-du-uno.html', name:'Uno', emoji:'', desc:'Manches · fin à 500', maxPlayers: 10,
+    img:'', img_banner:'' },
   flip7:         { id:'flip7', reveal:false, rules:'https://media.play-in.com/pdf/rules_games/flip_7_fr.pdf',         name:'Flip 7',                     emoji:'', desc:'Stop ou encore · 200 pts', maxPlayers: 18,
     img:'', img_banner:'' },
   iaww:          { id:'iaww', reveal:true, rules:'https://trukmuchspot.fr/wp-content/uploads/2020/03/Wonderful-World-regles.pdf',          name:"It's a Wonderful World",     emoji:'', desc:'Décompte final · 4 tours', maxPlayers: 5,
@@ -2279,7 +2283,7 @@ function renderGameGrid() {
       <div class="game-card-content">
         <div class="game-name">${esc(g.name)}</div>
         <div class="game-desc">${esc(g.desc)}</div>
-        <div class="game-max">max ${g.maxPlayers} joueurs</div>
+        <div class="game-max">${gamePlayersLabel(g)}</div>
       </div>
     </div>`;
   }).join('');
@@ -2299,7 +2303,7 @@ function openPlayersModal(id) {
   const g = GAMES[id];
   if (!g) return;
   document.getElementById('players-modal-title').textContent = g.name;
-  document.getElementById('players-modal-desc').textContent = g.desc + ' · max ' + g.maxPlayers + ' joueurs';
+  document.getElementById('players-modal-desc').textContent = g.desc + ' · ' + gamePlayersLabel(g);
   // Bannière du jeu
   const banner = g.img_banner || g.img || '';
   const bg = document.getElementById('players-modal-banner-bg');
@@ -2521,7 +2525,7 @@ function closeFingerChooser() {
 
 function updateStartBtn() {
   const btn = document.getElementById('modal-start-btn');
-  if (btn) btn.disabled = quickPlayers.length < 2;
+  if (btn) btn.disabled = quickPlayers.length < (selectedGameId ? gameMinPlayers(selectedGameId) : 2);
 }
 
 function startGameFromModal() {
@@ -2536,6 +2540,7 @@ let sessionNameValue = '';
 
 function startGame() {
   if (!selectedGameId || quickPlayers.length < 2) return;
+  if (quickPlayers.length < gameMinPlayers(selectedGameId)) { toast(GAMES[selectedGameId].name + ' se joue à partir de ' + gameMinPlayers(selectedGameId) + ' joueurs'); return; }
   if (selectedGameId === 'libre' && !freeGrid) { openFreeGridPicker(); return; }
   const g = GAMES[selectedGameId];
   mancheIdx = 0;
@@ -2573,6 +2578,8 @@ function startGame() {
   if (isLowGame(g.id))          initLowGame();
   if (g.id === 'yams')          initYams();
   if (g.id === 'catan')         initCatan();
+  if (g.id === 'tarot')         initTarot();
+  if (g.id === 'uno')           initUno();
   showView('game');
   renderCurrentManche();
   requestWakeLock();
@@ -4914,6 +4921,8 @@ function renderCurrentManche() {
   if (isLowGame(session.gameId))          renderLowGame();
   if (session.gameId === 'yams')          renderYams();
   if (session.gameId === 'catan')         renderCatan();
+  if (session.gameId === 'tarot')         renderTarot();
+  if (session.gameId === 'uno')           renderUno();
   saveCurrentSession();
 }
 
@@ -5013,6 +5022,8 @@ function openManchesModal() {
   if (gameId === 'libre') html = freeManchesHTML();
   if (isLowGame(gameId))  html = lowManchesHTML();
   if (gameId === 'yams')  html = yamsManchesHTML();
+  if (gameId === 'tarot') html = tarotManchesHTML();
+  if (gameId === 'uno')   html = unoManchesHTML();
 
   document.getElementById('modal-manches-content').innerHTML = `<div class="manches-panel">${html}</div>`;
   document.getElementById('modal-manches').classList.add('open');
@@ -5036,6 +5047,8 @@ function finishGame(gameId) {
   if (isLowGame(gameId))  results = lowResults();
   if (gameId === 'yams')  results = yamsResults();
   if (gameId === 'catan') results = catanResults();
+  if (gameId === 'tarot') results = tarotResults();
+  if (gameId === 'uno')   results = unoResults();
 
   if (gameId === 'flip7') {
     data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
@@ -7030,7 +7043,7 @@ function renderModalPlayers() {
   const btn = document.getElementById('modal-start-btn');
   if (!list) return;
   if (!quickPlayers.length) {
-    list.innerHTML = '<div style="font-size:13px;color:var(--text-2);padding:4px 0">Ajoute au moins 2 joueurs pour lancer</div>';
+    list.innerHTML = `<div style="font-size:13px;color:var(--text-2);padding:4px 0">Ajoute au moins ${selectedGameId ? gameMinPlayers(selectedGameId) : 2} joueurs pour lancer</div>`;
   } else {
     list.innerHTML = quickPlayers.map((p, i) => `
       <div style="display:flex;align-items:center;gap:8px;
@@ -7044,7 +7057,9 @@ function renderModalPlayers() {
           style="background:none;border:none;color:var(--text-3);font-size:16px;cursor:pointer;padding:0 4px;line-height:1">×</button>
       </div>`).join('');
   }
-  if (btn) btn.disabled = quickPlayers.length < 2;
+  const minP = selectedGameId ? gameMinPlayers(selectedGameId) : 2;
+  if (btn) btn.disabled = quickPlayers.length < minP;
+  if (quickPlayers.length && quickPlayers.length < minP) list.insertAdjacentHTML('beforeend', `<div style="font-size:12px;color:var(--text-2);padding:2px 0">Ce jeu se joue à partir de ${minP} joueurs</div>`);
   const shuffleBtn = document.getElementById('modal-shuffle-btn');
   if (shuffleBtn) shuffleBtn.disabled = quickPlayers.length < 2;
   const inp = document.getElementById('modal-player-input');
@@ -7564,7 +7579,7 @@ function toolRenderPick() {
     <button type="button" class="btn btn-primary btn-full" onclick="toolPickGo()">Tirer un jeu au sort</button>`;
 }
 function toolPickGo() {
-  const list = Object.values(GAMES).filter(g => g.id !== 'libre' && (g.maxPlayers || 0) >= toolPickN);
+  const list = Object.values(GAMES).filter(g => g.id !== 'libre' && (g.maxPlayers || 0) >= toolPickN && (g.minPlayers || 2) <= toolPickN);
   const out = document.getElementById('pick-out');
   if (!out) return;
   if (!list.length) { out.innerHTML = '<div style="color:var(--text-2)">Aucun jeu pour ce nombre de joueurs</div>'; return; }
@@ -7878,6 +7893,452 @@ function usageReset() {
 }
 
 // ============================================================
+//  TAROT (règlement officiel FFT, version du 1er juillet 2012)
+// ============================================================
+// Points à faire selon les bouts : 56 / 51 / 41 / 36. Contrat = 25 + écart, multiplié par
+// 1 (Prise), 2 (Garde), 4 (Garde Sans), 6 (Garde Contre). Petit au bout : 10 × coefficient au camp
+// qui le mène, quel que soit le résultat. Poignée : 20 / 30 / 40, non multipliée, au camp vainqueur.
+// Chelem : +400 annoncé et réalisé, +200 réalisé sans annonce, −200 annoncé et chuté,
+// +200 à chaque défenseur si la défense le réalise. Chaque défenseur marque le même score ;
+// le preneur marque l'opposé de leur somme (2/3 preneur, 1/3 partenaire à cinq).
+// À 3 et 5 joueurs, le demi-point va au camp gagnant.
+const TAROT_NEED = [56, 51, 41, 36];
+const TAROT_CONTRATS = [
+  { id: 'prise',   label: 'Prise',        coef: 1 },
+  { id: 'garde',   label: 'Garde',        coef: 2 },
+  { id: 'gsans',   label: 'Garde sans',   coef: 4 },
+  { id: 'gcontre', label: 'Garde contre', coef: 6 }
+];
+const TAROT_POIGNEE = { simple: 20, double: 30, triple: 40 };
+const TAROT_POIGNEE_ATOUTS = { 3: [13, 15, 18], 4: [10, 13, 15], 5: [8, 10, 13] };
+const TAROT_CHELEM = [
+  { id: '',        label: 'Aucun',               bonus: 0 },
+  { id: 'annonce', label: 'Annoncé et réussi',   bonus: 400 },
+  { id: 'rate',    label: 'Annoncé et chuté',    bonus: -200 },
+  { id: 'sans',    label: 'Réussi sans annonce', bonus: 200 },
+  { id: 'def',     label: 'Réussi par la défense', bonus: -200 }
+];
+function tarotNewDonne() {
+  return { preneur: null, partenaire: null, contrat: null, bouts: null, points: '', demi: false, petit: '', poigneeAtt: '', poigneeDef: '', chelem: '' };
+}
+function initTarot() {
+  if (session.data.manches) return; // restauration
+  session.data = { manches: [tarotNewDonne()] };
+}
+function tarotCoef(id) { const c = TAROT_CONTRATS.find(x => x.id === id); return c ? c.coef : 0; }
+// Calcul d'une donne. Renvoie null tant qu'il manque une information.
+function tarotCalc(players, m) {
+  if (!m || !players || players.length < 3 || players.length > 5) return null;
+  const n = players.length;
+  const ids = players.map(p => p.id);
+  if (!ids.includes(m.preneur) || !tarotCoef(m.contrat)) return null;
+  const bouts = parseInt(m.bouts);
+  if (!(bouts >= 0 && bouts <= 3)) return null;
+  const raw = String(m.points ?? '').trim();
+  if (raw === '' || !/^\d+$/.test(raw)) return null;
+  let made = Math.min(91, parseInt(raw, 10)) + (m.demi && n !== 4 ? 0.5 : 0);
+  if (made > 91) made = 91;
+  let partner = null;
+  if (n === 5) {
+    if (m.partenaire === 'seul') partner = null;
+    else if (ids.includes(m.partenaire) && m.partenaire !== m.preneur) partner = m.partenaire;
+    else return null; // à cinq, il faut dire avec qui joue le preneur
+  }
+  const coef = tarotCoef(m.contrat);
+  const need = TAROT_NEED[bouts];
+  const win = made >= need;
+  const counted = win ? Math.ceil(made) : Math.floor(made); // le demi-point va au camp gagnant
+  const ecart = Math.abs(counted - need);
+  const sign = win ? 1 : -1;
+  const contrat = sign * (25 + ecart) * coef;
+  const petit = m.petit === 'att' ? 10 * coef : m.petit === 'def' ? -10 * coef : 0;
+  const poignee = sign * ((TAROT_POIGNEE[m.poigneeAtt] || 0) + (TAROT_POIGNEE[m.poigneeDef] || 0));
+  const ch = TAROT_CHELEM.find(c => c.id === (m.chelem || ''));
+  const chelem = ch ? ch.bonus : 0;
+  const d = contrat + petit + poignee + chelem; // ce que chaque défenseur paie (ou reçoit si négatif)
+  const defenders = ids.filter(id => id !== m.preneur && id !== partner);
+  const pts = {};
+  defenders.forEach(id => { pts[id] = -d; });
+  const attack = d * defenders.length;
+  if (partner) { pts[m.preneur] = attack * 2 / 3; pts[partner] = attack / 3; }
+  else pts[m.preneur] = attack;
+  return { win, made, counted, need, ecart, coef, contrat, petit, poignee, chelem, d, partner, pts };
+}
+function tarotTotals(s) {
+  const out = {};
+  (s.players || []).forEach(p => { out[p.id] = 0; });
+  listOf(s.data && s.data.manches).forEach(m => {
+    const r = tarotCalc(s.players || [], m);
+    if (r) Object.keys(r.pts).forEach(id => { out[id] += r.pts[id]; });
+  });
+  return out;
+}
+function tarotNum(v) { return v < 0 ? '−' + Math.abs(v) : String(v); }
+function tarotFmt(v) { return v > 0 ? '+' + v : v < 0 ? '−' + Math.abs(v) : '0'; }
+function tarotRole(m, r, pid) {
+  if (!m || !r) return '';
+  if (pid === m.preneur) return 'preneur';
+  if (r.partner && pid === r.partner) return 'partenaire';
+  return 'défense';
+}
+function tarotSummary(players, m, r) {
+  const c = TAROT_CONTRATS.find(x => x.id === m.contrat);
+  const p = players.find(x => x.id === m.preneur);
+  if (!r || !c || !p) return '';
+  return `${p.name} · ${c.label} ${r.win ? 'gagnée' : 'chutée'} de ${r.ecart}`;
+}
+function renderTarot() {
+  const { players, data } = session;
+  const n = players.length;
+  if (!data.manches || !data.manches.length) data.manches = [tarotNewDonne()];
+  if (mancheIdx > data.manches.length - 1) mancheIdx = data.manches.length - 1;
+  const m = data.manches[mancheIdx];
+  const r = tarotCalc(players, m);
+  const tots = tarotTotals(session);
+  const best = Math.max(...players.map(p => tots[p.id]));
+  const played = data.manches.some(x => tarotCalc(players, x));
+  const seg = (on, onclick, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="${onclick}">${txt}</button>`;
+  const atouts = TAROT_POIGNEE_ATOUTS[n] || TAROT_POIGNEE_ATOUTS[4];
+  const poigneeSegs = key => seg(!m[key], `tarotSet('${key}','')`, 'Aucune') +
+    ['simple', 'double', 'triple'].map((k, i) => seg(m[key] === k, `tarotSet('${key}','${k}')`, `${k[0].toUpperCase() + k.slice(1)} (${atouts[i]})`)).join('');
+  const bouts = parseInt(m.bouts);
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('tarot', 'Donnes · règles FFT · le plus haut total gagne',
+        '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>' +
+        '<button class="game-hero-btn" onclick="prevManche()"' + (mancheIdx === 0 ? ' disabled' : '') + '>‹</button>' +
+        '<span class="game-hero-num">' + (mancheIdx + 1) + '/' + data.manches.length + '</span>' +
+        '<button class="game-hero-btn" onclick="tarotNextDonne()">›</button>')}
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Preneur</div>
+        <div class="tn-segs">${players.map(p => seg(m.preneur === p.id, `tarotSet('preneur','${p.id}')`, esc(p.name))).join('')}</div>
+      </div>
+      ${n === 5 ? `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Partenaire</div>
+        <div style="font-size:11px;color:var(--text-2);margin-bottom:8px">Le joueur qui a le roi appelé. « Seul » si le roi est au chien ou si le preneur s'est appelé lui-même.</div>
+        <div class="tn-segs">${seg(m.partenaire === 'seul', `tarotSet('partenaire','seul')`, 'Seul')}${players.filter(p => p.id !== m.preneur).map(p => seg(m.partenaire === p.id, `tarotSet('partenaire','${p.id}')`, esc(p.name))).join('')}</div>
+      </div>` : ''}
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Contrat</div>
+        <div class="tn-segs">${TAROT_CONTRATS.map(c => seg(m.contrat === c.id, `tarotSet('contrat','${c.id}')`, `${c.label} ×${c.coef}`)).join('')}</div>
+      </div>
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Bouts du preneur</div>
+        <div class="tn-segs">${[0, 1, 2, 3].map(b => seg(bouts === b, `tarotSet('bouts',${b})`, String(b))).join('')}</div>
+        <div style="font-size:12px;color:var(--text-2);margin-top:8px">${bouts >= 0 && bouts <= 3 ? `Il faut ${TAROT_NEED[bouts]} points` : '0 bout : 56 · 1 : 51 · 2 : 41 · 3 : 36'}</div>
+      </div>
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Points faits par ${n === 5 && m.partenaire && m.partenaire !== 'seul' ? 'le preneur et son partenaire' : 'le preneur'}</div>
+        <div style="font-size:11px;color:var(--text-2);margin-bottom:8px">Sur 91. Le chien compte pour le preneur, sauf en Garde contre où il compte pour la défense.</div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <input type="text" inputmode="numeric" class="score-input" id="tarot-pts" placeholder="0" style="max-width:110px" value="${esc(m.points ?? '')}"
+            oninput="tarotPoints(this.value)" onblur="safeRerender(event, renderTarot)">
+          ${n !== 4 ? `<button type="button" class="tn-seg${m.demi ? ' on' : ''}" style="min-width:0" onclick="tarotSet('demi',${m.demi ? 'false' : 'true'})">et demi (½)</button>` : ''}
+        </div>
+      </div>
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Petit au bout</div>
+        <div style="font-size:11px;color:var(--text-2);margin-bottom:8px">Le camp qui a fait le dernier pli avec le Petit dedans.</div>
+        <div class="tn-segs">${seg(!m.petit, `tarotSet('petit','')`, 'Non')}${seg(m.petit === 'att', `tarotSet('petit','att')`, 'Attaque')}${seg(m.petit === 'def', `tarotSet('petit','def')`, 'Défense')}</div>
+      </div>
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Poignées</div>
+        <div style="font-size:11px;color:var(--text-2);margin-bottom:8px">20, 30 ou 40 points, toujours pour le camp qui gagne la donne.</div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:6px">Montrée par l'attaque</div>
+        <div class="tn-segs" style="margin-bottom:10px">${poigneeSegs('poigneeAtt')}</div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:6px">Montrée par la défense</div>
+        <div class="tn-segs">${poigneeSegs('poigneeDef')}</div>
+      </div>
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Chelem</div>
+        <div class="tn-segs" style="flex-wrap:wrap">${TAROT_CHELEM.map(c => `<button type="button" class="tn-seg${(m.chelem || '') === c.id ? ' on' : ''}" style="min-width:0;flex:1 1 40%" onclick="tarotSet('chelem','${c.id}')">${c.label}</button>`).join('')}</div>
+      </div>
+      <div id="tarot-res">${tarotResultHTML(players, m, r)}</div>
+      ${players.map(p => {
+        const t = tots[p.id];
+        const isBest = played && t === best;
+        return `<div class="player-card-a${isBest ? ' leader' : ''}">
+          <div class="pca-header">
+            <span class="pca-name">${esc(p.name)} <span style="font-size:11px;color:var(--text-2);font-weight:500" id="tarot-role-${p.id}">${r ? esc(tarotRole(m, r, p.id)) : ''}</span></span>
+            <span class="pca-total" style="color:${isBest ? 'var(--green)' : 'var(--text-2)'}">Total : <span id="tarot-tot-${p.id}">${esc(tarotNum(t))}</span></span>
+          </div>
+          <div style="font-size:13px;color:var(--text-2)">Cette donne : <strong id="tarot-don-${p.id}" style="color:var(--text)">${r ? esc(tarotFmt(r.pts[p.id])) : '–'}</strong></div>
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        <button class="btn btn-glass" style="flex:1" onclick="finishGame('tarot')">Terminer</button>
+        <button class="btn btn-primary" style="flex:2" onclick="tarotNextDonne()">Donne suivante →</button>
+      </div>
+    </div>`;
+}
+function tarotResultHTML(players, m, r) {
+  if (!r) {
+    const miss = [];
+    if (!players.some(p => p.id === m.preneur)) miss.push('le preneur');
+    if (players.length === 5 && !(m.partenaire === 'seul' || players.some(p => p.id === m.partenaire && p.id !== m.preneur))) miss.push('le partenaire');
+    if (!tarotCoef(m.contrat)) miss.push('le contrat');
+    if (!(parseInt(m.bouts) >= 0)) miss.push('les bouts');
+    if (String(m.points ?? '').trim() === '') miss.push('les points');
+    return `<div class="card" style="margin-bottom:10px;padding:10px 12px;font-size:13px;color:var(--text-2)">Il manque ${esc(miss.join(', ').replace(/, ([^,]*)$/, ' et $1'))}.</div>`;
+  }
+  const lines = [`Contrat : ${tarotFmt(r.contrat)} (25 + ${r.ecart}${r.coef > 1 ? ', ×' + r.coef : ''})`];
+  if (r.petit) lines.push(`Petit au bout : ${tarotFmt(r.petit)}`);
+  if (r.poignee) lines.push(`Poignée : ${tarotFmt(r.poignee)}`);
+  if (r.chelem) lines.push(`Chelem : ${tarotFmt(r.chelem)}`);
+  const half = r.made % 1 ? ` · ${String(r.made).replace('.', ',')} compté ${r.counted}` : '';
+  const chelemCheck = (m.chelem === 'annonce' || m.chelem === 'sans') && !r.win
+    ? `<div style="font-size:12px;color:var(--gold);margin-top:6px">Un chelem réussi veut dire que l'attaque a fait tous les plis : vérifie les points.</div>` : '';
+  return `<div class="card" style="margin-bottom:10px;padding:10px 12px;border-color:${r.win ? 'rgba(48,209,88,.35)' : 'rgba(255,69,58,.35)'}">
+    <div style="font-size:15px;font-weight:700;color:${r.win ? 'var(--green)' : 'var(--red)'};margin-bottom:4px">${r.win ? 'Contrat réussi' : 'Contrat chuté'} de ${r.ecart}</div>
+    <div style="font-size:12px;color:var(--text-2);margin-bottom:6px">${r.counted} points pour ${r.need} demandés${half}</div>
+    <div style="font-size:13px;color:var(--text);line-height:1.5">${lines.map(esc).join('<br>')}</div>
+    <div style="font-size:13px;color:var(--text);margin-top:6px">Chaque défenseur : <strong>${esc(tarotFmt(-r.d))}</strong></div>
+    ${chelemCheck}
+  </div>`;
+}
+// Mise à jour sans tout redessiner (le champ points garde le focus)
+function tarotRefresh() {
+  const { players } = session, m = session.data.manches[mancheIdx];
+  const r = tarotCalc(players, m), tots = tarotTotals(session);
+  const box = document.getElementById('tarot-res');
+  if (box) box.innerHTML = tarotResultHTML(players, m, r);
+  players.forEach(p => {
+    const a = document.getElementById('tarot-don-' + p.id); if (a) a.textContent = r ? tarotFmt(r.pts[p.id]) : '–';
+    const b = document.getElementById('tarot-tot-' + p.id); if (b) b.textContent = tarotNum(tots[p.id]);
+    const c = document.getElementById('tarot-role-' + p.id); if (c) c.textContent = r ? tarotRole(m, r, p.id) : '';
+  });
+}
+function tarotPoints(val) {
+  const m = session.data.manches[mancheIdx];
+  const t = String(val).replace(/[^\d]/g, '');
+  m.points = t === '' ? '' : String(Math.min(91, parseInt(t, 10)));
+  const inp = document.getElementById('tarot-pts');
+  if (inp && inp.value !== m.points) inp.value = m.points;
+  tarotRefresh();
+  saveCurrentSessionDebounced();
+}
+function tarotSet(key, val) {
+  const m = session.data.manches[mancheIdx];
+  if (!m || !(key in tarotNewDonne())) return;
+  if (key === 'preneur') {
+    m.preneur = m.preneur === val ? null : val;
+    if (m.partenaire === m.preneur) m.partenaire = null;
+  } else if (key === 'bouts') {
+    const b = parseInt(val); m.bouts = m.bouts === b ? null : b;
+  } else if (key === 'demi') {
+    m.demi = !!val;
+  } else {
+    m[key] = m[key] === val && val !== '' ? (key === 'contrat' || key === 'partenaire' ? null : '') : val;
+  }
+  renderTarot();
+  saveCurrentSessionDebounced();
+}
+function tarotNextDonne() {
+  const data = session.data;
+  if (mancheIdx < data.manches.length - 1) { mancheIdx++; renderTarot(); return; }
+  if (!tarotCalc(session.players, data.manches[mancheIdx])) { toast('Termine la donne avant de passer à la suivante'); return; }
+  data.manches.push(tarotNewDonne());
+  mancheIdx = data.manches.length - 1;
+  renderTarot();
+  saveCurrentSessionDebounced();
+}
+function tarotResults() {
+  const tots = tarotTotals(session);
+  return session.players.map(p => ({ ...p, total: tots[p.id] })).sort((a, b) => b.total - a.total);
+}
+function tarotRows(s, pid) {
+  const rows = [];
+  listOf(s.data && s.data.manches).forEach((m, i) => {
+    const r = tarotCalc(s.players || [], m);
+    if (!r) return;
+    const c = TAROT_CONTRATS.find(x => x.id === m.contrat);
+    rows.push({ label: `Donne ${i + 1} · ${tarotRole(m, r, pid)} · ${c ? c.label : ''} ${r.win ? 'gagnée' : 'chutée'}`, pts: r.pts[pid] });
+  });
+  return rows;
+}
+function tarotDetailHTML(s, pid) {
+  return tarotRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      <span style="color:${r.pts >= 0 ? 'var(--accent)' : 'var(--red)'};font-weight:700;font-size:12px">${esc(tarotFmt(r.pts))} pts</span>
+    </div>`).join('');
+}
+function tarotManchesHTML() {
+  const { players, data } = session;
+  const tots = tarotTotals(session);
+  let html = '';
+  data.manches.forEach((m, mi) => {
+    const r = tarotCalc(players, m);
+    html += `<div class="manche-summary" onclick="goToManche(${mi});closeModal('modal-manches')">
+      <div class="manche-summary-num">Donne ${mi + 1}</div>
+      <div class="manche-summary-scores">${r ? esc(tarotSummary(players, m, r)) + '<br>' + players.map(p => `${esc(p.name)}: ${esc(tarotFmt(r.pts[p.id]))}`).join(' · ') : 'Pas encore remplie'}</div>
+      <span style="color:var(--text-3)">›</span>
+    </div>`;
+  });
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+    <strong style="color:var(--text)">Totaux</strong><br>
+    ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${esc(tarotNum(tots[p.id]))} pts</strong>`).join(' · ')}
+  </div>`;
+  return html;
+}
+
+// ============================================================
+//  UNO (règles officielles)
+// ============================================================
+// Le gagnant d'une manche (plus de cartes en main) marque le total des points restant dans la main
+// des autres joueurs : cartes 0 à 9 = leur chiffre, +2 / Inversion / Passe ton tour = 20, Joker / +4 = 50.
+// La partie s'arrête dès qu'un joueur atteint 500 points.
+const UNO_TARGET = 500;
+function initUno() {
+  if (session.data.manches) return; // restauration
+  session.data = { manches: [{ winner: null, hands: {} }] };
+}
+function unoRoundPts(players, m, pid) {
+  if (!m || !m.winner || !players.some(p => p.id === m.winner)) return 0;
+  if (pid !== m.winner) return 0;
+  return players.filter(p => p.id !== m.winner).reduce((s, p) => s + (parseInt(m.hands && m.hands[p.id]) || 0), 0);
+}
+function unoTotals(s) {
+  const out = {};
+  (s.players || []).forEach(p => {
+    out[p.id] = listOf(s.data && s.data.manches).reduce((sum, m) => sum + unoRoundPts(s.players, m, p.id), 0);
+  });
+  return out;
+}
+function unoEnded() {
+  const tots = unoTotals(session);
+  return session.players.some(p => tots[p.id] >= UNO_TARGET);
+}
+function renderUno() {
+  const { players, data } = session;
+  if (!data.manches || !data.manches.length) data.manches = [{ winner: null, hands: {} }];
+  if (mancheIdx > data.manches.length - 1) mancheIdx = data.manches.length - 1;
+  const m = data.manches[mancheIdx];
+  if (!m.hands) m.hands = {};
+  const tots = unoTotals(session);
+  const ended = unoEnded();
+  const reached = players.filter(p => tots[p.id] >= UNO_TARGET);
+  const best = Math.max(...players.map(p => tots[p.id]));
+  const seg = (on, onclick, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="${onclick}">${txt}</button>`;
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('uno', 'Fin à ' + UNO_TARGET + ' points · le plus haut total gagne',
+        '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>' +
+        '<button class="game-hero-btn" onclick="prevManche()"' + (mancheIdx === 0 ? ' disabled' : '') + '>‹</button>' +
+        '<span class="game-hero-num">' + (mancheIdx + 1) + '/' + data.manches.length + '</span>' +
+        '<button class="game-hero-btn" onclick="unoNextRound()">›</button>')}
+      ${reached.length ? `<div class="end-alert"><strong>${esc(reached.map(p => p.name).join(' & '))}</strong> ${reached.length > 1 ? 'ont' : 'a'} atteint ${UNO_TARGET} points : fin de la partie !</div>` : ''}
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Qui n'a plus de cartes ?</div>
+        <div class="tn-segs">${players.map(p => seg(m.winner === p.id, `unoSetWinner('${p.id}')`, esc(p.name))).join('')}</div>
+        <div style="font-size:11px;color:var(--text-2);margin-top:8px;line-height:1.45">Il marque les points restant dans la main des autres. Cartes de 0 à 9 : leur chiffre · +2, Inversion, Passe ton tour : 20 · Joker, +4 : 50.</div>
+      </div>
+      ${players.map(p => {
+        const t = tots[p.id];
+        const isWinner = m.winner === p.id;
+        const has = m.hands[p.id] !== undefined;
+        const isBest = t === best && t > 0;
+        const out = t >= UNO_TARGET;
+        return `<div class="player-card-a${out || isBest ? ' leader' : ''}">
+          <div class="pca-header">
+            <span class="pca-name">${esc(p.name)}${isWinner ? ' <span style="font-size:11px;color:var(--accent);font-weight:500">a gagné la manche</span>' : ''}</span>
+            <span class="pca-total" style="color:${out ? 'var(--gold)' : isBest ? 'var(--green)' : 'var(--text-2)'}">Total : <span id="uno-tot-${p.id}">${t}</span></span>
+          </div>
+          ${isWinner
+            ? `<div style="font-size:13px;color:var(--text-2)">Cette manche : <strong id="uno-win-pts" style="color:var(--green)">+${unoRoundPts(players, m, p.id)}</strong> points</div>`
+            : `<div style="font-size:12px;color:var(--text-2);margin-bottom:6px">Points des cartes encore en main</div>
+               <div class="pca-controls">
+                 <input type="text" inputmode="numeric" class="score-input" id="uno-inp-${p.id}" placeholder="0" value="${has ? esc(parseInt(m.hands[p.id]) || 0) : ''}"
+                   oninput="unoInput('${p.id}',this.value)" onblur="safeRerender(event, renderUno)">
+               </div>`}
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        ${ended
+          ? `<button class="btn btn-primary btn-full" onclick="finishGame('uno')">Voir les résultats</button>`
+          : `<button class="btn btn-glass" style="flex:1" onclick="finishGame('uno')">Terminer</button>
+             <button class="btn btn-primary" style="flex:2" onclick="unoNextRound()">Manche suivante →</button>`}
+      </div>
+    </div>`;
+}
+function unoInput(pid, val) {
+  const m = session.data.manches[mancheIdx];
+  const t = String(val).replace(/[^\d]/g, '');
+  if (t === '') delete m.hands[pid];
+  else m.hands[pid] = Math.min(9999, parseInt(t, 10));
+  const inp = document.getElementById('uno-inp-' + pid);
+  if (inp && t !== String(val)) inp.value = t === '' ? '' : String(m.hands[pid]);
+  const w = document.getElementById('uno-win-pts');
+  if (w && m.winner) w.textContent = '+' + unoRoundPts(session.players, m, m.winner);
+  const tots = unoTotals(session);
+  session.players.forEach(p => { const e = document.getElementById('uno-tot-' + p.id); if (e) e.textContent = tots[p.id]; });
+  saveCurrentSessionDebounced();
+}
+function unoSetWinner(pid) {
+  const m = session.data.manches[mancheIdx];
+  m.winner = m.winner === pid ? null : pid;
+  if (m.winner) delete m.hands[m.winner]; // le gagnant n'a plus de cartes
+  renderUno();
+  saveCurrentSessionDebounced();
+}
+function unoNextRound() {
+  const data = session.data;
+  if (mancheIdx < data.manches.length - 1) { mancheIdx++; renderUno(); return; }
+  if (unoEnded()) { renderUno(); return; }
+  const m = data.manches[mancheIdx];
+  if (!m.winner) { toast('Indique qui n\'a plus de cartes'); return; }
+  data.manches.push({ winner: null, hands: {} });
+  mancheIdx = data.manches.length - 1;
+  renderUno();
+  saveCurrentSessionDebounced();
+}
+function unoResults() {
+  const tots = unoTotals(session);
+  return session.players.map(p => ({ ...p, total: tots[p.id] })).sort((a, b) => b.total - a.total);
+}
+function unoRows(s, pid) {
+  const rows = [];
+  listOf(s.data && s.data.manches).forEach((m, i) => {
+    if (!m || !m.winner) return;
+    rows.push({ label: 'Manche ' + (i + 1) + (m.winner === pid ? ' · gagnée' : ''), pts: unoRoundPts(s.players || [], m, pid) });
+  });
+  return rows;
+}
+function unoDetailHTML(s, pid) {
+  return unoRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      <span style="color:${r.pts > 0 ? 'var(--accent)' : 'var(--text-3)'};font-weight:700;font-size:12px">${r.pts > 0 ? '+' : ''}${esc(r.pts)} pts</span>
+    </div>`).join('');
+}
+function unoManchesHTML() {
+  const { players, data } = session;
+  const tots = unoTotals(session);
+  let html = '';
+  data.manches.forEach((m, mi) => {
+    const w = players.find(p => p.id === m.winner);
+    html += `<div class="manche-summary" onclick="goToManche(${mi});closeModal('modal-manches')">
+      <div class="manche-summary-num">Manche ${mi + 1}</div>
+      <div class="manche-summary-scores">${w ? `${esc(w.name)} : +${unoRoundPts(players, m, w.id)}` : 'Pas encore de gagnant'}</div>
+      <span style="color:var(--text-3)">›</span>
+    </div>`;
+  });
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+    <strong style="color:var(--text)">Totaux</strong><br>
+    ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} pts</strong>`).join(' · ')}
+  </div>`;
+  return html;
+}
+
+// Nombre minimum de joueurs d'un jeu (2 par défaut, 3 pour le Tarot)
+function gameMinPlayers(gid) { return (GAMES[gid] && GAMES[gid].minPlayers) || 2; }
+function gamePlayersLabel(g) {
+  const min = g.minPlayers || 2;
+  return min > 2 ? `${min} à ${g.maxPlayers} joueurs` : `max ${g.maxPlayers} joueurs`;
+}
+
+// ============================================================
 //  SHOW RESULTS
 // ============================================================
 function showResults(results) {
@@ -8141,6 +8602,11 @@ function raceSteps(s, results) {
     const c = LOW_GAMES[gid];
     low = true; target = c.target; unit = c.unit;
     ms.forEach((m, i) => add('Manche ' + (i + 1), pid => lowRoundPts(gid, P, m, pid), pid => lowDoubled(gid, P, m, pid) ? 'double' : ''));
+  } else if (gid === 'tarot') {
+    ms.forEach((m, i) => { const r = tarotCalc(P, m); if (r) add('Donne ' + (i + 1), pid => r.pts[pid] || 0); });
+  } else if (gid === 'uno') {
+    target = UNO_TARGET;
+    ms.forEach((m, i) => { if (m && m.winner) add('Manche ' + (i + 1), pid => unoRoundPts(P, m, pid)); });
   } else if (gid === 'libre' && freeGridOf(s).mode === 'rounds') {
     const g = freeGridOf(s);
     low = g.winner === 'low'; target = g.target || null;
@@ -8645,7 +9111,7 @@ function openRematch() {
 
         <div class="modal-actions">
           <button class="btn btn-glass btn-sm" onclick="document.getElementById('modal-rematch').remove()">Annuler</button>
-          <button class="btn btn-primary btn-sm" ${players.length < 2 ? 'disabled' : ''} onclick="startRematch()">Lancer →</button>
+          <button class="btn btn-primary btn-sm" ${players.length < gameMinPlayers(window._rematchGameId) ? 'disabled' : ''} onclick="startRematch()">Lancer →</button>
         </div>
       </div>`;
   };
@@ -8975,6 +9441,8 @@ function renderDetailContent(s, opts) {
     if (isLowGame(gid))  return lowDetailHTML(s, pid);
     if (gid === 'yams')  return yamsDetailHTML(s, pid);
     if (gid === 'catan') return catanDetailHTML(s, pid);
+    if (gid === 'tarot') return tarotDetailHTML(s, pid);
+    if (gid === 'uno')   return unoDetailHTML(s, pid);
 
     // Cas spécial Flip7 : scores stockés dans data.manches[i].scores[pid]
     if (gid === 'flip7') {
@@ -11024,7 +11492,7 @@ function tnLinkable(T, m) {
   const gid = T.info.gameId;
   if (!gid || !GAMES[gid]) return false;
   const n = tnPlayersOf(m).length;
-  return n >= 2 && n <= (GAMES[gid].maxPlayers || 8);
+  return n >= gameMinPlayers(gid) && n <= (GAMES[gid].maxPlayers || 8);
 }
 
 function tnClutchBtn(T, m, mid) {
@@ -13027,6 +13495,8 @@ function generateDetailShareCard(s) {
     if (isLowGame(gid))  return lowRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
     if (gid === 'yams')  return yamsRows(s, pid).map(r => ({ label: r.label, val: r.note || undefined, pts: r.pts }));
     if (gid === 'catan') return catanRows(s, pid).map(r => ({ label: r.label, val: r.note || undefined, pts: r.pts }));
+    if (gid === 'tarot') return tarotRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
+    if (gid === 'uno')   return unoRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
 
     if (gid === 'kingdomino') {
       let domaines = [];
