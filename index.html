@@ -148,6 +148,9 @@ body::before {
 }
 .game-card:hover { transform: translateY(-2px); border-color: var(--border-hi); }
 .game-card.selected { border-color: var(--accent); border-width: 2px; }
+.home-idea { width: 100%; display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 14px 16px; border-radius: 14px;
+  border: 1px solid var(--border); background: transparent; color: var(--text-2); font: 500 14px Inter, sans-serif; text-align: left; cursor: pointer; }
+.home-idea-cta { color: var(--accent); font-weight: 600; white-space: nowrap; }
 .free-game-btn { width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; cursor: pointer;
   padding: 14px 16px; margin-bottom: 24px; border-radius: var(--r-lg); border: 1px dashed rgba(100,210,255,.45);
   background: rgba(100,210,255,.06); color: var(--text); font-family: inherit; transition: border-color .2s, background .2s; }
@@ -545,6 +548,11 @@ body.kb-open .bnav { display: none !important; }
 .score-pts-label { display: none !important; }
 .totals-bar { display: none !important; }
 .score-total-live { display: none !important; }
+/* Jeux à révélation (décompte final) : aucun total ni classement visible pendant la saisie.
+   Les jeux à manches (Flip 7, Skyjo...) gardent leurs totaux : ils comptent pour la stratégie. */
+body.hide-totals #view-game .pca-total, body.hide-totals #view-game .sk-cumul, body.hide-totals #view-game .yams-pill-pts, body.hide-totals .manche-totaux { display: none !important; }
+body.hide-totals #view-game [id^="catan-pts-"] { visibility: hidden; }
+body.hide-totals #view-game .player-card-a.leader, body.hide-totals #view-game .player-card-a.danger-zone { border-color: var(--border); background: var(--glass); }
 
 /* ---- REVEAL SCREEN ---- */
 .reveal-overlay {
@@ -1197,7 +1205,7 @@ body.kp-open .main { padding-bottom: 380px; }
       <div id="home-recent"></div>
       <div class="section-title" style="margin-top:22px">Choisir un jeu</div>
       <div class="game-grid" id="game-grid"></div>
-      <div id="home-empty" class="empty" style="display:none;padding:20px">Aucun jeu ne correspond</div>
+      <div id="home-empty" class="empty" style="display:none;padding:20px">Aucun jeu ne correspond<br><button type="button" class="btn btn-glass btn-sm" style="margin-top:12px" onclick="openContact('jeu', document.getElementById('home-search').value)">Demander ce jeu</button></div>
 
       <div class="section-title">Ton jeu n'est pas dans la liste ?</div>
       <button class="free-game-btn" id="gc-libre" onclick="selectGame('libre')">
@@ -1207,6 +1215,10 @@ body.kp-open .main { padding-bottom: 380px; }
           <span class="free-game-sub" style="display:block">Crée ta grille de score pour n'importe quel jeu</span>
         </span>
         <span style="color:var(--text-3);font-size:20px">›</span>
+      </button>
+      <button type="button" class="home-idea" onclick="openContact('jeu')">
+        <span style="flex:1">Un jeu à ajouter, une idée, un souci ?</span>
+        <span class="home-idea-cta">Nous écrire</span>
       </button>
     </section>
 
@@ -1557,7 +1569,7 @@ body.kp-open .main { padding-bottom: 380px; }
     </div>
 
     <!-- 3ème bouton : Musiques -->
-    <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:24px" id="admin-tabs-wrap">
+    <div style="display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:24px" id="admin-tabs-wrap">
       <button onclick="showAdminSection('images')" id="admin-tab-images"
         class="btn btn-primary" style="flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-lg)">
         <span style="font-size:16px">🖼️</span>
@@ -1578,6 +1590,18 @@ body.kp-open .main { padding-bottom: 380px; }
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>
         <span style="font-size:11px">Utilisation</span>
       </button>
+      <button onclick="showAdminSection('messages')" id="admin-tab-messages"
+        class="btn btn-glass" style="flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-lg);position:relative">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg>
+        <span style="font-size:11px">Messages</span>
+        <span id="admin-msg-count" style="display:none;position:absolute;top:6px;right:8px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#FF453A;color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center"></span>
+      </button>
+    </div>
+
+    <!-- Section Messages -->
+    <div id="admin-section-messages" style="display:none">
+      <div class="section-title" style="margin-bottom:14px">Messages reçus</div>
+      <div id="admin-messages"></div>
     </div>
 
     <!-- Section Utilisation -->
@@ -2788,7 +2812,7 @@ function renderSkullKingManche() {
             <span class="sk-pca-name">${esc(p.name)}</span>
             <div>
               <span class="sk-pca-pts ${ptsCls}">${bothFilled ? (pts > 0 ? '+' : '') + pts + ' pts' : '—'}</span>
-              <span style="font-size:11px;color:${cumulCol};margin-left:8px">Cumul : ${cumul > 0 ? '+' : ''}${cumul}</span>
+              <span class="sk-cumul" style="font-size:11px;color:${cumulCol};margin-left:8px">Cumul : ${cumul > 0 ? '+' : ''}${cumul}</span>
             </div>
           </div>
           <div class="sk-pca-fields">
@@ -4896,6 +4920,7 @@ function renderKingdominoManche() {
 
 function renderCurrentManche() {
   if (!session) return;
+  document.body.classList.toggle('hide-totals', !!(GAMES[session.gameId] && GAMES[session.gameId].reveal));
   window.scrollTo({ top: 0, behavior: 'instant' });
   if (session.gameId === 'flip7')         renderFlip7Manche();
   if (session.gameId === 'skull_king')    renderSkullKingManche();
@@ -4943,7 +4968,7 @@ function openManchesModal() {
         <span style="color:var(--text-3)">›</span>
       </div>`;
     });
-    html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+    html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px" class="manche-totaux">
       <strong style="color:var(--text)">Totaux</strong><br>
       ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} pts</strong>`).join(' · ')}
     </div>`;
@@ -4963,7 +4988,7 @@ function openManchesModal() {
         <span style="color:var(--text-3)">›</span>
       </div>`;
     });
-    html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+    html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px" class="manche-totaux">
       <strong style="color:var(--text)">Totaux</strong><br>
       ${players.map(p => { const col = tots[p.id] > 0 ? 'var(--green)' : tots[p.id] < 0 ? 'var(--red)' : 'var(--text-2)'; return `${esc(p.name)} : <strong style="color:${col}">${tots[p.id] > 0 ? '+' : ''}${tots[p.id]}</strong>`; }).join(' · ')}
     </div>`;
@@ -4979,7 +5004,7 @@ function openManchesModal() {
         <span style="color:var(--text-3)">›</span>
       </div>`;
     });
-    html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+    html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px" class="manche-totaux">
       <strong style="color:var(--text)">Totaux manches</strong><br>
       ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} pts</strong>`).join(' · ')}
     </div>`;
@@ -6366,7 +6391,7 @@ function freeManchesHTML() {
       <span style="color:var(--text-3)">›</span>
     </div>`;
   });
-  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px" class="manche-totaux">
     <strong style="color:var(--text)">Totaux</strong><br>
     ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} pts</strong>`).join(' · ')}
   </div>`;
@@ -6551,7 +6576,7 @@ function lowManchesHTML() {
       <span style="color:var(--text-3)">›</span>
     </div>`;
   });
-  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px" class="manche-totaux">
     <strong style="color:var(--text)">Totaux</strong><br>
     ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} ${lowUnit(gameId, tots[p.id])}</strong>`).join(' · ')}
   </div>`;
@@ -6699,7 +6724,7 @@ function renderYams() {
       <div class="tn-segs" style="margin-bottom:12px">${players.map((p, i) => `
         <button type="button" class="tn-seg${p.id === pid ? ' on' : ''}" style="min-width:76px;padding:8px 6px;text-align:center" onclick="yamsPick('${p.id}')">
           <div style="font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(p.name)}</div>
-          <div id="yams-pill-${p.id}" style="font-size:18px;font-weight:700;color:${totals[i] === best && best > 0 ? 'var(--green)' : 'inherit'}">${totals[i]}</div>
+          <div id="yams-pill-${p.id}" class="yams-pill-pts" style="font-size:18px;font-weight:700;color:${totals[i] === best && best > 0 ? 'var(--green)' : 'inherit'}">${totals[i]}</div>
           <div style="font-size:10px;color:var(--text-3)" id="yams-count-${p.id}">${yamsFilled(yamsSheet(session, p.id))}/${YAMS_BOXES}</div>
         </button>`).join('')}</div>
       ${ended ? `<div class="end-alert">Toutes les cases sont remplies : <strong>fin de la partie !</strong></div>` : ''}
@@ -6879,7 +6904,7 @@ function renderCatan() {
   el.innerHTML = `
     <div class="manche-screen">
       ${gameHeroHTML('catan', 'Décompte final · 10 points pour gagner', '<button class="btn btn-primary btn-sm" onclick="finishGame(\'catan\')">Résultats →</button>')}
-      ${contenders.length === 1 ? `<div class="end-alert"><strong>${esc(contenders[0].name)}</strong> a 10 points ou plus : fin de la partie !</div>` : ''}
+      ${contenders.length === 1 ? `<div class="end-alert">Un joueur a 10 points ou plus : <strong>fin de la partie !</strong></div>` : ''}
       ${contenders.length > 1 ? `
       <div class="card" style="margin-bottom:10px;padding:10px 12px;border-color:rgba(255,214,10,.35)">
         <div style="font-size:13px;color:var(--text);margin-bottom:4px">Plusieurs joueurs ont 10 points ou plus.</div>
@@ -8176,7 +8201,7 @@ function tarotManchesHTML() {
       <span style="color:var(--text-3)">›</span>
     </div>`;
   });
-  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px" class="manche-totaux">
     <strong style="color:var(--text)">Totaux</strong><br>
     ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${esc(tarotNum(tots[p.id]))} pts</strong>`).join(' · ')}
   </div>`;
@@ -8324,7 +8349,7 @@ function unoManchesHTML() {
       <span style="color:var(--text-3)">›</span>
     </div>`;
   });
-  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px">
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px" class="manche-totaux">
     <strong style="color:var(--text)">Totaux</strong><br>
     ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} pts</strong>`).join(' · ')}
   </div>`;
@@ -12437,29 +12462,33 @@ function openAdminPanel() {
     document.getElementById('admin-user-label').textContent = adminUser.email;
     document.getElementById('view-admin').style.display = 'block';
     showAdminSection('images');
+    msgRefreshBadge();
   }, () => toast('Accès refusé — ce compte n\'est pas administrateur'));
 }
 
 function closeAdminPage() {
   usageStopLive();
+  msgStop();
   document.getElementById('view-admin').style.display = 'none';
 }
 
 function showAdminSection(section) {
   if (section !== 'usage') usageStopLive();
-  ['images','games','music','usage'].forEach(s => {
+  if (section !== 'messages') msgStop();
+  ['images','games','music','usage','messages'].forEach(s => {
     const sec = document.getElementById('admin-section-' + s);
     const tab = document.getElementById('admin-tab-' + s);
     if (sec) sec.style.display = s === section ? 'block' : 'none';
     if (tab) {
       tab.className = 'btn ' + (s === section ? 'btn-primary' : 'btn-glass');
-      tab.style.cssText = 'flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-lg)';
+      tab.style.cssText = 'flex-direction:column;gap:4px;padding:12px;border-radius:var(--r-lg);position:relative';
     }
   });
   if (section === 'images') renderAdminImages();
   if (section === 'games')  renderAdminGames();
   if (section === 'music')  showAdminMusicSection();
   if (section === 'usage')  renderAdminUsage();
+  if (section === 'messages') renderAdminMessages();
 }
 
 function renderAdminImages() {
@@ -12760,11 +12789,154 @@ function openUserPanel() {
       ${localOnlySessions().length > 1 ? 'Ajouter les ' + localOnlySessions().length + ' parties de cet appareil' : 'Ajouter la partie de cet appareil'}</button>` : ''}
     <button class="btn btn-glass btn-full" style="margin-bottom:8px" onclick="exportMyData()">Télécharger mes données</button>
     <button class="btn btn-glass btn-full" style="margin-bottom:8px" onclick="openPrivacy()">Confidentialité</button>
+    <button class="btn btn-glass btn-full" style="margin-bottom:8px" onclick="closeModal('modal-auth');openContact('idee')">Nous écrire</button>
     <button class="btn btn-full" style="background:none;border:none;color:var(--red);font-size:12px;padding:8px" onclick="confirmDeleteAccount()">Supprimer mon compte</button>`;
   document.getElementById('auth-modal-actions').innerHTML = `
     <button class="btn btn-danger btn-sm" onclick="signOutUser()">Déconnexion</button>
     <button class="btn btn-glass btn-sm" onclick="closeModal('modal-auth')">Fermer</button>`;
   document.getElementById('modal-auth').classList.add('open');
+}
+
+// ---------- Nous écrire : jeu à ajouter, idée, souci (par mail) ----------
+const CONTACT_EMAIL = 'playthaugether@gmail.com';
+const CONTACT_KINDS = [
+  { id: 'jeu',    label: 'Ajouter un jeu', ph: 'Comment se comptent les points ? Un lien vers les règles nous aide beaucoup.' },
+  { id: 'idee',   label: 'Une idée',       ph: 'Ce qui te manque, ce qui serait pratique…' },
+  { id: 'souci',  label: 'Un souci',       ph: 'Ce qui ne marche pas, sur quel jeu, sur quel téléphone…' }
+];
+const MSG_LOG_KEY = 'ptg_msg_log';
+let contactKind = 'jeu';
+function openContact(kind, gameName) {
+  contactKind = CONTACT_KINDS.some(k => k.id === kind) ? kind : 'jeu';
+  appModal(`<div class="modal-title">Nous écrire</div>
+    <p style="font-size:13px;color:var(--text-2);line-height:1.5;margin:0 0 14px">Un jeu que tu aimerais voir dans Clutch, une idée, un souci ? Ton message arrive directement à l'équipe de Play Thau'Gether.</p>
+    <div class="tn-segs" id="contact-kinds" style="margin-bottom:12px">${CONTACT_KINDS.map(k => `<button type="button" class="tn-seg${k.id === contactKind ? ' on' : ''}" style="min-width:0" data-kind="${k.id}" onclick="contactPick('${k.id}')">${k.label}</button>`).join('')}</div>
+    <div id="contact-game-wrap" style="margin-bottom:10px;${contactKind === 'jeu' ? '' : 'display:none'}">
+      <label for="contact-game" style="display:block;font-size:12px;color:var(--text-2);margin-bottom:6px">Nom du jeu</label>
+      <input id="contact-game" class="field" maxlength="80" autocomplete="off" value="${esc(String(gameName || '').slice(0, 80))}" style="width:100%;box-sizing:border-box">
+    </div>
+    <label for="contact-msg" style="display:block;font-size:12px;color:var(--text-2);margin-bottom:6px">Ton message</label>
+    <textarea id="contact-msg" class="field" rows="5" maxlength="2000" style="width:100%;box-sizing:border-box;resize:vertical" placeholder="${esc(CONTACT_KINDS.find(k => k.id === contactKind).ph)}"></textarea>
+    <label for="contact-from" style="display:block;font-size:12px;color:var(--text-2);margin:10px 0 6px">Pour qu'on puisse te répondre (facultatif)</label>
+    <input id="contact-from" class="field" maxlength="120" autocomplete="email" placeholder="Ton e-mail ou ton Instagram" style="width:100%;box-sizing:border-box">
+    <p style="font-size:12px;color:var(--text-3);margin:10px 0 0;line-height:1.45">Tu peux aussi nous écrire à <strong style="color:var(--text-2)">${CONTACT_EMAIL}</strong>.</p>
+    <div class="modal-actions">
+      <button class="btn btn-glass btn-sm" onclick="closeAppModal()">Annuler</button>
+      <button class="btn btn-primary btn-sm" id="contact-send" onclick="contactSend()">Envoyer</button>
+    </div>`);
+}
+function contactPick(kind) {
+  if (!CONTACT_KINDS.some(k => k.id === kind)) return;
+  contactKind = kind;
+  document.querySelectorAll('#contact-kinds .tn-seg').forEach(b => b.classList.toggle('on', b.dataset.kind === kind));
+  const w = document.getElementById('contact-game-wrap'); if (w) w.style.display = kind === 'jeu' ? '' : 'none';
+  const m = document.getElementById('contact-msg'); if (m) m.placeholder = CONTACT_KINDS.find(k => k.id === kind).ph;
+}
+// Anti-abus côté appli : 3 messages par tranche de 10 minutes, 10 par jour
+function contactQuotaOk() {
+  let log = [];
+  try { log = JSON.parse(localStorage.getItem(MSG_LOG_KEY) || '[]').filter(t => typeof t === 'number' && Date.now() - t < 86400000); } catch (e) {}
+  return log.filter(t => Date.now() - t < 600000).length < 3 && log.length < 10;
+}
+function contactQuotaAdd() {
+  try {
+    const log = JSON.parse(localStorage.getItem(MSG_LOG_KEY) || '[]').filter(t => typeof t === 'number' && Date.now() - t < 86400000);
+    log.push(Date.now()); localStorage.setItem(MSG_LOG_KEY, JSON.stringify(log.slice(-20)));
+  } catch (e) {}
+}
+function contactPayload() {
+  const val = id => String((document.getElementById(id) || {}).value || '').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+  const g = contactKind === 'jeu' ? val('contact-game').slice(0, 80) : '';
+  let m = val('contact-msg').slice(0, 2000);
+  if (!m && g) m = 'Demande d\'ajout : ' + g;
+  const c = val('contact-from').slice(0, 120);
+  const out = { k: contactKind, m, t: firebase.database.ServerValue.TIMESTAMP };
+  if (g) out.g = g;
+  if (c) out.c = c;
+  return out;
+}
+function contactSend() {
+  const data = contactPayload();
+  if (!data.m) { toast('Écris ton message avant d\'envoyer'); return; }
+  if (!contactQuotaOk()) { toast('Tu as déjà envoyé plusieurs messages, réessaie un peu plus tard'); return; }
+  const btn = document.getElementById('contact-send'); if (btn) { btn.disabled = true; btn.textContent = 'Envoi…'; }
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(16).padStart(2, '0')).join('');
+  db.ref(REF + '/messages/' + id).set(data).then(() => {
+    contactQuotaAdd();
+    appModal(`<div class="modal-title">Merci !</div>
+      <p style="font-size:14px;color:var(--text-2);line-height:1.5;margin:0">Ton message est bien arrivé. On lit tout, et on te répond si tu nous as laissé un moyen de te contacter.</p>
+      <div class="modal-actions"><button class="btn btn-primary btn-sm" onclick="closeAppModal()">Fermer</button></div>`);
+  }).catch(() => {
+    if (btn) { btn.disabled = false; btn.textContent = 'Envoyer'; }
+    toast('Envoi impossible pour le moment. Écris-nous à ' + CONTACT_EMAIL);
+  });
+}
+
+// ---------- Admin : messages reçus ----------
+let msgCb = null;
+const MSG_KIND_LABEL = { jeu: 'Jeu à ajouter', idee: 'Idée', souci: 'Souci' };
+function msgStop() {
+  if (msgCb) { db.ref(REF + '/messages').off('value', msgCb); msgCb = null; }
+}
+function msgFmtDate(t) {
+  if (typeof t !== 'number') return '';
+  const d = new Date(t);
+  return d.toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' }) + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
+}
+function msgBadge(n) {
+  const b = document.getElementById('admin-msg-count');
+  if (b) { b.textContent = n ? String(n) : ''; b.style.display = n ? '' : 'none'; }
+}
+function msgRefreshBadge() {
+  db.ref(REF + '/messages').once('value', snap => {
+    const all = snap.val() || {};
+    msgBadge(Object.values(all).filter(m => m && !m.r).length);
+  }, () => {});
+}
+function renderAdminMessages() {
+  const el = document.getElementById('admin-messages');
+  if (!el) return;
+  msgStop();
+  el.innerHTML = '<div style="font-size:13px;color:var(--text-2)">Chargement…</div>';
+  msgCb = snap => {
+    const all = snap.val() || {};
+    const list = Object.keys(all).filter(id => /^[a-f0-9]{24}$/.test(id) && all[id] && typeof all[id] === 'object')
+      .map(id => ({ id, ...all[id] })).sort((a, b) => (b.t || 0) - (a.t || 0));
+    const unread = list.filter(m => !m.r).length;
+    msgBadge(unread);
+    if (!list.length) { el.innerHTML = '<div style="font-size:13px;color:var(--text-2);padding:8px 0">Aucun message pour l\'instant.</div>'; return; }
+    el.innerHTML = `<div style="font-size:13px;color:var(--text-2);margin-bottom:12px">${list.length} message${list.length > 1 ? 's' : ''}${unread ? ' · ' + unread + ' non lu' + (unread > 1 ? 's' : '') : ''}</div>` +
+      list.map(m => `<div class="card" style="margin-bottom:10px;padding:12px 14px;${m.r ? 'opacity:.6' : 'border-color:rgba(95,207,250,.45)'}">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
+          <strong style="font-size:13px;color:var(--accent)">${esc(MSG_KIND_LABEL[m.k] || 'Message')}</strong>
+          ${m.g ? `<span style="font-size:13px;color:var(--text)">· ${esc(String(m.g).slice(0, 80))}</span>` : ''}
+          <span style="flex:1"></span>
+          <span style="font-size:11px;color:var(--text-3)">${esc(msgFmtDate(m.t))}</span>
+        </div>
+        <div style="font-size:14px;color:var(--text);line-height:1.5;white-space:pre-wrap;word-break:break-word">${esc(String(m.m || '').slice(0, 2000))}</div>
+        ${m.c ? `<div style="font-size:12px;color:var(--text-2);margin-top:8px">Contact : ${esc(String(m.c).slice(0, 120))}</div>` : ''}
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <button class="btn btn-glass btn-sm" onclick="msgMarkRead('${m.id}', ${m.r ? 'false' : 'true'})">${m.r ? 'Marquer non lu' : 'Marquer comme lu'}</button>
+          <button class="btn btn-glass btn-sm" style="color:var(--red)" onclick="msgDelete('${m.id}')">Supprimer</button>
+        </div>
+      </div>`).join('');
+  };
+  db.ref(REF + '/messages').on('value', msgCb, () => { el.innerHTML = '<div style="font-size:13px;color:var(--red)">Lecture impossible : vérifie que les nouvelles règles Firebase sont publiées.</div>'; });
+}
+function msgMarkRead(id, read) {
+  if (!/^[a-f0-9]{24}$/.test(id)) return;
+  db.ref(REF + '/messages/' + id + '/r').set(!!read).catch(() => toast('Modification impossible'));
+}
+function msgDelete(id) {
+  if (!/^[a-f0-9]{24}$/.test(id)) return;
+  appModal(`<div class="modal-title">Supprimer ce message ?</div>
+    <p style="font-size:13px;color:var(--text-2);margin:0">Il sera effacé définitivement.</p>
+    <div class="modal-actions"><button class="btn btn-glass btn-sm" onclick="closeAppModal()">Annuler</button>
+    <button class="btn btn-danger btn-sm" onclick="closeAppModal();msgDeleteNow('${id}')">Supprimer</button></div>`);
+}
+function msgDeleteNow(id) {
+  if (!/^[a-f0-9]{24}$/.test(id)) return;
+  db.ref(REF + '/messages/' + id).remove().then(() => toast('Message supprimé')).catch(() => toast('Suppression impossible'));
 }
 
 // ---------- Données personnelles : confidentialité, export, suppression ----------
@@ -12783,6 +12955,8 @@ function openPrivacy() {
       <p style="margin-bottom:10px">Les données sont stockées chez Google Firebase (la base de données est en Belgique). Elles sont gardées jusqu'à ce que tu supprimes ton compte. Pas de publicité, pas de revente, pas de cookies de suivi.</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Statistiques anonymes</p>
       <p style="margin-bottom:10px">Pour savoir quels jeux sont joués, Clutch compte, à la fin de chaque partie, +1 partie et le nombre de joueurs pour le jeu et pour le mois. Pendant une partie, l'organisateur voit qu'une partie de tel jeu est en cours avec tant de joueurs. Aucun prénom, aucun score, aucun compte n'est associé à ces chiffres, et rien ne permet de te suivre d'une partie à l'autre.</p>
+      <p style="margin-bottom:6px;color:var(--text);font-weight:600">Messages</p>
+      <p style="margin-bottom:10px">Quand tu utilises « Nous écrire », ton message (et ton e-mail ou ton Instagram si tu choisis de le donner) est enregistré dans notre base et lu seulement par l'équipe de Play Thau'Gether. Nous le supprimons une fois traité ; tu peux nous demander de l'effacer à tout moment.</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Protection anti-robots</p>
       <p style="margin-bottom:10px">Clutch utilise reCAPTCHA de Google pour vérifier que les accès à la base viennent bien de l'appli et pas d'un robot. reCAPTCHA analyse des informations techniques sur ton navigateur ; les <a href="https://policies.google.com/privacy" target="_blank" rel="noopener" style="color:var(--accent)">règles de confidentialité</a> et les <a href="https://policies.google.com/terms" target="_blank" rel="noopener" style="color:var(--accent)">conditions d'utilisation</a> de Google s'appliquent.</p>
       <p style="margin-bottom:6px;color:var(--text);font-weight:600">Les autres joueurs</p>
