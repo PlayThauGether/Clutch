@@ -234,6 +234,8 @@ body::before {
 .game-hero.has-banner { height: 160px; }
 .game-hero.has-banner .game-hero-title { display: none; }
 .game-hero.has-banner .game-hero-sub { display: none; }
+/* Jeu libre : le nom tapé par les joueurs reste visible sur la bannière */
+.game-hero.has-banner.keep-title .game-hero-title, .game-hero.has-banner.keep-title .game-hero-sub { display: block; text-shadow: 0 2px 8px rgba(0,0,0,.5); }
 .game-hero-bg {
   position: absolute; inset: 0;
   background-size: cover; background-position: center;
@@ -2082,7 +2084,8 @@ const CHANGELOG = [
     'Nouveau bouton « Nous écrire » pour demander un jeu, proposer une idée ou signaler un souci.',
     'Ouverture plus rapide, musique coupée quand tu quittes l\'app, boutons qui restent visibles au-dessus du clavier.',
     'Lien ouvert depuis Instagram : Clutch t\'aide à passer dans ton navigateur pour te connecter et installer l\'app.',
-    'Le geste retour (glisser depuis le bord de l\'écran) ne fait plus quitter l\'app par erreur : il ferme la fenêtre ouverte ou ramène à l\'accueil.'
+    'Le geste retour (glisser depuis le bord de l\'écran) ne fait plus quitter l\'app par erreur : il ferme la fenêtre ouverte ou ramène à l\'accueil.',
+    'Nouvelles images et bannières pour tous les jeux.'
   ] },
   { v: '1.0', date: '12 décembre 2026', items: ['Lancement de Clutch.'] }
 ];
@@ -3399,7 +3402,7 @@ function gameHeroHTML(gameId, subtitle, navHTML) {
       </a>`
     : '';
   return `
-    <div class="game-hero${hasBanner ? ' has-banner' : ''}" style="margin-bottom:12px">
+    <div class="game-hero${hasBanner ? ' has-banner' : ''}${gameId === 'libre' ? ' keep-title' : ''}" style="margin-bottom:12px">
       ${safeUrl(bgSrc) ? `<div class="game-hero-bg" style="background-image:url('${esc(cssUrl(bgSrc))}');filter:${filter}"></div>` : ''}
       <div class="game-hero-overlay" style="${hasBanner ? 'background:linear-gradient(to bottom, rgba(0,0,0,.05) 0%, rgba(0,0,0,.55) 100%)' : ''}"></div>
       <div class="game-hero-content">
