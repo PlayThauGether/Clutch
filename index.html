@@ -39,7 +39,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; }
+html, body { height: 100%; overscroll-behavior-x: none; }
 
 body {
   font-family: -apple-system, 'Inter', sans-serif;
@@ -249,7 +249,8 @@ body::before {
   display: flex; align-items: flex-end; justify-content: space-between;
 }
 .game-hero-left { flex: 1; min-width: 0; }
-.game-hero-title { font-size: 26px; font-weight: 700; color: #fff; letter-spacing: .06em; font-family: 'Bebas Neue', sans-serif; }
+.game-hero-title { font-size: 26px; font-weight: 700; color: #fff; letter-spacing: .06em; font-family: 'Bebas Neue', sans-serif; line-height: 1.1; }
+.game-hero-title.long { font-size: 21px; line-height: 1.05; }
 .game-hero-sub { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 2px; }
 .game-hero-nav { display: flex; align-items: center; gap: 7px; padding-bottom: 2px; flex-shrink: 0; }
 .game-hero-btn {
@@ -475,6 +476,7 @@ body::before {
   z-index: 1000; align-items: flex-end; justify-content: center;
 }
 .modal-overlay.open { display: flex; animation: fadein .2s ease; }
+.home-version { display:block; margin:14px auto 4px; background:none; border:none; color:var(--text-3); font:inherit; font-size:12px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px 10px; }
 .modal-overlay.above-reveal { z-index: 2500; }
 @keyframes fadein { from { opacity:0; } to { opacity:1; } }
 .modal {
@@ -1220,6 +1222,7 @@ body.kp-open .main { padding-bottom: 380px; }
         <span style="flex:1">Un jeu à ajouter, une idée, un souci ?</span>
         <span class="home-idea-cta">Nous écrire</span>
       </button>
+      <button type="button" id="home-version" class="home-version" onclick="newsShow()">Voir les nouveautés</button>
     </section>
 
     <!-- GAME -->
@@ -1816,6 +1819,14 @@ const GAMES_DEF = {
     img:'', img_banner:'' },
   uno:           { id:'uno', reveal:false, rules:'https://www.joueclub.fr/contenu/les-regles-officielles-du-uno.html', name:'Uno', emoji:'', desc:'Manches · fin à 500', maxPlayers: 10,
     img:'', img_banner:'' },
+  sea_salt:      { id:'sea_salt', reveal:false, rules:'https://www.nos-jeux-de-societe.fr/wp-content/uploads/2023/10/Sea-Salt-Paper-Regles-du-jeu-vf.pdf', name:'Sea Salt & Paper', emoji:'', desc:'Manches · fin à 40, 35 ou 30', maxPlayers: 4,
+    img:'', img_banner:'' },
+  odin:          { id:'odin', reveal:false, rules:'https://www.lacabaneajouerdecdiscount.com/wp-content/uploads/2026/03/odin_fr.pdf', name:'Odin', emoji:'', desc:'Manches · le moins de points gagne', maxPlayers: 6,
+    img:'', img_banner:'' },
+  courtisans:    { id:'courtisans', reveal:true, rules:'', name:'Courtisans', emoji:'', desc:'Décompte final · familles et missions', maxPlayers: 5,
+    img:'', img_banner:'' },
+  batisseurs:    { id:'batisseurs', reveal:true, rules:'https://ilo307.fidelio.ca/Public/pdf/BX-BAT-ANT-001_REGLES.pdf', name:'Les Bâtisseurs : Antiquité', emoji:'', desc:'Décompte final · fin à 17', maxPlayers: 4,
+    img:'', img_banner:'' },
   flip7:         { id:'flip7', reveal:false, rules:'https://media.play-in.com/pdf/rules_games/flip_7_fr.pdf',         name:'Flip 7',                     emoji:'', desc:'Stop ou encore · 200 pts', maxPlayers: 18,
     img:'', img_banner:'' },
   iaww:          { id:'iaww', reveal:true, rules:'https://trukmuchspot.fr/wp-content/uploads/2020/03/Wonderful-World-regles.pdf',          name:"It's a Wonderful World",     emoji:'', desc:'Décompte final · 4 tours', maxPlayers: 5,
@@ -1998,6 +2009,9 @@ function init() {
     setTimeout(showOnboarding, 500);
   }
   if (!tvMode) setTimeout(checkRestoreSession, 300);
+  newsLinkInit();
+  if (!tvMode) setTimeout(newsCheck, 1200);
+  backGuardInit();
 }
 
 // ============================================================
@@ -2045,6 +2059,7 @@ function nextOnboardSlide() {
 
 function finishOnboarding() {
   localStorage.setItem('ptg_onboarded', '1');
+  newsMarkSeen();
   const el = document.getElementById('modal-onboarding');
   if (el) {
     el.style.transition = 'opacity .3s';
@@ -2052,6 +2067,139 @@ function finishOnboarding() {
     setTimeout(() => { el.style.display = 'none'; el.style.opacity = ''; el.style.transition = ''; }, 330);
   }
   setTimeout(checkRestoreSession, 400);
+}
+
+// ============================================================
+//  NOUVEAUTÉS (affichées une fois après une mise à jour)
+// ============================================================
+// À chaque mise en ligne : ajouter une entrée EN HAUT de la liste, avec un numéro plus grand.
+// Les joueurs qui ont déjà l'app la voient à la prochaine ouverture ; les nouveaux, non.
+const CHANGELOG = [
+  { v: '1.1', date: '13 décembre 2026', items: [
+    'Six nouveaux jeux : Tarot, Uno, Sea Salt & Paper, Les Bâtisseurs : Antiquité, Odin et Courtisans.',
+    'Courtisans : choisis tes cartes Mission, Clutch vérifie lui-même la plupart d\'entre elles.',
+    'Jeux à décompte final (7 Wonders, Agricola, Catan…) : les totaux restent cachés jusqu\'au podium.',
+    'Nouveau bouton « Nous écrire » pour demander un jeu, proposer une idée ou signaler un souci.',
+    'Ouverture plus rapide, musique coupée quand tu quittes l\'app, boutons qui restent visibles au-dessus du clavier.',
+    'Lien ouvert depuis Instagram : Clutch t\'aide à passer dans ton navigateur pour te connecter et installer l\'app.',
+    'Le geste retour (glisser depuis le bord de l\'écran) ne fait plus quitter l\'app par erreur : il ferme la fenêtre ouverte ou ramène à l\'accueil.'
+  ] },
+  { v: '1.0', date: '12 décembre 2026', items: ['Lancement de Clutch.'] }
+];
+const APP_VERSION = CHANGELOG[0].v;
+function newsCmp(a, b) {
+  const x = String(a).split('.').map(n => parseInt(n, 10) || 0), y = String(b).split('.').map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d; }
+  return 0;
+}
+function newsSeen() { try { return localStorage.getItem('ptg_seen_version'); } catch (e) { return null; } }
+function newsMarkSeen() { try { localStorage.setItem('ptg_seen_version', APP_VERSION); } catch (e) {} }
+// Versions à montrer : celles plus récentes que la dernière vue.
+// Joueur d'avant ce système (déjà passé l'accueil, aucune version notée) : tout ce qui suit la 1.0.
+function newsPending() {
+  let seen = newsSeen();
+  if (!seen) {
+    let onboarded = false;
+    try { onboarded = !!localStorage.getItem('ptg_onboarded'); } catch (e) {}
+    if (!onboarded) return [];
+    seen = '1.0';
+  }
+  return CHANGELOG.filter(e => newsCmp(e.v, seen) > 0);
+}
+function newsBlocked() {
+  if (new URLSearchParams(location.search).get('tv')) return true;
+  const home = document.getElementById('view-home');
+  if (!home || !home.classList.contains('active')) return true;
+  if (document.querySelector('.modal-overlay.open')) return true;
+  const ob = document.getElementById('modal-onboarding');
+  if (ob && ob.style.display && ob.style.display !== 'none') return true;
+  const sp = document.getElementById('splash-screen');
+  if (sp && !sp.classList.contains('hidden') && sp.style.display !== 'none') return true;
+  return false;
+}
+let _newsTries = 0;
+function newsCheck() {
+  const list = newsPending();
+  if (!list.length) { if (!newsSeen()) { try { if (localStorage.getItem('ptg_onboarded')) newsMarkSeen(); } catch (e) {} } return; }
+  if (newsBlocked()) { if (_newsTries++ < 8) setTimeout(newsCheck, 1500); return; }
+  newsMarkSeen();
+  newsShow(list.slice(0, 3), true);
+}
+function newsEntryHTML(e) {
+  return `<div style="margin-bottom:14px">
+    <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px">
+      <span style="font-size:14px;font-weight:700;color:var(--accent)">Version ${esc(e.v)}</span>
+      <span style="font-size:12px;color:var(--text-3)">${esc(e.date)}</span>
+    </div>
+    <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--text-2);line-height:1.5">
+      ${e.items.map(t => `<li style="margin-bottom:4px">${esc(t)}</li>`).join('')}
+    </ul>
+  </div>`;
+}
+function newsShow(list, fresh) {
+  const entries = list && list.length ? list : CHANGELOG;
+  appModal(`<div class="modal-title">${fresh ? 'Quoi de neuf dans Clutch' : 'Nouveautés'}</div>
+    ${fresh ? `<div style="font-size:13px;color:var(--text-2);margin:-4px 0 14px;line-height:1.45">Clutch a été mis à jour. Voici ce qui change.</div>` : ''}
+    <div style="max-height:52dvh;overflow-y:auto;margin-bottom:6px">${entries.map(newsEntryHTML).join('')}</div>
+    <div class="modal-actions"><button class="btn btn-primary btn-full" onclick="closeAppModal()">${fresh ? 'C\'est noté' : 'Fermer'}</button></div>`);
+}
+function newsLinkInit() {
+  const el = document.getElementById('home-version');
+  if (el) el.textContent = 'Version ' + APP_VERSION + ' · Voir les nouveautés';
+}
+
+// ============================================================
+//  GESTE RETOUR (bord de l'écran, bouton retour Android)
+// ============================================================
+// Sans protection, le geste retour quitte l'app (surtout ouverte depuis un QR code ou Instagram).
+// On garde une étape d'historique « tampon » : le geste ferme d'abord la fenêtre ouverte,
+// ramène à l'accueil, et ne quitte Clutch que s'il est refait tout de suite depuis l'accueil.
+let _backArmed = 0, _backStatic = null;
+function backGuardPush() {
+  try { if (!(history.state && history.state.clutch === 'guard')) history.pushState({ clutch: 'guard' }, ''); } catch (e) {}
+}
+function backGuardInit() {
+  if (!(window.history && history.pushState)) return;
+  _backStatic = new Set([...document.querySelectorAll('.modal-overlay')]);
+  try { if (!history.state || history.state.clutch !== 'guard') history.replaceState({ clutch: 'root' }, ''); } catch (e) {}
+  backGuardPush();
+  // Certains navigateurs ignorent une étape ajoutée sans geste de l'utilisateur : on la remet au premier toucher.
+  ['pointerdown', 'keydown'].forEach(ev => document.addEventListener(ev, backGuardPush, { capture: true, passive: true }));
+  window.addEventListener('popstate', backGuardPop);
+}
+function backTopOverlay() {
+  const open = [...document.querySelectorAll('.modal-overlay.open')].filter(o => o.offsetParent !== null || getComputedStyle(o).display !== 'none');
+  if (!open.length) return null;
+  const z = o => parseInt(getComputedStyle(o).zIndex, 10) || 0;
+  return open.reduce((a, b) => (z(b) >= z(a) ? b : a));
+}
+function backHandle() {
+  const ob = document.getElementById('modal-onboarding');
+  if (ob && ob.style.display && ob.style.display !== 'none') return true;      // présentation : on reste
+  const finger = document.getElementById('finger-close');
+  if (finger) { finger.click(); return true; }
+  if (document.querySelector('.reveal-overlay') || document.getElementById('tn-tv')) return true; // podium, tirage, écran TV : on reste
+  const o = backTopOverlay();
+  if (o) {
+    if (o.id === 'tn-modal') closeAppModal();
+    else if (o.id === 'modal-sharecode' && typeof closeShareCodeModal === 'function') closeShareCodeModal();
+    else if (_backStatic && _backStatic.has(o)) o.classList.remove('open');
+    else o.remove();
+    return true;
+  }
+  if (document.body.classList.contains('kp-open')) { kpClose(); return true; }
+  const v = document.querySelector('.view.active');
+  const vid = v ? v.id : 'view-home';
+  if (vid === 'view-game') { toast('Partie en cours : elle reste ouverte'); return true; }
+  if (vid !== 'view-home') { bnavGo('home'); return true; }
+  return false;
+}
+function backGuardPop() {
+  if (backHandle()) { _backArmed = 0; backGuardPush(); return; }
+  if (Date.now() - _backArmed < 3000) { _backArmed = 0; history.back(); return; } // deuxième geste : on quitte
+  _backArmed = Date.now();
+  toast('Refais le geste retour pour quitter Clutch');
+  backGuardPush();
 }
 
 function saveLocal() { localStorage.setItem('ptg_sessions', JSON.stringify(sessions)); }
@@ -2133,7 +2281,7 @@ function showView(name, keep) {
   if (name === 'outils') outilsHome();
   if (name === 'dice')    { initDiceView(); switchOutilsTab('dice'); }
   if (name === 'tournoi' && !keep) tnOpenView();
-  if (name === 'home')    checkRestoreSession();
+  if (name === 'home')    { checkRestoreSession(); setTimeout(newsCheck, 400); }
   designAfterView(name);
 }
 
@@ -2604,6 +2752,9 @@ function startGame() {
   if (g.id === 'catan')         initCatan();
   if (g.id === 'tarot')         initTarot();
   if (g.id === 'uno')           initUno();
+  if (g.id === 'sea_salt')      initSeaSalt();
+  if (g.id === 'batisseurs')    initBatisseurs();
+  if (g.id === 'courtisans')    initCourtisans();
   showView('game');
   renderCurrentManche();
   requestWakeLock();
@@ -3253,7 +3404,7 @@ function gameHeroHTML(gameId, subtitle, navHTML) {
       <div class="game-hero-overlay" style="${hasBanner ? 'background:linear-gradient(to bottom, rgba(0,0,0,.05) 0%, rgba(0,0,0,.55) 100%)' : ''}"></div>
       <div class="game-hero-content">
         <div class="game-hero-left">
-          <div class="game-hero-title">${esc(gameId === 'libre' && session ? session.gameName : (g?.name || ''))}</div>
+          <div class="game-hero-title${String(gameId === 'libre' && session ? session.gameName : (g?.name || '')).length > 14 ? ' long' : ''}">${esc(gameId === 'libre' && session ? session.gameName : (g?.name || ''))}</div>
           <div class="game-hero-sub">${subtitle}</div>
           ${rulesBtn}
         </div>
@@ -4948,6 +5099,9 @@ function renderCurrentManche() {
   if (session.gameId === 'catan')         renderCatan();
   if (session.gameId === 'tarot')         renderTarot();
   if (session.gameId === 'uno')           renderUno();
+  if (session.gameId === 'sea_salt')      renderSeaSalt();
+  if (session.gameId === 'batisseurs')    renderBatisseurs();
+  if (session.gameId === 'courtisans')    renderCourtisans();
   saveCurrentSession();
 }
 
@@ -5049,6 +5203,7 @@ function openManchesModal() {
   if (gameId === 'yams')  html = yamsManchesHTML();
   if (gameId === 'tarot') html = tarotManchesHTML();
   if (gameId === 'uno')   html = unoManchesHTML();
+  if (gameId === 'sea_salt') html = sspManchesHTML();
 
   document.getElementById('modal-manches-content').innerHTML = `<div class="manches-panel">${html}</div>`;
   document.getElementById('modal-manches').classList.add('open');
@@ -5065,6 +5220,8 @@ function goToManche(i) {
 // ============================================================
 function finishGame(gameId) {
   if (gameId === 'catan' && catanNeedsWinner()) { toast('Indique qui a atteint 10 points pendant son tour'); renderCatan(); return; }
+  if (gameId === 'courtisans' && courtMissing(session).length) { toast('Choisis le statut de chaque famille : ' + courtMissing(session).map(f => f.label).join(', ')); renderCourtisans(); return; }
+  if (gameId === 'courtisans' && courtMissionMissing(session).length) { toast('Missions à compléter : ' + courtMissionMissing(session).map(p => p.name).join(', ')); renderCourtisans(); return; }
   let results = [];
   const { players, data } = session;
 
@@ -5074,6 +5231,9 @@ function finishGame(gameId) {
   if (gameId === 'catan') results = catanResults();
   if (gameId === 'tarot') results = tarotResults();
   if (gameId === 'uno')   results = unoResults();
+  if (gameId === 'sea_salt')   results = seaSaltResults();
+  if (gameId === 'batisseurs') results = batisseursResults();
+  if (gameId === 'courtisans') results = courtisansResults();
 
   if (gameId === 'flip7') {
     data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
@@ -6406,8 +6566,27 @@ function freeManchesHTML() {
 // 6 qui prend! : on note les têtes de bœuf ramassées ; fin dès qu'un joueur atteint 66 têtes.
 const LOW_GAMES = {
   skyjo:         { target: 100, warn: 80, unit: 'pts',   unitOne: 'pt',   negatives: true,  closer: true  },
-  six_qui_prend: { target: 66,  warn: 50, unit: 'têtes', unitOne: 'tête', negatives: false, closer: false }
+  six_qui_prend: { target: 66,  warn: 50, unit: 'têtes', unitOne: 'tête', negatives: false, closer: false },
+  // Odin : 1 point par carte restant en main. Limite de 15 pour une première partie,
+  // +5 pour une partie plus longue, −5 pour une plus courte, ou une seule manche.
+  odin:          { target: 15,  warn: 12, unit: 'pts',   unitOne: 'pt',   negatives: false, closer: false, targets: [10, 15, 20], oneRound: true }
 };
+// Réglages de la partie en cours (la limite d'Odin se choisit au début)
+function lowCfg(s) {
+  const c = LOW_GAMES[s.gameId];
+  if (!c || !c.targets) return c;
+  const t = s.data && s.data.target;
+  if (t === 'one' && c.oneRound) return { ...c, target: null, warn: Infinity, one: true };
+  const n = c.targets.includes(t) ? t : c.target;
+  return { ...c, target: n, warn: Math.round(n * 0.8) };
+}
+function lowSetTarget(v) {
+  const c = LOW_GAMES[session.gameId];
+  if (!c || !c.targets || !(c.targets.includes(v) || (v === 'one' && c.oneRound))) return;
+  session.data.target = v;
+  renderLowGame();
+  saveCurrentSessionDebounced();
+}
 function isLowGame(gid) { return !!LOW_GAMES[gid]; }
 function lowWinsSession(s) { return isLowGame(s.gameId) || (s.gameId === 'libre' && freeGridOf(s).winner === 'low'); }
 function lowUnit(gid, n) { const c = LOW_GAMES[gid]; return Math.abs(n) > 1 ? c.unit : c.unitOne; }
@@ -6415,6 +6594,7 @@ function lowUnit(gid, n) { const c = LOW_GAMES[gid]; return Math.abs(n) > 1 ? c.
 function initLowGame() {
   if (session.data.manches) return; // restauration
   session.data = { manches: [{ scores: {}, closer: null }] };
+  if (LOW_GAMES[session.gameId].targets) session.data.target = LOW_GAMES[session.gameId].target;
 }
 // Score compté pour un joueur dans une manche (avec le doublement Skyjo)
 function lowRoundPts(gid, players, m, pid) {
@@ -6435,11 +6615,12 @@ function lowTotals(s) {
   return out;
 }
 function lowEnded() {
-  const c = LOW_GAMES[session.gameId], tots = lowTotals(session);
+  const c = lowCfg(session), tots = lowTotals(session);
+  if (c.one) { const m = session.data.manches[0]; return !!m && session.players.every(p => m.scores && m.scores[p.id] !== undefined); }
   return session.players.some(p => tots[p.id] >= c.target);
 }
 function renderLowGame() {
-  const gid = session.gameId, c = LOW_GAMES[gid];
+  const gid = session.gameId, c = lowCfg(session);
   const { players, data } = session;
   if (!data.manches.length) data.manches.push({ scores: {}, closer: null });
   if (mancheIdx > data.manches.length - 1) mancheIdx = data.manches.length - 1;
@@ -6447,18 +6628,24 @@ function renderLowGame() {
   if (!m.scores) m.scores = {};
   const tots = lowTotals(session);
   const ended = lowEnded();
-  const reached = players.filter(p => tots[p.id] >= c.target);
+  const reached = c.one ? [] : players.filter(p => tots[p.id] >= c.target);
   const played = data.manches.some(x => x.scores && Object.keys(x.scores).length);
   const best = Math.min(...players.map(p => tots[p.id]));
   const el = document.getElementById('view-game');
   el.innerHTML = `
     <div class="manche-screen">
-      ${gameHeroHTML(gid, 'Fin à ' + c.target + ' ' + c.unit + ' · le moins gagne',
+      ${gameHeroHTML(gid, (c.one ? 'Une seule manche' : 'Fin à ' + c.target + ' ' + c.unit) + ' · le moins gagne',
         '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>' +
         '<button class="game-hero-btn" onclick="prevManche()"' + (mancheIdx === 0 ? ' disabled' : '') + '>‹</button>' +
         '<span class="game-hero-num">' + (mancheIdx + 1) + '/' + data.manches.length + '</span>' +
         '<button class="game-hero-btn" onclick="lowNextRound()">›</button>')}
       ${reached.length ? `<div class="end-alert"><strong>${esc(reached.map(p => p.name).join(' & '))}</strong> ${reached.length > 1 ? 'ont' : 'a'} atteint ${c.target} ${c.unit} : fin de la partie !</div>` : ''}
+      ${c.one && ended ? `<div class="end-alert">Manche unique terminée : fin de la partie !</div>` : ''}
+      ${c.targets ? `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:8px">Fin de partie (15 pour une première partie)</div>
+        <div class="tn-segs">${c.targets.map(t => `<button type="button" class="tn-seg${!c.one && c.target === t ? ' on' : ''}" style="min-width:0" onclick="lowSetTarget(${t})">${t} pts</button>`).join('')}${c.oneRound ? `<button type="button" class="tn-seg${c.one ? ' on' : ''}" style="min-width:0" onclick="lowSetTarget('one')">1 manche</button>` : ''}</div>
+      </div>` : ''}
       ${c.closer ? `
       <div class="card" style="margin-bottom:10px;padding:10px 12px">
         <div style="font-size:12px;color:var(--text-2);margin-bottom:8px">Qui a terminé la manche ?</div>
@@ -6471,8 +6658,8 @@ function renderLowGame() {
         const doubled = lowDoubled(gid, players, m, p.id);
         const t = tots[p.id];
         const isBest = played && t === best;
-        const danger = t >= c.warn && t < c.target;
-        const out = t >= c.target;
+        const danger = !c.one && t >= c.warn && t < c.target;
+        const out = !c.one && t >= c.target;
         const cls = out ? ' danger-zone' : danger ? ' danger-zone' : isBest ? ' leader' : '';
         const col = out ? 'var(--red)' : danger ? 'var(--gold)' : isBest ? 'var(--green)' : 'var(--text-2)';
         return `<div class="player-card-a${cls}">
@@ -8364,6 +8551,578 @@ function gamePlayersLabel(g) {
 }
 
 // ============================================================
+//  SEA SALT & PAPER (règles Bombyx)
+// ============================================================
+// Fin de manche : STOP → chacun marque les points de ses cartes.
+// DERNIÈRE CHANCE → pari gagné si les cartes de l'annonceur valent autant ou plus que celles de chaque
+// adversaire : il marque cartes + bonus de couleur, les autres leur bonus de couleur seulement.
+// Pari perdu : il marque seulement son bonus de couleur, les autres les points de leurs cartes.
+// Pioche vide en fin de tour : manche terminée sans points. 4 sirènes posées : victoire immédiate.
+// Fin de partie : 40 / 35 / 30 points à 2 / 3 / 4 joueurs ; égalité : le plus de points à la dernière manche.
+const SSP_TARGET = { 2: 40, 3: 35, 4: 30 };
+const SSP_FINS = [
+  { id: 'stop',    label: 'STOP' },
+  { id: 'chance',  label: 'Dernière chance' },
+  { id: 'vide',    label: 'Pioche vide' },
+  { id: 'sirenes', label: '4 sirènes' }
+];
+function sspNewRound() { return { fin: null, caller: null, cards: {}, colors: {} }; }
+function initSeaSalt() {
+  if (session.data.manches) return; // restauration
+  session.data = { manches: [sspNewRound()] };
+}
+function sspTarget(n) { return SSP_TARGET[n] || 30; }
+function sspNum(v) { const n = parseInt(v, 10); return isFinite(n) && n >= 0 ? n : null; }
+// Points de la manche pour chaque joueur, ou null tant qu'il manque une information
+function sspRound(players, m) {
+  if (!m || !m.fin) return null;
+  const ids = players.map(p => p.id);
+  const zero = Object.fromEntries(ids.map(id => [id, 0]));
+  if (m.fin === 'vide') return { pts: zero, done: true };
+  if (!ids.includes(m.caller)) return null;
+  if (m.fin === 'sirenes') return { pts: zero, done: true, sirenes: m.caller };
+  const cards = {}, colors = {};
+  for (const id of ids) {
+    const c = sspNum(m.cards && m.cards[id]);
+    if (c === null) return null;
+    cards[id] = c;
+    if (m.fin === 'chance') {
+      const b = sspNum(m.colors && m.colors[id]);
+      if (b === null) return null;
+      colors[id] = b;
+    }
+  }
+  if (m.fin === 'stop') return { pts: cards, done: true, cards };
+  const won = ids.every(id => id === m.caller || cards[m.caller] >= cards[id]);
+  const pts = {};
+  ids.forEach(id => {
+    if (id === m.caller) pts[id] = won ? cards[id] + colors[id] : colors[id];
+    else pts[id] = won ? colors[id] : cards[id];
+  });
+  return { pts, done: true, won, cards, colors };
+}
+function sspTotals(s) {
+  const out = {};
+  (s.players || []).forEach(p => { out[p.id] = 0; });
+  listOf(s.data && s.data.manches).forEach(m => {
+    const r = sspRound(s.players || [], m);
+    if (r) Object.keys(r.pts).forEach(id => { out[id] += r.pts[id]; });
+  });
+  return out;
+}
+function sspSirenes(s) {
+  const m = listOf(s.data && s.data.manches).find(x => x && x.fin === 'sirenes' && (s.players || []).some(p => p.id === x.caller));
+  return m ? m.caller : null;
+}
+function sspEnded() {
+  if (sspSirenes(session)) return true;
+  const tots = sspTotals(session), target = sspTarget(session.players.length);
+  return session.players.some(p => tots[p.id] >= target);
+}
+function renderSeaSalt() {
+  const { players, data } = session;
+  if (!data.manches || !data.manches.length) data.manches = [sspNewRound()];
+  if (mancheIdx > data.manches.length - 1) mancheIdx = data.manches.length - 1;
+  const m = data.manches[mancheIdx];
+  if (!m.cards) m.cards = {};
+  if (!m.colors) m.colors = {};
+  const n = players.length, target = sspTarget(n);
+  const r = sspRound(players, m);
+  const tots = sspTotals(session);
+  const ended = sspEnded();
+  const sir = sspSirenes(session);
+  const reached = players.filter(p => tots[p.id] >= target);
+  const best = Math.max(...players.map(p => tots[p.id]));
+  const seg = (on, onclick, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="${onclick}">${txt}</button>`;
+  const caller = players.find(p => p.id === m.caller);
+  const needInputs = m.fin === 'stop' || m.fin === 'chance';
+  let info = '';
+  if (m.fin === 'vide') info = 'Pioche vide : la manche s\'arrête sans que personne ne marque de points.';
+  if (m.fin === 'sirenes') info = caller ? `${esc(caller.name)} a posé les 4 sirènes : il gagne la partie immédiatement.` : 'Qui a posé les 4 sirènes ?';
+  if (m.fin === 'stop') info = 'STOP : chacun marque les points de ses cartes (main et cartes posées).';
+  if (m.fin === 'chance') info = 'Dernière chance : entre les points de cartes et le bonus de couleur de chacun (1 point par carte de sa couleur la plus présente).';
+  let bet = '';
+  if (m.fin === 'chance' && r) bet = r.won
+    ? `<div style="font-size:13px;color:var(--green);font-weight:600;margin-top:8px">Pari gagné : ${esc(caller.name)} marque ses cartes + sa couleur, les autres seulement leur couleur.</div>`
+    : `<div style="font-size:13px;color:var(--red);font-weight:600;margin-top:8px">Pari perdu : ${esc(caller.name)} marque seulement sa couleur, les autres marquent leurs cartes.</div>`;
+  const low7 = needInputs && caller && sspNum(m.cards[caller.id]) !== null && sspNum(m.cards[caller.id]) < 7
+    ? `<div style="font-size:12px;color:var(--gold);margin-top:8px">Il faut au moins 7 points de cartes pour terminer une manche : vérifie la saisie de ${esc(caller.name)}.</div>` : '';
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('sea_salt', 'Fin à ' + target + ' points',
+        '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>' +
+        '<button class="game-hero-btn" onclick="prevManche()"' + (mancheIdx === 0 ? ' disabled' : '') + '>‹</button>' +
+        '<span class="game-hero-num">' + (mancheIdx + 1) + '/' + data.manches.length + '</span>' +
+        '<button class="game-hero-btn" onclick="sspNextRound()">›</button>')}
+      ${sir ? `<div class="end-alert"><strong>${esc((players.find(p => p.id === sir) || {}).name || '')}</strong> a posé les 4 sirènes : victoire immédiate !</div>`
+        : reached.length ? `<div class="end-alert"><strong>${esc(reached.map(p => p.name).join(' & '))}</strong> ${reached.length > 1 ? 'ont' : 'a'} atteint ${target} points : fin de la partie !</div>` : ''}
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Comment s'est finie la manche ?</div>
+        <div class="tn-segs" style="flex-wrap:wrap">${SSP_FINS.map(f => `<button type="button" class="tn-seg${m.fin === f.id ? ' on' : ''}" style="min-width:0;flex:1 1 40%" onclick="sspSet('fin','${f.id}')">${f.label}</button>`).join('')}</div>
+        ${info ? `<div style="font-size:12px;color:var(--text-2);margin-top:8px;line-height:1.45">${info}</div>` : ''}
+      </div>
+      ${m.fin && m.fin !== 'vide' ? `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">${m.fin === 'sirenes' ? 'Qui a posé les 4 sirènes ?' : 'Qui a annoncé ?'}</div>
+        <div class="tn-segs">${players.map(p => seg(m.caller === p.id, `sspSet('caller','${p.id}')`, esc(p.name))).join('')}</div>
+        ${low7}${bet}
+      </div>` : ''}
+      ${players.map(p => {
+        const t = tots[p.id];
+        const isBest = t === best && t > 0;
+        const out = t >= target || sir === p.id;
+        const roundPts = r ? r.pts[p.id] : null;
+        return `<div class="player-card-a${out || isBest ? ' leader' : ''}">
+          <div class="pca-header">
+            <span class="pca-name">${esc(p.name)}${m.caller === p.id && m.fin && m.fin !== 'vide' ? ` <span style="font-size:11px;color:var(--accent);font-weight:500">${m.fin === 'sirenes' ? '4 sirènes' : 'a annoncé'}</span>` : ''}</span>
+            <span class="pca-total" style="color:${out ? 'var(--gold)' : isBest ? 'var(--green)' : 'var(--text-2)'}">Total : <span id="ssp-tot-${p.id}">${t}</span></span>
+          </div>
+          ${needInputs ? `
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)">Points des cartes
+              <input type="text" inputmode="numeric" class="score-input" id="ssp-c-${p.id}" placeholder="0" style="max-width:96px" value="${m.cards[p.id] !== undefined ? esc(m.cards[p.id]) : ''}"
+                oninput="sspInput('cards','${p.id}',this.value)" onblur="safeRerender(event, renderSeaSalt)">
+            </label>
+            ${m.fin === 'chance' ? `<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)">Bonus de couleur
+              <input type="text" inputmode="numeric" class="score-input" id="ssp-b-${p.id}" placeholder="0" style="max-width:96px" value="${m.colors[p.id] !== undefined ? esc(m.colors[p.id]) : ''}"
+                oninput="sspInput('colors','${p.id}',this.value)" onblur="safeRerender(event, renderSeaSalt)">
+            </label>` : ''}
+          </div>` : ''}
+          <div style="font-size:13px;color:var(--text-2);margin-top:${needInputs ? '8px' : '0'}">Cette manche : <strong id="ssp-r-${p.id}" style="color:var(--text)">${roundPts === null ? '–' : '+' + roundPts}</strong></div>
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        ${ended
+          ? `<button class="btn btn-primary btn-full" onclick="finishGame('sea_salt')">Voir les résultats</button>`
+          : `<button class="btn btn-glass" style="flex:1" onclick="finishGame('sea_salt')">Terminer</button>
+             <button class="btn btn-primary" style="flex:2" onclick="sspNextRound()">Manche suivante →</button>`}
+      </div>
+    </div>`;
+}
+function sspInput(kind, pid, val) {
+  const m = session.data.manches[mancheIdx];
+  if (kind !== 'cards' && kind !== 'colors') return;
+  const t = String(val).replace(/[^\d]/g, '').slice(0, 3);
+  if (t === '') delete m[kind][pid]; else m[kind][pid] = parseInt(t, 10);
+  const inp = document.getElementById((kind === 'cards' ? 'ssp-c-' : 'ssp-b-') + pid);
+  if (inp && inp.value !== t) inp.value = t;
+  // mise à jour sans tout redessiner (le champ garde le focus)
+  const r = sspRound(session.players, m), tots = sspTotals(session);
+  session.players.forEach(p => {
+    const a = document.getElementById('ssp-r-' + p.id); if (a) a.textContent = r ? '+' + r.pts[p.id] : '–';
+    const b = document.getElementById('ssp-tot-' + p.id); if (b) b.textContent = tots[p.id];
+  });
+  saveCurrentSessionDebounced();
+}
+function sspSet(key, val) {
+  const m = session.data.manches[mancheIdx];
+  if (key === 'fin') {
+    if (!SSP_FINS.some(f => f.id === val)) return;
+    m.fin = m.fin === val ? null : val;
+    if (m.fin === 'vide') m.caller = null;
+  } else if (key === 'caller') {
+    if (!session.players.some(p => p.id === val)) return;
+    m.caller = m.caller === val ? null : val;
+  } else return;
+  renderSeaSalt();
+  saveCurrentSessionDebounced();
+}
+function sspNextRound() {
+  const data = session.data;
+  if (mancheIdx < data.manches.length - 1) { mancheIdx++; renderSeaSalt(); return; }
+  if (sspEnded()) { renderSeaSalt(); return; }
+  if (!sspRound(session.players, data.manches[mancheIdx])) { toast('Termine la manche avant de passer à la suivante'); return; }
+  data.manches.push(sspNewRound());
+  mancheIdx = data.manches.length - 1;
+  renderSeaSalt();
+  saveCurrentSessionDebounced();
+}
+function sspLastRoundPts(s, pid) {
+  const ms = listOf(s.data && s.data.manches);
+  for (let i = ms.length - 1; i >= 0; i--) {
+    const r = sspRound(s.players || [], ms[i]);
+    if (r && ms[i].fin !== 'vide') return r.pts[pid] || 0;
+  }
+  return 0;
+}
+function seaSaltResults() {
+  const tots = sspTotals(session), sir = sspSirenes(session);
+  return session.players.map(p => ({ ...p, total: tots[p.id], _last: sspLastRoundPts(session, p.id), _sir: p.id === sir }))
+    .sort((a, b) => (b.id === sir) - (a.id === sir) || b.total - a.total || b._last - a._last);
+}
+function sspRows(s, pid) {
+  const rows = [];
+  listOf(s.data && s.data.manches).forEach((m, i) => {
+    const r = sspRound(s.players || [], m);
+    if (!r) return;
+    let label = 'Manche ' + (i + 1);
+    if (m.fin === 'vide') label += ' · pioche vide';
+    else if (m.fin === 'sirenes') label += m.caller === pid ? ' · 4 sirènes, victoire' : ' · 4 sirènes';
+    else if (m.fin === 'stop') label += m.caller === pid ? ' · a dit STOP' : ' · STOP';
+    else label += m.caller === pid ? (r.won ? ' · dernière chance gagnée' : ' · dernière chance perdue') : ' · dernière chance';
+    rows.push({ label, pts: r.pts[pid] || 0 });
+  });
+  return rows;
+}
+function sspDetailHTML(s, pid) {
+  return sspRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      <span style="color:${r.pts > 0 ? 'var(--accent)' : 'var(--text-3)'};font-weight:700;font-size:12px">+${esc(r.pts)} pts</span>
+    </div>`).join('');
+}
+function sspManchesHTML() {
+  const { players, data } = session;
+  const tots = sspTotals(session);
+  let html = '';
+  data.manches.forEach((m, mi) => {
+    const r = sspRound(players, m);
+    const f = SSP_FINS.find(x => x.id === m.fin);
+    const c = players.find(p => p.id === m.caller);
+    html += `<div class="manche-summary" onclick="goToManche(${mi});closeModal('modal-manches')">
+      <div class="manche-summary-num">Manche ${mi + 1}</div>
+      <div class="manche-summary-scores">${r ? esc((f ? f.label : '') + (c ? ' · ' + c.name : '')) + '<br>' + players.map(p => `${esc(p.name)}: +${r.pts[p.id]}`).join(' · ') : 'Pas encore remplie'}</div>
+      <span style="color:var(--text-3)">›</span>
+    </div>`;
+  });
+  html += `<div style="padding:12px 0;color:var(--text-2);font-size:13px;border-top:1px solid rgba(255,255,255,.08);margin-top:8px" class="manche-totaux">
+    <strong style="color:var(--text)">Totaux</strong><br>
+    ${players.map(p => `${esc(p.name)} : <strong style="color:var(--accent)">${tots[p.id]} pts</strong>`).join(' · ')}
+  </div>`;
+  return html;
+}
+
+// ============================================================
+//  LES BÂTISSEURS : ANTIQUITÉ (règles Bombyx)
+// ============================================================
+// Décompte final : points de victoire des Bâtiments et Machines terminés + 0,1 point par Sesterce.
+// Emprunt non remboursé : −2 points (rembourser coûte 15 Sesterces). Esclave non affranchi : −1 point
+// (l'affranchir coûte 5 Sesterces au décompte). Égalité : victoire partagée.
+// Rembourser ou affranchir rapporte toujours 0,5 point : Clutch le fait automatiquement tant qu'il reste
+// assez de Sesterces, en commençant par les esclaves (moins chers).
+const BAT_FIELDS = [
+  { id: 'pv',       label: 'Points des Bâtiments et Machines', short: 'Bâtiments et Machines' },
+  { id: 'sest',     label: 'Sesterces', short: 'Sesterces' },
+  { id: 'emprunts', label: 'Emprunts pas encore remboursés', short: 'Emprunts' },
+  { id: 'esclaves', label: 'Esclaves pas encore affranchis', short: 'Esclaves' }
+];
+function initBatisseurs() {
+  if (session.data.bat) return; // restauration
+  session.data = { bat: {} };
+  session.players.forEach(p => { session.data.bat[p.id] = {}; });
+}
+function batNum(v) { const n = parseInt(v, 10); return isFinite(n) && n >= 0 ? Math.min(n, 999) : 0; }
+// Décompte d'un joueur, en dixièmes de point pour éviter les erreurs d'arrondi
+function batScore(s, pid) {
+  const d = (s.data && s.data.bat && s.data.bat[pid]) || {};
+  const pv = batNum(d.pv), emprunts = batNum(d.emprunts), esclaves = batNum(d.esclaves);
+  let sest = batNum(d.sest);
+  const libres = Math.min(esclaves, Math.floor(sest / 5)); sest -= libres * 5;
+  const rembourses = Math.min(emprunts, Math.floor(sest / 15)); sest -= rembourses * 15;
+  const resteEmprunts = emprunts - rembourses, resteEsclaves = esclaves - libres;
+  const tenths = pv * 10 + sest - resteEmprunts * 20 - resteEsclaves * 10;
+  return { pv, sest, libres, rembourses, resteEmprunts, resteEsclaves, total: tenths / 10 };
+}
+function batTotal(s, pid) { return batScore(s, pid).total; }
+function batFmt(v) { const x = Math.round(v * 10) / 10; return (x < 0 ? '−' : '') + String(Math.abs(x)).replace('.', ','); }
+function renderBatisseurs() {
+  const { players, data } = session;
+  if (!data.bat) data.bat = {};
+  players.forEach(p => { if (!data.bat[p.id]) data.bat[p.id] = {}; });
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('batisseurs', 'Décompte final', '')}
+      <div class="card" style="margin-bottom:10px;padding:10px 12px;font-size:12px;color:var(--text-2);line-height:1.5">
+        Entre ce que chacun a devant lui à la fin. Clutch rembourse les emprunts et affranchit les esclaves tout seul quand il reste assez de Sesterces (ça rapporte toujours un demi-point), puis compte 0,1 point par Sesterce restant.
+      </div>
+      ${players.map(p => {
+        const d = data.bat[p.id];
+        return `<div class="player-card-a">
+          <div class="pca-header"><span class="pca-name">${esc(p.name)}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            ${BAT_FIELDS.map(f => `<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)">${f.label}
+              <input type="text" inputmode="numeric" class="score-input" id="bat-${f.id}-${p.id}" placeholder="0" value="${d[f.id] !== undefined && d[f.id] !== '' ? esc(batNum(d[f.id])) : ''}"
+                oninput="batInput('${p.id}','${f.id}',this.value)">
+            </label>`).join('')}
+          </div>
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        <button class="btn btn-primary btn-full" onclick="finishGame('batisseurs')">Voir les résultats</button>
+      </div>
+    </div>`;
+}
+function batInput(pid, field, val) {
+  if (!BAT_FIELDS.some(f => f.id === field)) return;
+  const d = session.data.bat[pid] || (session.data.bat[pid] = {});
+  const t = String(val).replace(/[^\d]/g, '').slice(0, 3);
+  if (t === '') delete d[field]; else d[field] = parseInt(t, 10);
+  const inp = document.getElementById('bat-' + field + '-' + pid);
+  if (inp && inp.value !== t) inp.value = t;
+  saveCurrentSessionDebounced();
+}
+function batisseursResults() {
+  return session.players.map(p => ({ ...p, total: batTotal(session, p.id) })).sort((a, b) => b.total - a.total);
+}
+function batRows(s, pid) {
+  const x = batScore(s, pid);
+  const rows = [{ label: 'Bâtiments et Machines', pts: x.pv }];
+  if (x.libres) rows.push({ label: `Esclaves affranchis (${x.libres} × 5 Sesterces)`, pts: 0 });
+  if (x.rembourses) rows.push({ label: `Emprunts remboursés (${x.rembourses} × 15 Sesterces)`, pts: 0 });
+  rows.push({ label: `Sesterces restants (${x.sest})`, pts: x.sest / 10 });
+  if (x.resteEmprunts) rows.push({ label: `Emprunts non remboursés (${x.resteEmprunts})`, pts: -2 * x.resteEmprunts });
+  if (x.resteEsclaves) rows.push({ label: `Esclaves non affranchis (${x.resteEsclaves})`, pts: -x.resteEsclaves });
+  return rows;
+}
+function batDetailHTML(s, pid) {
+  return batRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      <span style="color:${r.pts > 0 ? 'var(--accent)' : r.pts < 0 ? 'var(--red)' : 'var(--text-3)'};font-weight:700;font-size:12px">${r.pts > 0 ? '+' : ''}${esc(batFmt(r.pts))} pts</span>
+    </div>`).join('');
+}
+
+// ============================================================
+//  COURTISANS (règles Catch Up Games)
+// ============================================================
+// Statut de chaque famille à la table de la reine : plus de cartes au-dessus = dans la lumière,
+// plus au-dessous = en disgrâce, sinon neutre (les nobles comptent pour 2, les espions sont révélés).
+// Chaque carte de son domaine : +1 si sa famille est dans la lumière, −1 si elle est en disgrâce, 0 si neutre
+// (un noble compte pour 2). Chaque mission réussie : +3. Égalité : victoire partagée.
+const COURT_FAMS = [
+  { id: 'papillon',  label: 'Papillon' },
+  { id: 'crapaud',   label: 'Crapaud' },
+  { id: 'cerf',      label: 'Cerf' },
+  { id: 'carpe',     label: 'Carpe' },
+  { id: 'rossignol', label: 'Rossignol' },
+  { id: 'lievre',    label: 'Lièvre' }
+];
+const COURT_STATUS = { lumiere: 1, neutre: 0, disgrace: -1 };
+const COURT_STATUS_LABEL = { lumiere: 'dans la lumière', neutre: 'neutre', disgrace: 'en disgrâce' };
+function initCourtisans() {
+  if (session.data.court) return; // restauration
+  session.data = { court: { status: {}, players: {} } };
+  session.players.forEach(p => { session.data.court.players[p.id] = {}; });
+}
+function courtNum(v) { const n = parseInt(v, 10); return isFinite(n) && n >= 0 ? Math.min(n, 99) : 0; }
+function courtMissing(s) {
+  const st = (s.data && s.data.court && s.data.court.status) || {};
+  return COURT_FAMS.filter(f => !(st[f.id] in COURT_STATUS));
+}
+// Missions (20 cartes : 10 blanches, 10 bleues ; chaque joueur en a une de chaque).
+// Vérifiées par Clutch : statut des familles, et comparaison avec le voisin de gauche
+// (cartes du domaine, un noble compte pour 2). Les autres : le joueur répond Oui / Non.
+const COURT_FAM_PL = { papillon: 'papillons', crapaud: 'crapauds', cerf: 'cerfs', carpe: 'carpes', rossignol: 'rossignols', lievre: 'lièvres' };
+const COURT_MISSIONS_W = [
+  ...COURT_FAMS.map(f => ({ id: 'moins_' + f.id, fam: f.id, kind: 'left', text: `Moins de ${COURT_FAM_PL[f.id]} que son voisin de gauche` })),
+  { id: 'espions3',   kind: 'ask', text: 'Au moins 3 espions' },
+  { id: 'nobles3',    kind: 'ask', text: 'Au moins 3 nobles' },
+  { id: 'assassins2', kind: 'ask', text: 'Au moins 2 assassins' },
+  { id: 'gardes4',    kind: 'ask', text: 'Au moins 4 gardes' }
+];
+const COURT_MISSIONS_B = [
+  ...COURT_FAMS.map(f => ({ id: 'disg_' + f.id, fam: f.id, kind: 'disg', text: `Les ${COURT_FAM_PL[f.id]} en disgrâce à la cour` })),
+  { id: 'lum_max3',  kind: 'lummax', text: 'Au maximum 3 familles dans la lumière' },
+  { id: 'disg_min2', kind: 'disgmin', text: 'Au moins 2 familles en disgrâce' },
+  { id: 'fam5',      kind: 'ask', text: 'Une famille avec au moins 5 cartes au-dessus du tapis' },
+  { id: 'chaque1',   kind: 'ask', text: 'Au moins 1 carte de chaque famille au-dessus du tapis' }
+];
+const COURT_MISSION_BY_ID = Object.fromEntries([...COURT_MISSIONS_W, ...COURT_MISSIONS_B].map(m => [m.id, m]));
+function courtPlayerData(s, pid) { const c = (s.data && s.data.court) || {}; return (c.players && c.players[pid]) || {}; }
+function courtLegacy(d) { return d.missions !== undefined && !d.mw && !d.mb; }
+function courtLeft(s, pid) {
+  const ps = s.players || [], d = courtPlayerData(s, pid);
+  if (d.left && d.left !== pid && ps.some(p => p.id === d.left)) return ps.find(p => p.id === d.left);
+  const i = ps.findIndex(p => p.id === pid);
+  if (i < 0 || ps.length < 2) return null;
+  return ps[(i + 1) % ps.length];
+}
+function courtMissionEval(s, pid, mid) {
+  const m = COURT_MISSION_BY_ID[mid];
+  if (!m) return { ok: null, note: '' };
+  const st = (s.data && s.data.court && s.data.court.status) || {}, d = courtPlayerData(s, pid);
+  if (m.kind === 'disg') return st[m.fam] in COURT_STATUS ? { ok: st[m.fam] === 'disgrace', note: '' } : { ok: null, note: 'statut des ' + COURT_FAM_PL[m.fam] + ' à choisir' };
+  if (m.kind === 'lummax' || m.kind === 'disgmin') {
+    if (courtMissing(s).length) return { ok: null, note: 'statut des familles à choisir' };
+    const n = COURT_FAMS.filter(f => st[f.id] === (m.kind === 'lummax' ? 'lumiere' : 'disgrace')).length;
+    return m.kind === 'lummax' ? { ok: n <= 3, note: n + (n > 1 ? ' familles' : ' famille') + ' dans la lumière' } : { ok: n >= 2, note: n + (n > 1 ? ' familles' : ' famille') + ' en disgrâce' };
+  }
+  if (m.kind === 'left') {
+    const nb = courtLeft(s, pid);
+    if (!nb) return { ok: null, note: 'pas de voisin' };
+    const mine = courtNum(d[m.fam]), theirs = courtNum(courtPlayerData(s, nb.id)[m.fam]);
+    return { ok: mine < theirs, note: mine + ' contre ' + theirs + ' pour ' + nb.name };
+  }
+  const mok = d.mok || {};
+  return { ok: typeof mok[mid] === 'boolean' ? mok[mid] : null, note: '' };
+}
+function courtMissionMissing(s) {
+  return (s.players || []).filter(p => {
+    const d = courtPlayerData(s, p.id);
+    if (courtLegacy(d)) return false;
+    if (!COURT_MISSION_BY_ID[d.mw] || !COURT_MISSION_BY_ID[d.mb]) return true;
+    return [d.mw, d.mb].some(id => courtMissionEval(s, p.id, id).ok === null);
+  });
+}
+function courtScore(s, pid) {
+  const c = (s.data && s.data.court) || {};
+  const st = c.status || {}, d = (c.players && c.players[pid]) || {};
+  const fams = COURT_FAMS.map(f => {
+    const n = courtNum(d[f.id]);
+    const k = st[f.id] in COURT_STATUS ? COURT_STATUS[st[f.id]] : 0;
+    return { ...f, n, status: st[f.id] || null, pts: n * k };
+  });
+  const legacy = courtLegacy(d);
+  const list = legacy ? [] : [d.mw, d.mb].filter(id => COURT_MISSION_BY_ID[id]).map(id => ({ def: COURT_MISSION_BY_ID[id], ...courtMissionEval(s, pid, id) }));
+  const missions = legacy ? Math.min(2, courtNum(d.missions)) : list.filter(m => m.ok === true).length;
+  const total = fams.reduce((a, f) => a + f.pts, 0) + missions * 3;
+  return { fams, missions, list, legacy, total };
+}
+function courtMissionStatusHTML(pid, mid) {
+  const m = COURT_MISSION_BY_ID[mid];
+  if (!m) return '';
+  const r = courtMissionEval(session, pid, mid);
+  if (m.kind === 'ask') {
+    const seg = (on, v, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="courtSetMissionOk('${pid}','${mid}',${v})">${txt}</button>`;
+    return `<div style="display:flex;align-items:center;gap:10px;margin-top:6px"><span style="flex:1;font-size:12px;color:var(--text-2)">Réussie ?</span><div class="tn-segs" style="flex:0 0 140px">${seg(r.ok === true, 'true', 'Oui')}${seg(r.ok === false, 'false', 'Non')}</div></div>`;
+  }
+  const lab = r.ok === true ? `<span style="color:var(--accent);font-weight:700">Réussie</span>` : r.ok === false ? `<span style="color:var(--text-3);font-weight:700">Ratée</span>` : `<span style="color:var(--text-3)">À vérifier</span>`;
+  return `<div style="font-size:12px;margin-top:6px">${lab}${r.note ? ` <span style="color:var(--text-3)">· ${esc(r.note)}</span>` : ''}</div>`;
+}
+function courtMissionBlockHTML(p) {
+  const d = session.data.court.players[p.id];
+  const sel = (slot, list, label) => {
+    const cur = d[slot] || '';
+    return `<label style="display:block;font-size:12px;color:var(--text-2);margin-top:10px">${label}
+      <select class="field" style="display:block;width:100%;margin-top:4px;font-size:13px;padding:8px 10px" onchange="courtSetMission('${p.id}','${slot}',this.value)">
+        <option value=""${cur ? '' : ' selected'}>Choisir la carte</option>
+        ${list.map(m => `<option value="${m.id}"${cur === m.id ? ' selected' : ''}>${esc(m.text)}</option>`).join('')}
+      </select></label>
+      <div id="court-ms-${slot}-${p.id}">${courtMissionStatusHTML(p.id, cur)}</div>`;
+  };
+  const others = session.players.filter(x => x.id !== p.id);
+  const wm = COURT_MISSION_BY_ID[d.mw];
+  const nb = courtLeft(session, p.id);
+  const leftSel = wm && wm.kind === 'left' && others.length > 1 ? `<label style="display:flex;align-items:center;gap:10px;font-size:12px;color:var(--text-2);margin-top:6px">Voisin de gauche
+      <select class="field" style="flex:1;font-size:13px;padding:6px 10px" onchange="courtSetLeft('${p.id}',this.value)">
+        ${others.map(o => `<option value="${o.id}"${nb && nb.id === o.id ? ' selected' : ''}>${esc(o.name)}</option>`).join('')}
+      </select></label>` : '';
+  return `<div style="font-size:12px;color:var(--text-2);margin:12px 0 0">Missions (3 points chacune)</div>
+    ${sel('mw', COURT_MISSIONS_W, 'Mission blanche')}${leftSel}
+    ${sel('mb', COURT_MISSIONS_B, 'Mission bleue')}`;
+}
+function courtRefreshMissions() {
+  (session.players || []).forEach(p => {
+    const d = courtPlayerData(session, p.id);
+    ['mw', 'mb'].forEach(slot => {
+      const el = document.getElementById('court-ms-' + slot + '-' + p.id);
+      if (el) el.innerHTML = courtMissionStatusHTML(p.id, d[slot] || '');
+    });
+  });
+}
+function renderCourtisans() {
+  const { players, data } = session;
+  if (!data.court) data.court = { status: {}, players: {} };
+  players.forEach(p => { if (!data.court.players[p.id]) data.court.players[p.id] = {}; });
+  const st = data.court.status;
+  const seg = (on, onclick, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="${onclick}">${txt}</button>`;
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('courtisans', 'Décompte final', '')}
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Les familles à la table de la reine</div>
+        <div style="font-size:12px;color:var(--text-2);margin-bottom:10px;line-height:1.45">Révèle les espions et range-les dans leur famille, sans changer de côté. Puis compare les cartes au-dessus et au-dessous du tapis : un noble compte pour 2.</div>
+        ${COURT_FAMS.map(f => `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+          <span style="flex:0 0 76px;font-size:13px;font-weight:600">${f.label}</span>
+          <div class="tn-segs" style="flex:1">${seg(st[f.id] === 'lumiere', `courtSetStatus('${f.id}','lumiere')`, 'Lumière')}${seg(st[f.id] === 'neutre', `courtSetStatus('${f.id}','neutre')`, 'Neutre')}${seg(st[f.id] === 'disgrace', `courtSetStatus('${f.id}','disgrace')`, 'Disgrâce')}</div>
+        </div>`).join('')}
+      </div>
+      <div class="card" style="margin-bottom:10px;padding:10px 12px;font-size:12px;color:var(--text-2);line-height:1.45">
+        Pour chaque joueur, compte les cartes de chaque famille dans son domaine (un noble compte pour 2), puis choisis ses deux cartes Mission. Clutch vérifie celles qu'il peut, et demande pour les autres.
+      </div>
+      ${players.map(p => {
+        const d = data.court.players[p.id];
+        return `<div class="player-card-a">
+          <div class="pca-header"><span class="pca-name">${esc(p.name)}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+            ${COURT_FAMS.map(f => `<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)">${f.label}
+              <input type="text" inputmode="numeric" class="score-input" id="court-${f.id}-${p.id}" placeholder="0" value="${d[f.id] !== undefined && d[f.id] !== '' ? esc(courtNum(d[f.id])) : ''}"
+                oninput="courtInput('${p.id}','${f.id}',this.value)">
+            </label>`).join('')}
+          </div>
+          ${courtMissionBlockHTML(p)}
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        <button class="btn btn-primary btn-full" onclick="finishGame('courtisans')">Voir les résultats</button>
+      </div>
+    </div>`;
+}
+function courtSetStatus(fam, val) {
+  if (!COURT_FAMS.some(f => f.id === fam) || !(val in COURT_STATUS)) return;
+  const st = session.data.court.status;
+  st[fam] = st[fam] === val ? null : val;
+  if (!st[fam]) delete st[fam];
+  renderCourtisans();
+  saveCurrentSessionDebounced();
+}
+function courtInput(pid, fam, val) {
+  if (!COURT_FAMS.some(f => f.id === fam)) return;
+  const d = session.data.court.players[pid] || (session.data.court.players[pid] = {});
+  const t = String(val).replace(/[^\d]/g, '').slice(0, 2);
+  if (t === '') delete d[fam]; else d[fam] = parseInt(t, 10);
+  const inp = document.getElementById('court-' + fam + '-' + pid);
+  if (inp && inp.value !== t) inp.value = t;
+  courtRefreshMissions();
+  saveCurrentSessionDebounced();
+}
+function courtSetMission(pid, slot, mid) {
+  if (!['mw', 'mb'].includes(slot) || !session.players.some(p => p.id === pid)) return;
+  const list = slot === 'mw' ? COURT_MISSIONS_W : COURT_MISSIONS_B;
+  const d = session.data.court.players[pid] || (session.data.court.players[pid] = {});
+  if (mid && list.some(m => m.id === mid)) d[slot] = mid; else delete d[slot];
+  delete d.missions; // ancien format 0/1/2
+  if (d.mok) { Object.keys(d.mok).forEach(k => { if (k !== d.mw && k !== d.mb) delete d.mok[k]; }); if (!Object.keys(d.mok).length) delete d.mok; }
+  renderCourtisans();
+  saveCurrentSessionDebounced();
+}
+function courtSetMissionOk(pid, mid, v) {
+  const m = COURT_MISSION_BY_ID[mid];
+  if (!m || m.kind !== 'ask' || typeof v !== 'boolean') return;
+  const d = session.data.court.players[pid];
+  if (!d || (d.mw !== mid && d.mb !== mid)) return;
+  d.mok = d.mok || {};
+  if (d.mok[mid] === v) delete d.mok[mid]; else d.mok[mid] = v;
+  courtRefreshMissions();
+  saveCurrentSessionDebounced();
+}
+function courtSetLeft(pid, lid) {
+  const d = session.data.court.players[pid];
+  if (!d || lid === pid || !session.players.some(p => p.id === lid)) return;
+  d.left = lid;
+  courtRefreshMissions();
+  saveCurrentSessionDebounced();
+}
+function courtisansResults() {
+  return session.players.map(p => ({ ...p, total: courtScore(session, p.id).total })).sort((a, b) => b.total - a.total);
+}
+function courtRows(s, pid) {
+  const x = courtScore(s, pid);
+  const rows = x.fams.filter(f => f.n > 0).map(f => ({ label: `${f.label} (${COURT_STATUS_LABEL[f.status] || 'statut non choisi'})`, note: f.n + (f.n > 1 ? ' cartes' : ' carte'), pts: f.pts }));
+  if (x.legacy) { if (x.missions) rows.push({ label: 'Missions réussies', note: x.missions + ' × 3', pts: x.missions * 3 }); }
+  else x.list.forEach(m => rows.push({ label: 'Mission : ' + m.def.text, note: m.ok === true ? 'réussie' : m.ok === false ? 'ratée' : 'non vérifiée', pts: m.ok === true ? 3 : 0 }));
+  return rows;
+}
+function courtDetailHTML(s, pid) {
+  return courtRows(s, pid).map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      <span style="color:var(--text-3);font-size:11px;margin-right:8px">${esc(r.note)}</span>
+      <span style="color:${r.pts > 0 ? 'var(--accent)' : r.pts < 0 ? 'var(--red)' : 'var(--text-3)'};font-weight:700;font-size:12px">${r.pts > 0 ? '+' : ''}${esc(r.pts)} pts</span>
+    </div>`).join('');
+}
+
+// ============================================================
 //  SHOW RESULTS
 // ============================================================
 function showResults(results) {
@@ -8624,11 +9383,15 @@ function raceSteps(s, results) {
       add(label, pid => { const x = (S && S[pid]) || {}; return num(x.obj1) + num(x.obj2) + num(x.pieces) - num(x.monstres); });
     });
   } else if (isLowGame(gid)) {
-    const c = LOW_GAMES[gid];
+    const c = lowCfg(s);
     low = true; target = c.target; unit = c.unit;
     ms.forEach((m, i) => add('Manche ' + (i + 1), pid => lowRoundPts(gid, P, m, pid), pid => lowDoubled(gid, P, m, pid) ? 'double' : ''));
   } else if (gid === 'tarot') {
     ms.forEach((m, i) => { const r = tarotCalc(P, m); if (r) add('Donne ' + (i + 1), pid => r.pts[pid] || 0); });
+  } else if (gid === 'sea_salt') {
+    if (sspSirenes(s)) return null; // 4 sirènes : victoire immédiate, pas de course aux points
+    target = sspTarget(P.length);
+    ms.forEach((m, i) => { const r = sspRound(P, m); if (r && m.fin !== 'vide') add('Manche ' + (i + 1), pid => r.pts[pid] || 0); });
   } else if (gid === 'uno') {
     target = UNO_TARGET;
     ms.forEach((m, i) => { if (m && m.winner) add('Manche ' + (i + 1), pid => unoRoundPts(P, m, pid)); });
@@ -8667,7 +9430,15 @@ function raceCountMode(s, results, P) {
   };
 }
 // Jeux qui ont une règle de départage : à total égal, l'ordre des résultats fait foi
-const RACE_TIEBREAK = new Set(['kingdomino', 'faraway', 'narak', 'conspiracy', 'maraudeurs', 'iaww', 'pillards', 'splendor', 'catan', 'dewan', 'libre']);
+const RACE_TIEBREAK = new Set(['kingdomino', 'faraway', 'narak', 'conspiracy', 'maraudeurs', 'iaww', 'pillards', 'splendor', 'catan', 'dewan', 'libre', 'sea_salt']);
+// Deux résultats à la même place ? Sea Salt & Paper : égalité de total ET de points à la dernière manche
+// (le livret ne départage pas plus loin : victoire partagée).
+function raceSameRank(gid, a, b) {
+  if (!a || !b || Number(a.total) !== Number(b.total)) return false;
+  if (!RACE_TIEBREAK.has(gid)) return true;
+  if (gid === 'sea_salt') return !a._sir && !b._sir && Number(a._last) === Number(b._last);
+  return false;
+}
 
 // Petits sons de la course (Web Audio, rien à télécharger). Réglage gardé sur l'appareil.
 const raceSfx = {
@@ -8913,10 +9684,16 @@ function raceFrame() {
   R.raf = requestAnimationFrame(raceFrame);
 }
 
+// Scores à virgule (ex. Les Bâtisseurs : 19,3) : affichés au dixième
+function raceHasDecimals(race) {
+  return listOf(race && race.steps).some(st => Object.values((st && st.gains) || {}).some(g => !Number.isInteger(Number(g))));
+}
+function raceFmtDec(v) { const x = Math.round(v * 10) / 10; return (x < 0 ? '−' : '') + Math.abs(x).toFixed(1).replace('.', ','); }
 // Place les couloirs, les barres, les scores et les drapeaux de tête pour des valeurs données
 function raceApply(R, vals, finalOrder) {
   const low = R.race.low;
-  const r = id => Math.round(vals[id]);
+  if (R.dec === undefined) R.dec = raceHasDecimals(R.race);
+  const r = id => R.dec ? Math.round(vals[id] * 10) / 10 : Math.round(vals[id]);
   const ord = finalOrder || R.players.map(p => p.id).sort((a, b) => (low ? r(a) - r(b) : r(b) - r(a)) || R.disp.indexOf(a) - R.disp.indexOf(b));
   if (ord.join('|') !== R.disp.join('|') || R.k < 0) {
     R.disp = ord;
@@ -8935,7 +9712,7 @@ function raceApply(R, vals, finalOrder) {
     R.fills[i].style.left = Math.min(x, z) + '%';
     R.fills[i].style.width = Math.abs(x - z) + '%';
     R.fills[i].classList.toggle('neg', v < 0);
-    const txt = String(Math.round(v));
+    const txt = R.dec ? raceFmtDec(v) : String(Math.round(v));
     if (R.scores[i].textContent !== txt) R.scores[i].textContent = txt;
     R.flags[i].classList.toggle('on', !finalOrder && R.k >= 0 && r(p.id) === top);
   });
@@ -9013,9 +9790,8 @@ function raceFinish(R) {
   R.race.steps.forEach((_, j) => { const seg = document.getElementById('race-seg-' + j); if (seg) seg.className = 'done'; });
   const res = R.results;
   const ranks = [];
-  const shared = !RACE_TIEBREAK.has(R.race.gid);
-  res.forEach((r, i) => { ranks.push(i > 0 && shared && Number(r.total) === Number(res[i - 1].total) ? ranks[i - 1] : i + 1); });
-  const tieBroken = !shared && res.length > 1 && Number(res[0].total) === Number(res[1].total);
+  res.forEach((r, i) => { ranks.push(i > 0 && raceSameRank(R.race.gid, r, res[i - 1]) ? ranks[i - 1] : i + 1); });
+  const tieBroken = res.length > 1 && Number(res[0].total) === Number(res[1].total) && !raceSameRank(R.race.gid, res[0], res[1]);
   const vals = Object.fromEntries(res.map(r => [r.id, Number(r.total)]));
   raceApply(R, vals, res.map(r => r.id));
   res.forEach((r, i) => {
@@ -9034,7 +9810,7 @@ function raceFinish(R) {
     const fs = label.length <= 10 ? 54 : label.length <= 18 ? 40 : 30;
     win.innerHTML = `<div class="race-win-k">${winners.length > 1 ? 'Victoire partagée' : tieBroken ? 'Vainqueur au départage' : 'Vainqueur'}</div>
       <div class="race-win-n" style="font-size:${fs}px">${esc(label)}</div>
-      <div class="race-win-s">${esc(tot)} ${R.unitOf(tot)}</div>`;
+      <div class="race-win-s">${esc(raceHasDecimals(R.race) ? raceFmtDec(tot) : tot)} ${R.unitOf(tot)}</div>`;
     win.classList.add('show');
   }
   const skip = document.getElementById('race-skip');
@@ -9468,6 +10244,9 @@ function renderDetailContent(s, opts) {
     if (gid === 'catan') return catanDetailHTML(s, pid);
     if (gid === 'tarot') return tarotDetailHTML(s, pid);
     if (gid === 'uno')   return unoDetailHTML(s, pid);
+    if (gid === 'sea_salt')   return sspDetailHTML(s, pid);
+    if (gid === 'batisseurs') return batDetailHTML(s, pid);
+    if (gid === 'courtisans') return courtDetailHTML(s, pid);
 
     // Cas spécial Flip7 : scores stockés dans data.manches[i].scores[pid]
     if (gid === 'flip7') {
@@ -13671,6 +14450,9 @@ function generateDetailShareCard(s) {
     if (gid === 'catan') return catanRows(s, pid).map(r => ({ label: r.label, val: r.note || undefined, pts: r.pts }));
     if (gid === 'tarot') return tarotRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
     if (gid === 'uno')   return unoRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
+    if (gid === 'sea_salt')   return sspRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
+    if (gid === 'batisseurs') return batRows(s, pid).map(r => ({ label: r.label, pts: Math.round(r.pts * 10) / 10 }));
+    if (gid === 'courtisans') return courtRows(s, pid).map(r => ({ label: r.label, val: r.note, pts: r.pts }));
 
     if (gid === 'kingdomino') {
       let domaines = [];
