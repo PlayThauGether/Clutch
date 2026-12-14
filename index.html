@@ -2126,7 +2126,8 @@ const CHANGELOG = [
     'Small World : les 5 jetons de départ sont comptés, la partie s\'arrête au bon nombre de tours et un tour peut être négatif.',
     'Sushi Go : à 2 joueurs, personne ne perd de points avec les Desserts, et une égalité se départage aux Desserts.',
     'Wingspan : départage à la Nourriture inutilisée.',
-    'Règles : vingt nouveaux résumés, tous les jeux ont maintenant le leur.'
+    'Règles : vingt nouveaux résumés, tous les jeux ont maintenant le leur.',
+    'Fiches de règles : elles peuvent proposer plusieurs vidéos et règles, par exemple pour les extensions.'
   ] },
   { v: '1.1', date: '13 décembre 2026', items: [
     'Six nouveaux jeux : Tarot, Uno, Sea Salt & Paper, Les Bâtisseurs : Antiquité, Odin et Courtisans.',
@@ -2283,6 +2284,27 @@ function reglesLoad(id) {
     return ok;
   });
 }
+function linkUrl(u) { const s = safeUrl(u); return /^https?:\/\//i.test(s) ? s : ''; }
+// Liens en plus d'un jeu (vidéos d'extension, autres règles...) : [{ t: titre, u: lien }]
+function gameLinks(v) {
+  // Firebase peut rendre une liste sous forme d'objet { 0: ..., 1: ... }
+  if (v && typeof v === 'object' && !Array.isArray(v)) v = Object.keys(v).filter(k => /^\d+$/.test(k)).sort((a, b) => a - b).map(k => v[k]);
+  if (!Array.isArray(v)) return [];
+  return v.slice(0, 10).map(x => (x && typeof x === 'object') ? { t: cleanText(x.t, 40), u: linkUrl(x.u) } : null)
+    .filter(x => x && x.u).map(x => ({ t: x.t || (/youtu/i.test(x.u) ? 'Vidéo' : 'Lien'), u: x.u }));
+}
+// Une ligne par lien : « Titre | lien ». Renvoie les liens valides et le nombre de lignes ignorées.
+function parseGameLinks(txt) {
+  const out = []; let bad = 0;
+  String(txt || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean).forEach(l => {
+    const i = l.lastIndexOf('|');
+    const t = i >= 0 ? l.slice(0, i).trim() : '';
+    const u = linkUrl(i >= 0 ? l.slice(i + 1).trim() : l);
+    if (u && out.length < 10) out.push({ t: cleanText(t, 40) || (/youtu/i.test(u) ? 'Vidéo' : 'Lien'), u });
+    else bad++;
+  });
+  return { links: out, bad };
+}
 function reglesVideoUrl(id) {
   const g = GAMES[id]; if (!g) return '';
   return safeUrl(g.video) || ('https://www.youtube.com/results?search_query=' + encodeURIComponent('Ludochrono ' + g.name));
@@ -2339,6 +2361,7 @@ function openRules(id) {
       <div class="rules-links">
         <a class="btn btn-glass btn-sm" href="${esc(vid)}" target="_blank" rel="noopener">${safeUrl(g.video) ? 'Vidéo des règles' : 'Vidéo Ludochrono'}</a>
         ${pdf ? `<a class="btn btn-glass btn-sm" href="${esc(pdf)}" target="_blank" rel="noopener">Règle officielle (PDF)</a>` : ''}
+        ${gameLinks(g.links).map(l => `<a class="btn btn-glass btn-sm" href="${esc(l.u)}" target="_blank" rel="noopener">${esc(l.t)}</a>`).join('')}
       </div>
       <div id="rules-summary"><p class="rules-intro" style="color:var(--text-3)">Chargement du résumé…</p></div>
       <div class="modal-actions" style="margin-top:16px"><button type="button" class="btn btn-primary btn-full" onclick="closeRules()">Fermer</button></div>
@@ -13603,6 +13626,7 @@ function renderAdminGames() {
       const maxP     = ov.maxPlayers !== undefined ? ov.maxPlayers : g.maxPlayers;
       const rulesUrl = ov.rules    || g.rules || '';
       const videoUrl = ov.video    || '';
+      const linksTxt = gameLinks(ov.links).map(l => l.t + ' | ' + l.u).join('\n');
       return `<div class="admin-settings-card">
         <div class="admin-settings-title">${esc(g.name)}</div>
         <div class="admin-field-row">
@@ -13634,6 +13658,12 @@ function renderAdminGames() {
           <input class="field" style="font-size:12px;padding:8px 12px" value="${esc(videoUrl)}"
             id="admin-video-${g.id}" placeholder="Vide = recherche Ludochrono automatique"
             onchange="saveGameOverride('${g.id}')">
+        </div>
+        <div class="admin-field-row">
+          <div class="admin-label">Autres liens (un par ligne : Titre | lien)</div>
+          <textarea class="field" style="font-size:12px;padding:8px 12px;min-height:64px;resize:vertical;width:100%;box-sizing:border-box"
+            id="admin-links-${g.id}" placeholder="Vidéo de l'extension | https://youtu.be/...&#10;Règle de l'extension | https://..."
+            onchange="saveGameOverride('${g.id}')">${esc(linksTxt)}</textarea>
         </div>
         <div class="admin-field-row" style="margin-bottom:0">
           <div class="toggle-row">
@@ -13674,8 +13704,11 @@ function saveGameOverride(gameId) {
   const video  = (document.getElementById('admin-video-' + gameId)?.value || '').trim();
   const revEl  = document.getElementById('admin-reveal-' + gameId);
   const reveal = revEl ? revEl.checked : GAMES[gameId].reveal;
-  const data  = { name, desc, maxPlayers: maxP, rules, reveal, video };
+  const lk     = parseGameLinks(document.getElementById('admin-links-' + gameId)?.value);
+  const data  = { name, desc, maxPlayers: maxP, rules, reveal, video, links: lk.links };
   db.ref(REF + '/game_overrides/' + gameId).set(data).then(() => {
+    GAMES[gameId].links = lk.links;
+    if (lk.bad) setTimeout(() => toast(lk.bad + ' ligne' + (lk.bad > 1 ? 's ignorées' : ' ignorée') + ' : lien invalide'), 1600);
     // Appliquer localement
     if (name)  GAMES[gameId].name = name;
     if (desc)  GAMES[gameId].desc = desc;
@@ -13727,7 +13760,7 @@ function applyGameOverrides(ovs) {
   ovs = (ovs && typeof ovs === 'object') ? ovs : {};
   Object.keys(GAMES).forEach(id => {
     const b = GAME_BASE[id]; if (!b) return;
-    Object.assign(GAMES[id], { name: b.name, desc: b.desc, maxPlayers: b.maxPlayers, rules: b.rules, reveal: b.reveal, video: '' });
+    Object.assign(GAMES[id], { name: b.name, desc: b.desc, maxPlayers: b.maxPlayers, rules: b.rules, reveal: b.reveal, video: '', links: [] });
   });
   Object.keys(ovs).forEach(id => {
     if (!GAMES[id]) return;
@@ -13739,6 +13772,7 @@ function applyGameOverrides(ovs) {
     if (mp >= 1 && mp <= 100)    GAMES[id].maxPlayers = mp;
     if (safeUrl(ov.rules))       GAMES[id].rules      = safeUrl(ov.rules);
     if (safeUrl(ov.video))       GAMES[id].video      = safeUrl(ov.video);
+    GAMES[id].links = gameLinks(ov.links);
     if (typeof ov.reveal === 'boolean') GAMES[id].reveal = ov.reveal;
   });
 }
