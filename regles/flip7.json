@@ -1,0 +1,71 @@
+{
+ "id": "flip7",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Catch Up Games",
+ "infos": {
+  "joueurs": "3 et plus"
+ },
+ "intro": "Un stop ou encore : on prend des cartes une par une pour marquer leur valeur, mais si un numéro tombe en double, on saute et on ne marque rien de la manche. Le premier à 200 points à la fin d'une manche déclenche la fin.",
+ "sections": [
+  {
+   "titre": "Le paquet",
+   "liste": [
+    "79 cartes Numéro : douze 12, onze 11, dix 10, et ainsi de suite jusqu'à un seul 1, plus un seul 0. Plus un numéro vaut cher, plus il y en a.",
+    "9 cartes Spéciales : 3 Stop, 3 Trois à la suite, 3 Seconde Chance.",
+    "6 cartes Bonus : +2, +4, +6, +8, +10 et x2.",
+    "Au-delà de 18 joueurs, prenez un deuxième paquet."
+   ]
+  },
+  {
+   "titre": "Une manche",
+   "texte": [
+    "Le Donneur, tiré au sort à la première manche, fait le tour de la table en commençant à sa gauche (lui compris) et demande à chacun : stop ou encore ?"
+   ],
+   "liste": [
+    "Encore : il te donne une carte, face visible.",
+    "Stop : tu sors de la manche, tu retournes tes cartes, et tes points sont gardés pour la fin de la manche.",
+    "Un numéro que tu as déjà : tu sautes. Tu sors de la manche sans marquer de point.",
+    "7 numéros différents devant toi : Flip 7 ! La manche s'arrête tout de suite pour tout le monde, et tu gagnes 15 points de plus."
+   ],
+   "apres": [
+    "La manche se termine quand tout le monde est sorti, ou dès qu'il y a un Flip 7. Les cartes jouées sont mises de côté (pas remélangées) et le Donneur passe le paquet à sa gauche."
+   ]
+  },
+  {
+   "titre": "Les cartes Spéciales",
+   "liste": [
+    "Stop : vise un joueur encore dans la manche (toi si tu es le seul). Il sort tout de suite et garde ses points.",
+    "Trois à la suite : vise un joueur encore dans la manche (toi possible). Il reçoit les 3 cartes suivantes d'un coup, sauf s'il saute ou fait un Flip 7 avant. Une Spéciale tirée pendant ces 3 cartes s'applique après.",
+    "Seconde Chance : garde-la devant toi. Si un numéro en double arrive, défausse-le avec la Seconde Chance et reste dans la manche. Une seule par joueur : la deuxième se donne à un joueur encore en jeu, sinon elle est défaussée. Elles partent toutes à la défausse en fin de manche."
+   ]
+  },
+  {
+   "titre": "Compter les points de la manche",
+   "texte": [
+    "Pour chaque joueur qui n'a pas sauté :"
+   ],
+   "etapes": [
+    "Additionne tes cartes Numéro.",
+    "Double ce total si tu as le x2.",
+    "Ajoute tes cartes Bonus (+2 à +10).",
+    "Ajoute 15 si tu as fait un Flip 7."
+   ],
+   "apres": [
+    "Le x2 ne double ni les Bonus ni les 15 points du Flip 7. Les cartes Bonus ne comptent pas pour faire un Flip 7 et ne font jamais sauter."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Si, à la fin d'une manche, au moins un joueur a 200 points ou plus, la partie s'arrête et le plus haut total gagne. En cas d'égalité pour la victoire, on joue une manche de plus pour départager."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À chaque manche, tape le score de chacun (numéros, x2 et bonus déjà comptés), ou utilise les boutons − et +. Laisse 0 pour celui qui a sauté. Le bouton Flip 7 ajoute les 15 points.",
+    "« Manche suivante » passe à la suivante, et « Voir tout » montre toutes les manches. Dès qu'un joueur atteint 200 à la fin d'une manche, Clutch le signale et propose les résultats. S'il y a égalité en tête, il propose aussi une manche de départage."
+   ]
+  }
+ ]
+}

@@ -478,6 +478,25 @@ body::before {
   z-index: 1000; align-items: flex-end; justify-content: center;
 }
 .modal-overlay.open { display: flex; animation: fadein .2s ease; }
+.regles-row { display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 4px; background: none; border: none; border-bottom: 1px solid rgba(255,255,255,.07); color: var(--text); text-align: left; cursor: pointer; font: inherit; }
+.regles-thumb { flex: 0 0 46px; width: 46px; height: 46px; border-radius: 10px; background: #1a2a4a center/cover no-repeat; }
+.regles-name { font-size: 15px; font-weight: 600; }
+.regles-meta { font-size: 12px; color: var(--text-3); margin-top: 2px; }
+.regles-meta .ok { color: var(--accent); }
+.rules-head { position: relative; height: 120px; background: #1a2a4a center/cover no-repeat; }
+.rules-head::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,.1), rgba(0,0,0,.7)); }
+.rules-head-title { position: absolute; left: 18px; right: 18px; bottom: 12px; z-index: 1; font-family: 'Bebas Neue', sans-serif; font-size: 30px; letter-spacing: .05em; color: #fff; line-height: 1; }
+.rules-body { padding: 14px 18px 20px; }
+.rules-infos { font-size: 13px; color: var(--text-2); margin-bottom: 12px; }
+.rules-links { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.rules-links a { flex: 1 1 140px; text-align: center; text-decoration: none; }
+.rules-intro { font-size: 14px; line-height: 1.55; color: var(--text); margin: 0 0 6px; }
+.rules-sec { border-top: 1px solid rgba(255,255,255,.08); padding-top: 12px; margin-top: 14px; }
+.rules-sec h3 { margin: 0 0 8px; font-size: 15px; font-weight: 700; color: var(--accent); }
+.rules-sec p { margin: 0 0 8px; font-size: 14px; line-height: 1.55; color: var(--text); }
+.rules-sec ul, .rules-sec ol { margin: 0 0 8px; padding-left: 20px; font-size: 14px; line-height: 1.55; color: var(--text); }
+.rules-sec li { margin-bottom: 5px; }
+.rules-foot { margin-top: 18px; font-size: 11.5px; line-height: 1.45; color: var(--text-3); }
 .home-version { display:block; margin:14px auto 4px; background:none; border:none; color:var(--text-3); font:inherit; font-size:12px; text-decoration:underline; text-underline-offset:3px; cursor:pointer; padding:6px 10px; }
 .modal-overlay.above-reveal { z-index: 2500; }
 @keyframes fadein { from { opacity:0; } to { opacity:1; } }
@@ -688,7 +707,7 @@ body.hide-totals #view-game .player-card-a.leader, body.hide-totals #view-game .
 .main { padding-bottom: 116px; }
 .bnav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 900; display: flex; justify-content: center; background: rgba(10,15,27,.96); border-top: 1px solid rgba(255,255,255,.08); padding: 6px 8px calc(8px + env(safe-area-inset-bottom)); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
 .bnav-in { display: flex; width: 100%; max-width: 560px; }
-.bnav-tab { flex: 1; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: none; color: rgba(255,255,255,.6); font: 600 11px Inter, sans-serif; cursor: pointer; }
+.bnav-tab { flex: 1; min-width: 0; min-height: 54px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; background: none; border: none; color: rgba(255,255,255,.6); font: 600 10.5px Inter, sans-serif; letter-spacing: -.01em; white-space: nowrap; cursor: pointer; }
 .bnav-tab svg { width: 22px; height: 22px; }
 .bnav-tab.active { color: var(--accent); }
 body.in-game .bnav { display: none; }
@@ -1292,6 +1311,14 @@ body.kp-open .main { padding-bottom: 380px; }
       <div id="tn-root"></div>
     </section>
 
+    <!-- RÈGLES -->
+    <section class="view" id="view-regles">
+      <h1 class="page-h1">Règles</h1>
+      <input type="search" class="field" id="regles-search" placeholder="Chercher un jeu…" autocomplete="off"
+        style="width:100%;font-size:14px;padding:10px 14px;margin-bottom:12px" oninput="reglesFilter()">
+      <div id="regles-list"></div>
+    </section>
+
     <!-- OUTILS (ex Compteur + Dés) -->
     <section class="view" id="view-outils">
       <div id="outils-home">
@@ -1393,7 +1420,14 @@ body.kp-open .main { padding-bottom: 380px; }
   </main>
 </div>
 
-<nav class="bnav" aria-label="Navigation principale"><div class="bnav-in"><button type="button" class="bnav-tab active" data-tab="home" onclick="bnavGo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Jouer</button><button type="button" class="bnav-tab" data-tab="history" onclick="bnavGo('history')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button><button type="button" class="bnav-tab" data-tab="stats" onclick="bnavGo('stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Stats</button><button type="button" class="bnav-tab" data-tab="tournoi" onclick="bnavGo('tournoi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>Tournoi</button><button type="button" class="bnav-tab" data-tab="outils" onclick="bnavGo('outils')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Outils</button></div></nav>
+<nav class="bnav" aria-label="Navigation principale"><div class="bnav-in"><button type="button" class="bnav-tab active" data-tab="home" onclick="bnavGo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>Jouer</button><button type="button" class="bnav-tab" data-tab="history" onclick="bnavGo('history')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Historique</button><button type="button" class="bnav-tab" data-tab="stats" onclick="bnavGo('stats')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg>Stats</button><button type="button" class="bnav-tab" data-tab="tournoi" onclick="bnavGo('tournoi')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM17 6h3a3 3 0 0 1-3 4M7 6H4a3 3 0 0 0 3 4"/></svg>Tournoi</button><button type="button" class="bnav-tab" data-tab="regles" onclick="bnavGo('regles')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M8 7.5h8M8 11h6"/></svg>Règles</button><button type="button" class="bnav-tab" data-tab="outils" onclick="bnavGo('outils')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>Outils</button></div></nav>
+
+<!-- MODAL: fiche règles d'un jeu -->
+<div class="modal-overlay" id="modal-rules" onclick="if(event.target===this)closeRules()">
+  <div class="modal" style="padding:0;max-height:90dvh;overflow-y:auto;overscroll-behavior:contain">
+    <div id="rules-content"></div>
+  </div>
+</div>
 
 <!-- SHARE CARD (caché, utilisé pour la génération image) -->
 <div id="share-card" style="position:fixed;top:-9999px;left:-9999px;z-index:-1;width:400px"></div>
@@ -1811,7 +1845,7 @@ const GAMES_DEF = {
     img:'', img_banner:'' },
   skyjo:         { id:'skyjo', reveal:false, rules:'https://cdn.shopify.com/s/files/1/0354/4137/7413/files/skyjo-regle-du-jeu.pdf', name:'Skyjo', emoji:'', desc:'Manches · fin à 100 · le moins gagne', maxPlayers: 8,
     img:'', img_banner:'' },
-  six_qui_prend: { id:'six_qui_prend', reveal:false, rules:'https://cdn.shopify.com/s/files/1/0354/4137/7413/files/6-qui-prend-regle-de-jeu.pdf', name:'6 qui prend\u00a0!', emoji:'', desc:'Têtes de bœuf · fin à 66', maxPlayers: 10,
+  six_qui_prend: { id:'six_qui_prend', reveal:false, rules:'https://cdn.shopify.com/s/files/1/0354/4137/7413/files/6-qui-prend-regle-de-jeu.pdf', name:'6 qui prend\u00a0!', emoji:'', desc:'Têtes de bœuf · fin au-delà de 66', maxPlayers: 10,
     img:'', img_banner:'' },
   yams:          { id:'yams', reveal:true, rules:'', name:'Yams', emoji:'', desc:'13 cases · bonus à 63', maxPlayers: 10,
     img:'', img_banner:'' },
@@ -1837,7 +1871,7 @@ const GAMES_DEF = {
     img:'', img_banner:'' },
   seven_wonders: { id:'seven_wonders', reveal:true, rules:'https://www.jeuxavolonte.asso.fr/regles/7_wonders.pdf', name:'7 Wonders',                  emoji:'', desc:'Décompte final · 7 catégories', maxPlayers: 7,
     img:'', img_banner:'' },
-  skull_king:    { id:'skull_king', reveal:false, rules:'https://media.play-in.com/pdf/rules_games/skull_king_regles_fr.pdf',    name:'Skull King',                  emoji:'', desc:'Jeu de plis · 10 manches', maxPlayers: 8,
+  skull_king:    { id:'skull_king', reveal:false, rules:'https://media.play-in.com/pdf/rules_games/skull_king_regles_fr.pdf',    name:'Skull King',                  emoji:'', desc:'Jeu de plis · 10 manches', maxPlayers: 9,
     img:'', img_banner:'' },
   wingspan:      { id:'wingspan', reveal:true, rules:'https://ludovox.fr/wp-content/uploads/2021/06/RExWingspanFR.pdf',      name:'Wingspan',                   emoji:'', desc:'Décompte final · 4 manches', maxPlayers: 5,
     img:'', img_banner:'' },
@@ -1849,7 +1883,7 @@ const GAMES_DEF = {
     img:'', img_banner:'' },
   narak:         { id:'narak',      rules:'https://iello.fr/wp-content/uploads/2021/01/Narak_Rulebook.pdf',           name:'Ruines Perdues de Narak',   emoji:'', desc:'Décompte final · 5 manches', maxPlayers: 4,
     img:'', img_banner:'' },
-  citadelles:    { id:'citadelles', reveal:true, rules:'https://cdn.1j1ju.com/medias/cb/4e/c5-citadelles-regle.pdf',               name:'Citadelles',                emoji:'', desc:'7 quartiers · décompte final', maxPlayers: 7,
+  citadelles:    { id:'citadelles', reveal:true, rules:'https://cdn.1j1ju.com/medias/cb/4e/c5-citadelles-regle.pdf',               name:'Citadelles',                emoji:'', desc:'Classique ou 4e édition · décompte final', maxPlayers: 8,
     img:'', img_banner:'' },
   viva_catrina:  { id:'viva_catrina', reveal:true, rules:'https://cdn.blackrockgames.fr/items/FLY056VI/FR.pdf',                    name:'Viva Catrina',              emoji:'', desc:'Décompte final · tuiles', maxPlayers: 6,
     img:'', img_banner:'' },
@@ -1965,7 +1999,7 @@ const AGRICOLA_CATS = [
     { id:'champs',      label:'Champs',               unit:'champs',  hint:'Quantité de champs labourés' },
     { id:'paturages',   label:'Pâturages',             unit:'pâturages', hint:'Nombre de pâturages clôturés' },
     { id:'stables',     label:'Étables clôturées',     unit:'étables', hint:'1 pt par étable', direct:true },
-    { id:'cases_vides', label:'Cases inutilisées',     unit:'cases',   hint:'-1 pt par case vide non clôturée', neg:true, direct:true },
+    { id:'cases_vides', label:'Cases inutilisées',     unit:'cases',   hint:'-1 pt par case inutilisée de ta ferme', neg:true, direct:true },
   ]},
   { section:'Récoltes', items:[
     { id:'cereales',    label:'Céréales',              unit:'grains',  hint:'Quantité de grains sur ta ferme' },
@@ -2077,6 +2111,23 @@ function finishOnboarding() {
 // À chaque mise en ligne : ajouter une entrée EN HAUT de la liste, avec un numéro plus grand.
 // Les joueurs qui ont déjà l'app la voient à la prochaine ouverture ; les nouveaux, non.
 const CHANGELOG = [
+  { v: '1.2', date: '14 décembre 2026', items: [
+    'Citadelles : choisis ton édition, classique ou 4e édition. Clutch indique à combien de quartiers la cité est complète et gère le départage de la 4e édition.',
+    '6 qui prend : la partie s\'arrête quand un joueur dépasse 66 têtes, comme dans la règle.',
+    'Flip 7 : en cas d\'égalité en tête à 200 points, Clutch propose une manche de départage.',
+    'Sea Salt & Paper : en cas d\'égalité, c\'est celui qui a mis fin à la dernière manche qui gagne, comme dans la règle.',
+    'Pillards de la Mer du Nord : pour les pistes de Valkyrie et d\'Armement, tu tapes les points imprimés sur le plateau.',
+    'Ruines Perdues de Narak : le départage se fait sur l\'ordre d\'arrivée au Temple perdu.',
+    'Azul : le score ne descend plus jamais sous 0 et une manche peut être négative, comme dans la règle.',
+    'Départages officiels ajoutés : Azul (lignes complètes), Cartographers (étoiles perdues aux monstres), 7 Wonders (le plus gros Trésor). Quand le départage ne suffit pas, la victoire est partagée.',
+    'Uno : le barème rappelle aussi les cartes du paquet actuel (Mélanger les mains et cartes à personnaliser, 40 points).',
+    'Skull King : option « Avec l\'extension » (jusqu\'à 9 joueurs, 10 manches complètes) et « Pouvoirs des pirates » avec le pari de Rascal. Rappel des bonus à l\'écran.',
+    'Skull King sans l\'extension : à 8 joueurs, les manches 9 et 10 se jouent à 8 cartes, et les bonus comptent aussi sur une mise à zéro réussie.',
+    'Small World : les 5 jetons de départ sont comptés, la partie s\'arrête au bon nombre de tours et un tour peut être négatif.',
+    'Sushi Go : à 2 joueurs, personne ne perd de points avec les Desserts, et une égalité se départage aux Desserts.',
+    'Wingspan : départage à la Nourriture inutilisée.',
+    'Règles : vingt nouveaux résumés, tous les jeux ont maintenant le leur.'
+  ] },
   { v: '1.1', date: '13 décembre 2026', items: [
     'Six nouveaux jeux : Tarot, Uno, Sea Salt & Paper, Les Bâtisseurs : Antiquité, Odin et Courtisans.',
     'Courtisans : choisis tes cartes Mission, Clutch vérifie lui-même la plupart d\'entre elles.',
@@ -2085,7 +2136,8 @@ const CHANGELOG = [
     'Ouverture plus rapide, musique coupée quand tu quittes l\'app, boutons qui restent visibles au-dessus du clavier.',
     'Lien ouvert depuis Instagram : Clutch t\'aide à passer dans ton navigateur pour te connecter et installer l\'app.',
     'Le geste retour (glisser depuis le bord de l\'écran) ne fait plus quitter l\'app par erreur : il ferme la fenêtre ouverte ou ramène à l\'accueil.',
-    'Nouvelles images et bannières pour tous les jeux.'
+    'Nouvelles images et bannières pour tous les jeux.',
+    'Nouvel onglet Règles : pour chaque jeu, un résumé des règles, la vidéo et la règle officielle. Aussi accessible pendant la partie avec le bouton « Règles du jeu ».'
   ] },
   { v: '1.0', date: '12 décembre 2026', items: ['Lancement de Clutch.'] }
 ];
@@ -2205,6 +2257,106 @@ function backGuardPop() {
   backGuardPush();
 }
 
+// ============================================================
+//  RÈGLES : onglet + fiche par jeu
+// ============================================================
+// Les résumés sont des fichiers à part (regles/<id>.json), chargés seulement à l'ouverture d'une fiche :
+// l'app ne s'alourdit pas. regles/index.json liste les jeux qui ont un résumé.
+// Pour ajouter des résumés : déposer les fichiers .json et mettre à jour regles/index.json (pas besoin de toucher au code).
+let _reglesIndex = null, _reglesIndexP = null;
+const _reglesCache = {};
+function reglesIndexLoad() {
+  if (_reglesIndex) return Promise.resolve(_reglesIndex);
+  if (_reglesIndexP) return _reglesIndexP;
+  _reglesIndexP = fetch('regles/index.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+    const ids = j && Array.isArray(j.jeux) ? j.jeux.filter(x => typeof x === 'string' && /^[a-z0-9_]{1,40}$/.test(x)) : [];
+    _reglesIndex = new Set(ids); _reglesIndexP = null; return _reglesIndex;
+  });
+  return _reglesIndexP;
+}
+function reglesLoad(id) {
+  if (!/^[a-z0-9_]{1,40}$/.test(id)) return Promise.resolve(null);
+  if (_reglesCache[id] !== undefined) return Promise.resolve(_reglesCache[id]);
+  return fetch('regles/' + id + '.json').then(r => r.ok ? r.json() : null).catch(() => null).then(j => {
+    const ok = j && typeof j === 'object' && Array.isArray(j.sections) ? j : null;
+    if (ok) _reglesCache[id] = ok;
+    return ok;
+  });
+}
+function reglesVideoUrl(id) {
+  const g = GAMES[id]; if (!g) return '';
+  return safeUrl(g.video) || ('https://www.youtube.com/results?search_query=' + encodeURIComponent('Ludochrono ' + g.name));
+}
+function reglesGames() {
+  return Object.values(GAMES).filter(g => g.id !== 'libre').sort((a, b) => a.name.localeCompare(b.name, 'fr', { sensitivity: 'base', numeric: true }));
+}
+function reglesRender() {
+  const el = document.getElementById('regles-list'); if (!el) return;
+  const draw = idx => {
+    el.innerHTML = reglesGames().map(g => {
+      const thumb = safeUrl(g.img);
+      const meta = [idx && idx.has(g.id) ? '<span class="ok">Résumé</span>' : '', 'Vidéo', safeUrl(g.rules) ? 'PDF' : ''].filter(Boolean).join(' · ');
+      return `<button type="button" class="regles-row" data-name="${esc(designNorm(g.name))}" onclick="openRules('${esc(g.id)}')">
+        <span class="regles-thumb"${thumb ? ` style="background-image:url('${esc(cssUrl(thumb))}')"` : ''}></span>
+        <span style="flex:1;min-width:0"><span class="regles-name" style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(g.name)}</span><span class="regles-meta">${meta}</span></span>
+      </button>`;
+    }).join('');
+    reglesFilter();
+  };
+  draw(_reglesIndex);
+  reglesIndexLoad().then(draw);
+}
+function reglesFilter() {
+  const inp = document.getElementById('regles-search');
+  const q = designNorm(inp ? inp.value : '');
+  document.querySelectorAll('#regles-list .regles-row').forEach(r => { r.style.display = !q || r.dataset.name.includes(q) ? '' : 'none'; });
+}
+function reglesTxt(v, max) { return typeof v === 'string' ? esc(v.slice(0, max || 2000)) : ''; }
+function reglesBodyHTML(j) {
+  const sec = (Array.isArray(j.sections) ? j.sections : []).slice(0, 20).map(x => {
+    if (!x || typeof x !== 'object') return '';
+    const paras = (Array.isArray(x.texte) ? x.texte : []).slice(0, 12).map(t => `<p>${reglesTxt(t)}</p>`).join('');
+    const ul = Array.isArray(x.liste) && x.liste.length ? `<ul>${x.liste.slice(0, 30).map(t => `<li>${reglesTxt(t)}</li>`).join('')}</ul>` : '';
+    const ol = Array.isArray(x.etapes) && x.etapes.length ? `<ol>${x.etapes.slice(0, 30).map(t => `<li>${reglesTxt(t)}</li>`).join('')}</ol>` : '';
+    const after = (Array.isArray(x.apres) ? x.apres : []).slice(0, 6).map(t => `<p>${reglesTxt(t)}</p>`).join('');
+    return `<div class="rules-sec"><h3>${reglesTxt(x.titre, 80)}</h3>${paras}${ol}${ul}${after}</div>`;
+  }).join('');
+  return `${j.intro ? `<p class="rules-intro">${reglesTxt(j.intro)}</p>` : ''}${sec}
+    <div class="rules-foot">Résumé rédigé pour Clutch d'après la règle officielle${j.source ? ' (' + reglesTxt(j.source, 160) + ')' : ''}. En cas de doute, la règle officielle fait foi.</div>`;
+}
+let _rulesOpenId = null;
+function openRules(id) {
+  const g = GAMES[id]; if (!g || id === 'libre') return;
+  _rulesOpenId = id;
+  const banner = safeUrl(g.img_banner) || safeUrl(g.img);
+  const pdf = safeUrl(g.rules);
+  const vid = reglesVideoUrl(id);
+  const ov = document.getElementById('modal-rules');
+  document.getElementById('rules-content').innerHTML = `
+    <div class="rules-head"${banner ? ` style="background-image:url('${esc(cssUrl(banner))}')"` : ''}><div class="rules-head-title">${esc(g.name)}</div></div>
+    <div class="rules-body">
+      <div class="rules-infos" id="rules-infos"></div>
+      <div class="rules-links">
+        <a class="btn btn-glass btn-sm" href="${esc(vid)}" target="_blank" rel="noopener">${safeUrl(g.video) ? 'Vidéo des règles' : 'Vidéo Ludochrono'}</a>
+        ${pdf ? `<a class="btn btn-glass btn-sm" href="${esc(pdf)}" target="_blank" rel="noopener">Règle officielle (PDF)</a>` : ''}
+      </div>
+      <div id="rules-summary"><p class="rules-intro" style="color:var(--text-3)">Chargement du résumé…</p></div>
+      <div class="modal-actions" style="margin-top:16px"><button type="button" class="btn btn-primary btn-full" onclick="closeRules()">Fermer</button></div>
+    </div>`;
+  ov.classList.add('open');
+  const m = ov.querySelector('.modal'); if (m) m.scrollTop = 0;
+  reglesLoad(id).then(j => {
+    if (_rulesOpenId !== id || !ov.classList.contains('open')) return;
+    const box = document.getElementById('rules-summary'); if (!box) return;
+    if (!j) { box.innerHTML = `<p class="rules-intro" style="color:var(--text-2)">Le résumé de ce jeu arrive bientôt. En attendant, la vidéo${pdf ? ' et la règle officielle sont' : ' est'} juste au-dessus.</p>`; return; }
+    const inf = j.infos && typeof j.infos === 'object' ? j.infos : {};
+    const infos = [inf.joueurs ? reglesTxt(inf.joueurs, 40) + ' joueurs' : '', reglesTxt(inf.duree, 40), reglesTxt(inf.age, 40)].filter(Boolean).join(' · ');
+    const ie = document.getElementById('rules-infos'); if (ie) ie.innerHTML = infos;
+    box.innerHTML = reglesBodyHTML(j);
+  });
+}
+function closeRules() { const ov = document.getElementById('modal-rules'); if (ov) ov.classList.remove('open'); _rulesOpenId = null; }
+
 function saveLocal() { localStorage.setItem('ptg_sessions', JSON.stringify(sessions)); }
 function loadLocalSessions() {
   try {
@@ -2284,6 +2436,7 @@ function showView(name, keep) {
   if (name === 'outils') outilsHome();
   if (name === 'dice')    { initDiceView(); switchOutilsTab('dice'); }
   if (name === 'tournoi' && !keep) tnOpenView();
+  if (name === 'regles') reglesRender();
   if (name === 'home')    { checkRestoreSession(); setTimeout(newsCheck, 400); }
   designAfterView(name);
 }
@@ -2795,9 +2948,10 @@ function renderFlip7Manche() {
 
   // Check si quelqu'un a atteint 200
   const leaders = players.filter(p => data.totals[p.id] >= 200);
+  const topTie = f7TopTie(players, data.totals);
   const alertHtml = leaders.length ? `
     <div class="end-alert">
-      <strong>${esc(leaders.map(p => p.name).join(' & '))}</strong> ${leaders.length > 1 ? 'ont' : 'a'} atteint 200 points !
+      <strong>${esc(leaders.map(p => p.name).join(' & '))}</strong> ${leaders.length > 1 ? 'ont' : 'a'} atteint 200 points !${topTie ? '<br>Égalité en tête : la règle fait jouer une manche de plus pour départager.' : ''}
     </div>` : '';
 
   const el = document.getElementById('view-game');
@@ -2840,7 +2994,10 @@ function renderFlip7Manche() {
 
       <!-- footer -->
       <div class="manche-footer">
-        ${leaders.length
+        ${leaders.length && topTie
+          ? `<button class="btn btn-glass" style="flex:1" onclick="finishGame('flip7')">Résultats</button>
+             <button class="btn btn-primary" style="flex:2" onclick="nextMancheFlip7()">Manche de départage →</button>`
+          : leaders.length
           ? `<button class="btn btn-primary btn-full" onclick="finishGame('flip7')">Voir les résultats</button>`
           : `<button class="btn btn-glass" style="flex:1" onclick="openManchesModal()">Manches</button>
              <button class="btn btn-primary" style="flex:2" onclick="nextMancheFlip7()">Manche suivante →</button>`
@@ -2849,6 +3006,11 @@ function renderFlip7Manche() {
     </div>`;
 }
 
+// Règle Flip 7 : en cas d'égalité pour la victoire (200 atteint), on joue une manche de plus.
+function f7TopTie(players, totals) {
+  const max = Math.max(...players.map(p => totals[p.id] || 0));
+  return max >= 200 && players.filter(p => (totals[p.id] || 0) === max).length > 1;
+}
 function f7Plus(pid) {
   const m = session.data.manches[mancheIdx];
   m.scores[pid] = (m.scores[pid] || 0) + 1;
@@ -2892,7 +3054,7 @@ function nextMancheFlip7() {
   data.manches.forEach(mn => { players.forEach(p => { data.totals[p.id] += (mn.scores[p.id] || 0); }); });
 
   const leaders = players.filter(p => data.totals[p.id] >= 200);
-  if (leaders.length) {
+  if (leaders.length && !f7TopTie(players, data.totals)) {
     // Fin automatique !
     renderFlip7Manche(); // re-render pour afficher l'alerte + bouton résultats
     return;
@@ -2915,25 +3077,45 @@ function prevManche() {
 // ============================================================
 //  SKULL KING
 // ============================================================
+// Le paquet de base compte 70 cartes : à 8 joueurs, on ne peut pas en donner plus de 8 à chacun,
+// donc les manches 9 et 10 se jouent avec 8 cartes (règle : on répète le nombre de cartes).
+// Avec l'extension (19 cartes en plus), on joue les 10 manches en entier jusqu'à 9 joueurs.
+function skMaxCards(n, ext) { return ext ? 10 : (n >= 8 ? 8 : 10); }
+// Options de la partie : extension (nouvelles cartes) et pouvoirs des pirates (pari de Rascal)
+function skOpts(s) { const o = (s && s.data && s.data.opts) || {}; return { ext: !!o.ext || (s && s.players && s.players.length >= 9), pouvoirs: !!o.pouvoirs }; }
+function skSetOpt(k, v) {
+  if (!['ext', 'pouvoirs'].includes(k)) return;
+  if (k === 'ext' && !v && session.players.length >= 9) { toast('À 9 joueurs, il faut l\'extension'); return; }
+  session.data.opts = { ...(session.data.opts || {}), [k]: !!v };
+  const max = skMaxCards(session.players.length, skOpts(session).ext);
+  session.data.manches.forEach((m, i) => { m.cards = Math.min(i + 1, max); });
+  renderSkullKingManche();
+  saveCurrentSessionDebounced();
+}
 function initSkullKing() {
   if (session.data.manches) return; // restauration
+  session.data.opts = { ext: session.players.length >= 9, pouvoirs: false };
+  const maxCards = skMaxCards(session.players.length, session.data.opts.ext);
   session.data.manches = Array.from({ length: 10 }, (_, i) => ({
-    num: i + 1, cards: i + 1,
+    num: i + 1, cards: Math.min(i + 1, maxCards),
     players: Object.fromEntries(session.players.map(p => [p.id, { mise: '', plis: '', bonus: '' }]))
   }));
 }
 
-function skPts(mise, plis, bonus, cards) {
-  if (mise === '' || plis === '') return 0;
+// pari : pouvoir de Rascal le Flambeur (0, 10 ou 20), gagné si la mise est juste, perdu sinon.
+function skPts(mise, plis, bonus, cards, pari) {
+  if (mise === '' || plis === '' || mise == null || plis == null) return 0;
   const m = parseInt(mise) || 0, pl = parseInt(plis) || 0, b = parseInt(bonus) || 0;
-  if (m === 0) return pl === 0 ? cards * 10 : -(cards * 10);
-  return m === pl ? m * 20 + b : -(Math.abs(m - pl) * 10);
+  const r = [10, 20].includes(parseInt(pari)) ? parseInt(pari) : 0;
+  // Mise à zéro : 10 points par carte distribuée (gagné ou perdu). Les bonus ne comptent que si la mise est réussie.
+  if (m === 0) return pl === 0 ? cards * 10 + b + r : -(cards * 10) - r;
+  return m === pl ? m * 20 + b + r : -(Math.abs(m - pl) * 10) - r;
 }
 
 function skTotaux() {
   const { players, data } = session;
   const t = Object.fromEntries(players.map(p => [p.id, 0]));
-  data.manches.forEach(m => { players.forEach(p => { t[p.id] += skPts(m.players[p.id].mise, m.players[p.id].plis, m.players[p.id].bonus, m.cards); }); });
+  data.manches.forEach(m => { players.forEach(p => { const d = m.players[p.id]; t[p.id] += skPts(d.mise, d.plis, d.bonus, m.cards, d.pari); }); });
   return t;
 }
 
@@ -2952,11 +3134,12 @@ function renderSkullKingManche() {
         '<span class="game-hero-num">' + (mancheIdx+1) + '/10</span>' +
         '<button class="game-hero-btn" onclick="nextMancheSK()">›</button>'
       )}
+      ${skOptionsHTML()}
 
       <!-- PLAYER CARDS -->
       ${players.map(p => {
         const d = m.players[p.id];
-        const pts = skPts(d.mise, d.plis, d.bonus, m.cards);
+        const pts = skPts(d.mise, d.plis, d.bonus, m.cards, d.pari);
         const ptsCls = pts > 0 ? 'pos' : pts < 0 ? 'neg' : 'zero';
         const bothFilled = d.mise !== '' && d.plis !== '';
         const cumul = totaux[p.id];
@@ -2985,6 +3168,12 @@ function renderSkullKingManche() {
               <input type="text" inputmode="text" pattern="-?[0-9]*" class="sk-pca-input" value="${esc(d.bonus)}"
                 placeholder="0" oninput="updateSKSilent(${mancheIdx},'${p.id}','bonus',this.value)" onblur="safeRerender(event, renderSkullKingManche)">
             </div>
+            ${skOpts(session).pouvoirs ? `<div class="sk-pca-field-wrap">
+              <div class="sk-pca-label">Pari Rascal</div>
+              <select class="sk-pca-input" onchange="updateSK(${mancheIdx},'${p.id}','pari',this.value)">
+                ${[0, 10, 20].map(v => `<option value="${v}"${(parseInt(d.pari) || 0) === v ? ' selected' : ''}>${v}</option>`).join('')}
+              </select>
+            </div>` : ''}
           </div>
         </div>`;
       }).join('')}
@@ -2999,8 +3188,25 @@ function renderSkullKingManche() {
     </div>`;
 }
 
+function skOptionsHTML() {
+  const o = skOpts(session), n = session.players.length;
+  const row = (k, on, label, hint) => `<div style="display:flex;align-items:center;gap:10px;padding:6px 0">
+      <button type="button" onclick="skSetOpt('${k}', ${!on})" aria-pressed="${on}"
+        style="width:28px;height:28px;flex-shrink:0;border-radius:8px;border:1.5px solid ${on ? 'var(--green)' : 'var(--border)'};background:${on ? 'rgba(48,209,88,.15)' : 'var(--glass)'};color:var(--green);font-size:14px;cursor:pointer">${on ? '✓' : ''}</button>
+      <div style="flex:1"><div style="font-size:13px;font-weight:600">${label}</div><div style="font-size:11px;color:var(--text-2);line-height:1.4">${hint}</div></div>
+    </div>`;
+  return `<div class="card" style="margin-bottom:10px;padding:8px 12px">
+    ${row('ext', o.ext, 'Avec l\'extension', n >= 9 ? 'Obligatoire à 9 joueurs. Les 10 manches se jouent en entier.' : n >= 8 ? 'Nouvelles cartes : les manches 9 et 10 se jouent à 9 et 10 cartes.' : 'Nouvelles cartes (7, 8, 0/14, 15 joker, Mary Throne…).')}
+    ${row('pouvoirs', o.pouvoirs, 'Pouvoirs des pirates', 'Ajoute le pari de Rascal (0, 10 ou 20) : gagné si la mise est juste, perdu sinon.')}
+    <div style="font-size:11px;color:var(--text-2);line-height:1.45;padding-top:4px">Bonus (comptés seulement si la mise est réussie) : 14 de couleur +10, 14 noir +20, Sirène prise par un Pirate +20, Pirate pris par le Skull King +30, Skull King pris par une Sirène +40, Butin +20${o.ext ? ', Second pris par le Skull King ou une Sirène +30, chaque 8 pris +5, chaque 7 pris −5, Léviathan détruit par le Casier de Davy Jones +20' : ''}.</div>
+  </div>`;
+}
+
 function updateSKSilent(mi, pid, field, val) {
-  if (field === 'bonus') {
+  if (field === 'pari') {
+    const v = parseInt(val);
+    session.data.manches[mi].players[pid].pari = [10, 20].includes(v) ? v : 0;
+  } else if (field === 'bonus') {
     session.data.manches[mi].players[pid][field] = val === '' ? '' : (parseInt(val) || 0);
   } else {
     session.data.manches[mi].players[pid][field] = val === '' ? '' : Math.max(0, parseInt(val) || 0);
@@ -3389,17 +3595,14 @@ function gameHeroHTML(gameId, subtitle, navHTML) {
   const hasBanner = !!banner;
   const bgSrc  = banner || thumb;
   const filter = hasBanner ? 'brightness(.75)' : 'blur(8px) brightness(.35) saturate(1.5)';
-  const rulesHref = safeUrl(g?.rules);
-  const rulesBtn = rulesHref
-    ? `<a href="${esc(rulesHref)}" target="_blank" rel="noopener"
-        style="display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:500;
-               color:rgba(255,255,255,.6);background:rgba(255,255,255,.1);
+  const rulesBtn = gameId !== 'libre' && GAMES[gameId]
+    ? `<button type="button" onclick="openRules('${esc(gameId)}')"
+        style="display:inline-flex;align-items:center;gap:4px;font:500 11px Inter,sans-serif;
+               color:rgba(255,255,255,.7);background:rgba(255,255,255,.1);
                border:1px solid rgba(255,255,255,.18);border-radius:8px;
-               padding:4px 9px;text-decoration:none;margin-top:5px;transition:background .15s"
-        onmouseover="this.style.background='rgba(255,255,255,.18)'"
-        onmouseout="this.style.background='rgba(255,255,255,.1)'">
+               padding:4px 9px;margin-top:5px;cursor:pointer">
         📄 Règles du jeu
-      </a>`
+      </button>`
     : '';
   return `
     <div class="game-hero${hasBanner ? ' has-banner' : ''}${gameId === 'libre' ? ' keep-title' : ''}" style="margin-bottom:12px">
@@ -3812,6 +4015,22 @@ function renderWingspanManche() {
           </div>
         </div>
       </div>
+      <div class="card" style="margin-bottom:10px;background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.08)">
+        <div class="agr-section-head" style="color:var(--text-2)">Départage (égalité)</div>
+        <div class="agr-row">
+          <div class="agr-label">
+            <div class="agr-label-text">Nourriture inutilisée</div>
+            <div class="agr-label-hint">Jetons Nourriture restés dans ta réserve (pas sur les cartes) — départage uniquement</div>
+          </div>
+          <div style="display:flex;gap:6px">
+            ${players.map(p => `<div style="width:72px">
+              <input type="text" inputmode="numeric" class="agr-field" style="width:100%;color:var(--text-2)"
+                value="${esc(data.scores[p.id].nourr_reste || '')}" placeholder="—"
+                oninput="session.data.scores['${p.id}'].nourr_reste = this.value.replace(/[^0-9]/g,'').slice(0,3); saveCurrentSessionDebounced()">
+            </div>`).join('')}
+          </div>
+        </div>
+      </div>
       <div class="manche-footer">
         <button class="btn btn-primary btn-full" onclick="finishGame('wingspan')">Voir les résultats</button>
       </div>
@@ -3843,8 +4062,8 @@ function updateIAWWTotals() {
       const el = document.getElementById('iaww-pts-' + f + '-' + p.id);
       if (el) el.textContent = '+' + (parseInt(data.scores[p.id][f]) || 0) + ' pts';
     });
-    // total
-    const total = fields.reduce((s, f) => s + (parseInt(data.scores[p.id][f]) || 0), 0);
+    // total (le nombre de cartes de l'Empire sert seulement au départage)
+    const total = fields.filter(f => f !== 'cartes_emp').reduce((s, f) => s + (parseInt(data.scores[p.id][f]) || 0), 0);
     const tEl = document.getElementById('iaww-total-' + p.id);
     const pEl = document.getElementById('iaww-pill-' + p.id);
     if (tEl) tEl.textContent = total;
@@ -3856,7 +4075,7 @@ function renderIAWWManche() {
   const { players, data } = session;
   const el = document.getElementById('view-game');
   const totals = players.map(p => {
-    const fields = ['bruts', 'combos', 'generaux', 'financiers', 'cartes_emp'];
+    const fields = ['bruts', 'combos', 'generaux', 'financiers'];
     return fields.reduce((s, f) => s + (parseInt(data.scores[p.id][f]) || 0), 0);
   });
 
@@ -3985,11 +4204,16 @@ function renderIAWWManche() {
 // ============================================================
 //  PILLARDS DE LA MER DU NORD
 // ============================================================
-const VALKYRIE_PV = [0,1,2,4,6,9,12,15];
+const VALKYRIE_PV = [0,1,2,4,6,9,12,15]; // ancien calcul, gardé pour les parties déjà enregistrées
+// Pistes de Valkyrie et d'Armement : la règle renvoie aux points imprimés à côté de chaque piste.
+// On saisit donc directement les points lus sur le plateau (champs valk_pts et arm_pts).
+// Les anciennes parties (champs valkyrie / armement en niveaux) gardent l'ancien calcul.
+function pillValkPts(d) { return 'valk_pts' in d ? Math.max(0, parseInt(d.valk_pts) || 0) : VALKYRIE_PV[Math.min(7, parseInt(d.valkyrie) || 0)]; }
+function pillArmPts(d)  { return 'arm_pts'  in d ? Math.max(0, parseInt(d.arm_pts)  || 0) : Math.min(10, parseInt(d.armement) || 0); }
 
 function initPillards() {
   if (session.data.scores) return; // restauration
-  const fields = ['pv_partie','valkyrie','armement','offrandes','equipage','or','fer','betail'];
+  const fields = ['pv_partie','valk_pts','arm_pts','offrandes','equipage','or','fer','betail'];
   session.data.scores = Object.fromEntries(
     session.players.map(p => [p.id, Object.fromEntries(fields.map(f => [f, '']))])
   );
@@ -3997,14 +4221,12 @@ function initPillards() {
 
 function pillardsTotalForPlayer(d) {
   const pv_partie = parseInt(d.pv_partie) || 0;
-  const valkyrie  = Math.min(7, parseInt(d.valkyrie) || 0);
-  const armement  = Math.min(10, parseInt(d.armement) || 0);
   const offrandes = parseInt(d.offrandes) || 0;
   const equipage  = parseInt(d.equipage)  || 0;
   const or        = parseInt(d.or)        || 0;
   const fer       = parseInt(d.fer)       || 0;
   const betail    = parseInt(d.betail)    || 0;
-  return pv_partie + VALKYRIE_PV[valkyrie] + armement + offrandes + equipage + or + fer + Math.floor(betail/2);
+  return pv_partie + pillValkPts(d) + pillArmPts(d) + offrandes + equipage + or + fer + Math.floor(betail/2);
 }
 
 function updatePillards(field, pid, val) {
@@ -4012,15 +4234,13 @@ function updatePillards(field, pid, val) {
   const { players, data } = session;
   players.forEach(p => {
     const d = data.scores[p.id];
-    const valk   = Math.min(7, parseInt(d.valkyrie)||0);
-    const arm    = Math.min(10, parseInt(d.armement)||0);
     const btl    = parseInt(d.betail)||0;
     // update labels
-    const vEl = document.getElementById('pillards-pts-valkyrie-'+p.id);
-    const aEl = document.getElementById('pillards-pts-armement-'+p.id);
+    const vEl = document.getElementById('pillards-pts-valk_pts-'+p.id);
+    const aEl = document.getElementById('pillards-pts-arm_pts-'+p.id);
     const bEl = document.getElementById('pillards-pts-betail-'+p.id);
-    if (vEl) vEl.textContent = '+' + VALKYRIE_PV[valk] + ' pts';
-    if (aEl) aEl.textContent = '+' + arm + ' pts';
+    if (vEl) vEl.textContent = '+' + pillValkPts(d) + ' pts';
+    if (aEl) aEl.textContent = '+' + pillArmPts(d) + ' pts';
     if (bEl) bEl.textContent = '+' + Math.floor(btl/2) + ' pts';
     const total = pillardsTotalForPlayer(d);
     const tEl = document.getElementById('pillards-total-'+p.id);
@@ -4069,29 +4289,29 @@ function renderPillardsManche() {
       <div class="card" style="margin-bottom:10px">
         <div class="agr-section-head">Pistes (fin de partie)</div>
         <div class="agr-row">
-          <div class="agr-label"><div class="agr-label-text">Piste de Valkyrie</div><div class="agr-label-hint">Niveau 0-7 → 0|1|2|4|6|9|12|15 pts</div></div>
+          <div class="agr-label"><div class="agr-label-text">Points de la piste de Valkyrie</div><div class="agr-label-hint">Les PV imprimés à droite de la piste, en face de ton marqueur (15 au maximum)</div></div>
           <div style="display:flex;gap:6px">
             ${players.map(p => {
-              const v = Math.min(7, parseInt(data.scores[p.id].valkyrie)||0);
+              const d = data.scores[p.id];
               return `<div style="width:72px;display:flex;flex-direction:column;align-items:center;gap:2px">
                 <input type="text" inputmode="numeric" class="agr-field" style="width:100%"
-                  value="${esc(data.scores[p.id].valkyrie || '')}" placeholder="—"
-                  oninput="updatePillards('valkyrie','${p.id}',this.value)">
-                <div style="font-size:11px;font-weight:700;color:var(--green)" class="score-pts-label" id="pillards-pts-valkyrie-${p.id}">+${VALKYRIE_PV[v]} pts</div>
+                  value="${esc(('valk_pts' in d ? d.valk_pts : pillValkPts(d)) || '')}" placeholder="—"
+                  oninput="updatePillards('valk_pts','${p.id}',this.value)">
+                <div style="font-size:11px;font-weight:700;color:var(--green)" class="score-pts-label" id="pillards-pts-valk_pts-${p.id}">+${pillValkPts(d)} pts</div>
               </div>`;
             }).join('')}
           </div>
         </div>
         <div class="agr-row">
-          <div class="agr-label"><div class="agr-label-text">Piste d'Armement</div><div class="agr-label-hint">1 pt par niveau (0-10)</div></div>
+          <div class="agr-label"><div class="agr-label-text">Points de la piste d'Armement</div><div class="agr-label-hint">Les PV imprimés à côté de la piste, en face de ton marqueur (pas le niveau d'Armement)</div></div>
           <div style="display:flex;gap:6px">
             ${players.map(p => {
-              const a = Math.min(10, parseInt(data.scores[p.id].armement)||0);
+              const d = data.scores[p.id];
               return `<div style="width:72px;display:flex;flex-direction:column;align-items:center;gap:2px">
                 <input type="text" inputmode="numeric" class="agr-field" style="width:100%"
-                  value="${esc(data.scores[p.id].armement || '')}" placeholder="—"
-                  oninput="updatePillards('armement','${p.id}',this.value)">
-                <div style="font-size:11px;font-weight:700;color:var(--green)" class="score-pts-label" id="pillards-pts-armement-${p.id}">+${a} pts</div>
+                  value="${esc(('arm_pts' in d ? d.arm_pts : pillArmPts(d)) || '')}" placeholder="—"
+                  oninput="updatePillards('arm_pts','${p.id}',this.value)">
+                <div style="font-size:11px;font-weight:700;color:var(--green)" class="score-pts-label" id="pillards-pts-arm_pts-${p.id}">+${pillArmPts(d)} pts</div>
               </div>`;
             }).join('')}
           </div>
@@ -4272,7 +4492,7 @@ function renderMaraudeursManche() {
       <div class="card" style="margin-bottom:10px">
         <div class="agr-section-head">Points de Gloire</div>
         ${[
-          {id:'gloire',     label:'Gloire accumulée',          hint:'Score sur ta pile de Gloire en fin de partie'},
+          {id:'gloire',     label:'Gloire de la partie',       hint:'Ta Gloire sur la piste de score avant le décompte final'},
           {id:'artefacts',  label:'Artefacts',                 hint:'PV indiqués sur tes cartes Artefact'},
           {id:'butin',      label:'Butin de Forteresses',      hint:'PV selon tes séries de cartes collectées'},
           {id:'propheties', label:'Prophéties',                hint:'PV des cartes Prophétie remplies'},
@@ -4402,11 +4622,17 @@ function renderMaraudeursManche() {
 // ============================================================
 function initNarak() {
   if (session.data.scores) return; // restauration
-  const fields = ['recherche','temple','idoles','empl_vides','gardiens','cartes','peurs','tuiles_peur','temple_perdu'];
+  const fields = ['recherche','temple','idoles','empl_vides','gardiens','cartes','peurs','tuiles_peur','temple_rang'];
   session.data.scores = Object.fromEntries(
     session.players.map(p => [p.id, Object.fromEntries(fields.map(f => [f,'']))]));
 }
 
+// Rang d'arrivée au Temple perdu (0 = pas atteint). Anciennes parties : « Premier au Temple » oui = 1.
+function narakTempleRang(d) {
+  const r = parseInt(d && d.temple_rang, 10);
+  if (r >= 1 && r <= 4) return r;
+  return d && d.temple_perdu === 'oui' ? 1 : 0;
+}
 function updateNarak(field, pid, val) {
   session.data.scores[pid][field] = val;
   const { players, data } = session;
@@ -4486,17 +4712,15 @@ function renderNarakManche() {
       <div class="agr-section-head" style="color:var(--text-2)">Départage (égalité)</div>
       <div class="agr-row" style="align-items:center">
         <div class="agr-label">
-          <div class="agr-label-text">Premier au Temple perdu</div>
-          <div class="agr-label-hint">1er à avoir atteint le Temple — départage uniquement</div>
+          <div class="agr-label-text">Ordre d'arrivée au Temple perdu</div>
+          <div class="agr-label-hint">1 pour le premier arrivé, 2 pour le deuxième… Laisse vide si pas atteint. Sert seulement en cas d'égalité</div>
         </div>
         <div style="display:flex;gap:6px">
           ${players.map(p => {
-            const active = data.scores[p.id].temple_perdu === 'oui';
-            return `<div style="width:72px;text-align:center">
-              <button onclick="updateNarak('temple_perdu','${p.id}','${active?'non':'oui'}')"
-                style="width:100%;padding:7px 4px;border-radius:10px;border:1px solid ${active?'var(--green)':'var(--border)'};background:${active?'rgba(48,209,88,.15)':'var(--glass)'};color:${active?'var(--green)':'var(--text-2)'};font-family:inherit;font-size:12px;font-weight:600;cursor:pointer">
-                ${active?'✓ Oui':'Non'}
-              </button>
+            const r = narakTempleRang(data.scores[p.id]);
+            return `<div style="width:72px">
+              <input type="text" inputmode="numeric" class="agr-field" style="width:100%;color:var(--text-2)" maxlength="1"
+                value="${r ? r : ''}" placeholder="—" oninput="updateNarak('temple_rang','${p.id}',this.value.replace(/[^1-4]/g,'').slice(0,1))">
             </div>`;
           }).join('')}
         </div>
@@ -4509,11 +4733,31 @@ function renderNarakManche() {
 // ============================================================
 //  CITADELLES
 // ============================================================
+// Deux éditions :
+//  - classique : cité complète à 8 quartiers (10 à 3 joueurs), 2 à 7 joueurs, pas de départage ;
+//  - 4e édition : cité complète à 7 quartiers (8 à 2-3 joueurs), 2 à 8 joueurs,
+//    égalité départagée par le rang du personnage révélé au dernier tour (le plus élevé gagne).
+function citEdition(s) { return s && s.data && s.data.edition === '4e' ? '4e' : 'classique'; }
+function citN(s) { const n = (s.players || []).length, ed = citEdition(s); return ed === '4e' ? (n <= 3 ? 8 : 7) : (n === 3 ? 10 : 8); }
 function initCitadelles() {
-  if (session.data.scores) return; // restauration
+  if (session.data.scores) { if (!session.data.edition) session.data.edition = 'classique'; return; } // restauration
+  session.data.edition = session.players.length >= 8 ? '4e' : 'classique';
   const fields = ['quartiers','cinq_couleurs','premier_8','autre_8'];
   session.data.scores = Object.fromEntries(
     session.players.map(p => [p.id, Object.fromEntries(fields.map(f => [f, f==='quartiers'?'':'non']))]));
+}
+function setCitEdition(ed) {
+  if (!['classique', '4e'].includes(ed)) return;
+  if (ed === 'classique' && session.players.length > 7) { toast('L\'édition classique se joue jusqu\'à 7 joueurs'); return; }
+  session.data.edition = ed;
+  renderCitadellesManche();
+  saveCurrentSessionDebounced();
+}
+function updateCitRang(pid, val) {
+  const t = String(val).replace(/[^\d]/g, '').slice(0, 1);
+  const d = session.data.scores[pid];
+  if (t === '') delete d.rang; else d.rang = Math.min(9, parseInt(t, 10));
+  saveCurrentSessionDebounced();
 }
 
 function updateCitadelles(field, pid, val) {
@@ -4549,7 +4793,15 @@ function renderCitadellesManche() {
   });
 
   el.innerHTML = `<div class="manche-screen">
-    ${gameHeroHTML('citadelles','Décompte final · quartiers','<button class="btn btn-primary btn-sm" onclick="finishGame(\'citadelles\')">Résultats →</button>')}
+    ${gameHeroHTML('citadelles',(citEdition(session) === '4e' ? '4e édition' : 'Édition classique') + ' · ' + citN(session) + ' quartiers','<button class="btn btn-primary btn-sm" onclick="finishGame(\'citadelles\')">Résultats →</button>')}
+    <div class="card" style="margin-bottom:10px;padding:10px 12px">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">Quelle édition ?</div>
+      <div class="tn-segs">
+        <button type="button" class="tn-seg${citEdition(session) === 'classique' ? ' on' : ''}" style="min-width:0" onclick="setCitEdition('classique')"${players.length > 7 ? ' disabled' : ''}>Classique</button>
+        <button type="button" class="tn-seg${citEdition(session) === '4e' ? ' on' : ''}" style="min-width:0" onclick="setCitEdition('4e')">4e édition</button>
+      </div>
+      <div style="font-size:12px;color:var(--text-2);margin-top:8px;line-height:1.45">Cité complète à <strong>${citN(session)} quartiers</strong> avec ${players.length} joueurs.${citEdition(session) === '4e' ? ' En cas d\'égalité, le rang du personnage révélé au dernier tour départage.' : ''}</div>
+    </div>
     <div class="totals-bar">${players.map((p,i)=>`<div class="total-pill"><div class="total-pill-name">${esc(p.name)}</div><div class="total-pill-val" style="color:var(--accent)" id="cit-pill-${p.id}">${totals[i]}</div></div>`).join('')}</div>
     <div style="display:flex;margin:0 0 6px"><div style="flex:1"></div><div style="display:flex;gap:6px">${players.map(p=>`<div style="width:72px;text-align:center;font-size:11px;color:var(--text-2);font-weight:500">${esc(p.name)}</div>`).join('')}</div></div>
 
@@ -4570,8 +4822,8 @@ function renderCitadellesManche() {
       <div class="agr-section-head">Bonus</div>
       ${[
         {id:'cinq_couleurs', label:'5 couleurs différentes', hint:'+3 pts si ta cité contient les 5 couleurs', bonus:3},
-        {id:'premier_8',     label:'Premier à 8 quartiers',  hint:'+4 pts pour le premier joueur ayant terminé', bonus:4},
-        {id:'autre_8',       label:'Aussi 8 quartiers',      hint:'+2 pts pour les autres joueurs ayant 8 quartiers', bonus:2},
+        {id:'premier_8',     label:'Premier à compléter sa cité', hint:'+4 pts · cité complète = ' + citN(session) + ' quartiers', bonus:4},
+        {id:'autre_8',       label:'Cité complète aussi',         hint:'+2 pts pour les autres joueurs qui ont ' + citN(session) + ' quartiers', bonus:2},
       ].map(b => `<div class="agr-row" style="align-items:center">
         <div class="agr-label"><div class="agr-label-text">${b.label}</div><div class="agr-label-hint">${b.hint}</div></div>
         <div style="display:flex;gap:6px">${players.map(p => {
@@ -4587,6 +4839,14 @@ function renderCitadellesManche() {
       </div>`).join('')}
     </div>
 
+    ${citEdition(session) === '4e' ? `<div class="card" style="margin-bottom:10px">
+      <div class="agr-section-head">Départage</div>
+      <div class="agr-row">
+        <div class="agr-label"><div class="agr-label-text">Rang du personnage au dernier tour</div><div class="agr-label-hint">1 à 9 · seulement en cas d'égalité, le plus élevé gagne · 0 si assassiné</div></div>
+        <div style="display:flex;gap:6px">${players.map(p=>`<div style="width:72px"><input type="text" inputmode="numeric" class="agr-field" style="width:100%" maxlength="1"
+            value="${esc(data.scores[p.id].rang ?? '')}" placeholder="—" oninput="updateCitRang('${p.id}',this.value)"></div>`).join('')}</div>
+      </div>
+    </div>` : ''}
     <div class="card score-total-live" style="background:var(--glass-md)"><div style="display:flex;align-items:center"><div style="flex:1;font-size:14px;font-weight:700;color:var(--accent)">Total</div><div style="display:flex;gap:6px">${players.map((p,i)=>`<div style="width:72px;text-align:center"><div style="font-size:22px;font-weight:700" id="cit-total-${p.id}">${totals[i]}</div><div style="font-size:10px;color:var(--text-2)">${esc(p.name)}</div></div>`).join('')}</div></div></div>
     <div class="manche-footer"><button class="btn btn-primary btn-full" onclick="finishGame('citadelles')">Voir les résultats</button></div>
   </div>`;
@@ -4615,16 +4875,15 @@ function updateVivaCatrina(field, pid, val) {
     const bj = parseInt(d.ballons_jaune)||0;
     const visiteurs = parseInt(d.visiteurs)  ||0;
     const papillons = parseInt(d.papillons)  ||0;
-    const ch5       = parseInt(d.chimeres5)  ||0;
-    const ch3       = parseInt(d.chimeres3)  ||0;
+    const chim      = vcChim(d);
     const echo      = Math.min(6, parseInt(d.echoppes)||0);
     const autels    = parseInt(d.autels)     ||0;
     const ballons_total = br+bb+bv+bj;
-    const total = ballons_total + visiteurs + (papillons*2) + (ch5*5) + (ch3*3) + ECHOPPE_PV[echo] + autels;
+    const total = ballons_total + visiteurs + (papillons*2) + chim + ECHOPPE_PV[echo] + autels;
     // labels pts
     const ptsMap = {
       ballons_rouge: br, ballons_bleu: bb, ballons_vert: bv, ballons_jaune: bj,
-      visiteurs, papillons: papillons*2, chimeres5: ch5*5, chimeres3: ch3*3,
+      visiteurs, papillons: papillons*2, chimeres: chim, chimeres5: (parseInt(d.chimeres5)||0)*5, chimeres3: (parseInt(d.chimeres3)||0)*3,
       echoppes: ECHOPPE_PV[echo], autels
     };
     Object.entries(ptsMap).forEach(([f,v]) => {
@@ -4638,6 +4897,9 @@ function updateVivaCatrina(field, pid, val) {
   });
 }
 
+// Chimères : nombre de grandes (5 pts) et de petites (3 pts). Une partie saisie avec le champ « chimeres »
+// (total des valeurs, version du 14 décembre retirée) reste lisible.
+function vcChim(d) { return d && 'chimeres' in d ? (parseInt(d.chimeres) || 0) : ((parseInt(d && d.chimeres5) || 0) * 5 + (parseInt(d && d.chimeres3) || 0) * 3); }
 function renderVivaCatrinaManche() {
   const { players, data } = session;
   const el = document.getElementById('view-game');
@@ -4646,7 +4908,7 @@ function renderVivaCatrinaManche() {
     const d = data.scores[p.id];
     const br=parseInt(d.ballons_rouge)||0, bb=parseInt(d.ballons_bleu)||0, bv=parseInt(d.ballons_vert)||0, bj=parseInt(d.ballons_jaune)||0;
     const echo=Math.min(6,parseInt(d.echoppes)||0);
-    return (br+bb+bv+bj)+(parseInt(d.visiteurs)||0)+((parseInt(d.papillons)||0)*2)+((parseInt(d.chimeres5)||0)*5)+((parseInt(d.chimeres3)||0)*3)+ECHOPPE_PV_L[echo]+(parseInt(d.autels)||0);
+    return (br+bb+bv+bj)+(parseInt(d.visiteurs)||0)+((parseInt(d.papillons)||0)*2)+vcChim(d)+ECHOPPE_PV_L[echo]+(parseInt(d.autels)||0);
   });
 
   const makeRow = (id, label, hint, suffix) => `<div class="agr-row">
@@ -4679,10 +4941,10 @@ function renderVivaCatrinaManche() {
     <div class="card" style="margin-bottom:10px">
       <div class="agr-section-head">Village</div>
       ${makeRow('visiteurs',  'Visiteurs',              '1 pt par Visiteur sur chemin pavé relié','direct')}
-      ${makeRow('papillons',  'Papillons',              'Multiplier par 2 chaque papillon sur sentier fleuri',  'x2')}
-      ${makeRow('chimeres5',  'Grandes Chimeres (5 pts)','5 pts par grande Chimere',                            'x5')}
-      ${makeRow('chimeres3',  'Petites Chimeres (3 pts)','3 pts par petite Chimere',                            'x3')}
-      ${makeRow('echoppes',   'Nb echoppes differentes', '0=0pt | 1=0pt | 2=1pt | 3=4pts | 4=9pts | 5=16pts | 6=25pts', 'echo')}
+      ${makeRow('papillons',  'Papillons',              'Nombre de Papillons sur un Sentier fleuri relié (2 pts chacun)',  'x2')}
+      ${makeRow('chimeres5',  'Grandes Chimères (5 pts)','Nombre de grandes Chimères',                           'x5')}
+      ${makeRow('chimeres3',  'Petites Chimères (3 pts)','Nombre de petites Chimères',                           'x3')}
+      ${makeRow('echoppes',   'Échoppes différentes',   'Nombre de types d\'Échoppe : 1=0 | 2=1 | 3=4 | 4=9 | 5=16 | 6=25 pts', 'echo')}
       ${makeRow('autels',     'Autels',                 'Pts de tes autels selon leurs conditions','direct')}
     </div>
 
@@ -5135,7 +5397,7 @@ function openManchesModal() {
     const tots = Object.fromEntries(players.map(p => [p.id, 0]));
     data.manches.forEach((m, mi) => {
       const mpts = {};
-      players.forEach(p => { const v = skPts(m.players[p.id].mise, m.players[p.id].plis, m.players[p.id].bonus, m.cards); mpts[p.id] = v; tots[p.id] += v; });
+      players.forEach(p => { const d = m.players[p.id]; const v = skPts(d.mise, d.plis, d.bonus, m.cards, d.pari); mpts[p.id] = v; tots[p.id] += v; });
       html += `<div class="manche-summary" onclick="goToManche(${mi});closeModal('modal-manches')">
         <div class="manche-summary-num">M${mi + 1} · ${m.cards}</div>
         <div class="manche-summary-scores">${players.map(p => {
@@ -5152,9 +5414,8 @@ function openManchesModal() {
   }
 
   if (gameId === 'azul') {
-    const tots = Object.fromEntries(players.map(p => [p.id, 0]));
+    const tots = azulTotals(players, data.manches);
     data.manches.forEach((m, mi) => {
-      players.forEach(p => { tots[p.id] += (m.scores[p.id] || 0); });
       html += `<div class="manche-summary" onclick="goToManche(${mi});closeModal('modal-manches')">
         <div class="manche-summary-num">Manche ${mi + 1}</div>
         <div class="manche-summary-scores">${players.map(p => `${esc(p.name)}: ${m.scores[p.id] || 0} pts`).join(' · ')}</div>
@@ -5300,12 +5561,11 @@ function finishGame(gameId) {
       const cartes      = parseInt(d.cartes)       || 0;
       const peurs       = parseInt(d.peurs)        || 0;
       const tuiles_peur = parseInt(d.tuiles_peur)  || 0;
-      const temple_perdu = d.temple_perdu === 'oui' ? 1 : 0;
       const total = recherche + temple + (idoles*3) + empl_vides + (gardiens*5) + cartes - peurs - (tuiles_peur*2);
-      return { ...p, total, _temple_perdu: temple_perdu, _recherche: recherche };
+      return { ...p, total, _temple_rang: narakTempleRang(d) || 99, _recherche: recherche };
     }).sort((a,b) =>
       b.total - a.total ||                        // 1. total
-      b._temple_perdu - a._temple_perdu ||        // 2. premier au Temple perdu
+      a._temple_rang - b._temple_rang ||          // 2. arrivé le plus tôt au Temple perdu
       b._recherche - a._recherche                 // 3. score Recherche
     );
   }
@@ -5318,8 +5578,8 @@ function finishGame(gameId) {
       const premier_8   = d.premier_8      === 'oui' ? 4 : 0;
       const autre_8     = d.autre_8        === 'oui' ? 2 : 0;
       const total = quartiers + cinq_coul + premier_8 + autre_8;
-      return { ...p, total };
-    }).sort((a,b) => b.total - a.total);
+      return { ...p, total, _ed: citEdition(session), _rang: parseInt(d.rang) || 0 };
+    }).sort((a,b) => b.total - a.total || (a._ed === '4e' ? b._rang - a._rang : 0));
   }
 
   if (gameId === 'conspiracy') {
@@ -5348,12 +5608,11 @@ function finishGame(gameId) {
       const ballons_jaune = parseInt(d.ballons_jaune) || 0;
       const visiteurs   = parseInt(d.visiteurs)   || 0;
       const papillons   = parseInt(d.papillons)   || 0;
-      const chimeres5   = parseInt(d.chimeres5)   || 0;
-      const chimeres3   = parseInt(d.chimeres3)   || 0;
+      const chim        = vcChim(d);
       const echoppes    = Math.min(6, parseInt(d.echoppes) || 0);
       const autels      = parseInt(d.autels)      || 0;
       const ballons_total = ballons_rouge + ballons_bleu + ballons_vert + ballons_jaune;
-      const total = ballons_total + visiteurs + (papillons*2) + (chimeres5*5) + (chimeres3*3) + ECHOPPE_PV[echoppes] + autels;
+      const total = ballons_total + visiteurs + (papillons*2) + chim + ECHOPPE_PV[echoppes] + autels;
       return { ...p, total };
     }).sort((a,b) => b.total - a.total);
   }
@@ -5406,8 +5665,8 @@ function finishGame(gameId) {
       const nourr     = parseInt(d.nourriture)|| 0;
       const cartes    = parseInt(d.cartes_gl) || 0;
       const total = oiseaux + bonus + objectifs + oeufs + nourr + cartes;
-      return { ...p, total };
-    }).sort((a,b) => b.total - a.total);
+      return { ...p, total, _nourr_reste: parseInt(d.nourr_reste) || 0 };
+    }).sort((a,b) => b.total - a.total || b._nourr_reste - a._nourr_reste); // égalité : le plus de Nourriture inutilisée
   }
 
   if (gameId === 'iaww') {
@@ -5429,20 +5688,19 @@ function finishGame(gameId) {
   }
 
   if (gameId === 'pillards') {
-    const VALKYRIE_PV = [0,1,2,4,6,9,12,15];
     results = players.map(p => {
       const d = data.scores[p.id];
       const pv_partie  = parseInt(d.pv_partie)  || 0;
-      const valkyrie   = Math.min(7, parseInt(d.valkyrie)   || 0);
-      const armement   = Math.min(10, parseInt(d.armement)  || 0);
+      const valkPts    = pillValkPts(d);
+      const armPts     = pillArmPts(d);
       const offrandes  = parseInt(d.offrandes)  || 0;
       const equipage   = parseInt(d.equipage)   || 0;
       const or         = parseInt(d.or)         || 0;
       const fer        = parseInt(d.fer)        || 0;
       const betail     = parseInt(d.betail)     || 0;
       const butin_pv   = or + fer + Math.floor(betail / 2);
-      const total = pv_partie + VALKYRIE_PV[valkyrie] + armement + offrandes + equipage + butin_pv;
-      return { ...p, total, _valkyrie: VALKYRIE_PV[valkyrie], _armement: armement };
+      const total = pv_partie + valkPts + armPts + offrandes + equipage + butin_pv;
+      return { ...p, total, _valkyrie: valkPts, _armement: armPts };
     }).sort((a,b) =>
       b.total - a.total ||                        // 1. total
       b._valkyrie - a._valkyrie ||                // 2. piste Valkyrie
@@ -5479,14 +5737,13 @@ function finishGame(gameId) {
       const total = (parseInt(d.militaire)||0) + tresorPts +
         (parseInt(d.merveille)||0) + (parseInt(d.civil)||0) +
         (parseInt(d.commercial)||0) + (parseInt(d.guildes)||0) + sciPts;
-      return { ...p, total, sciPts, tresorPts };
-    }).sort((a, b) => b.total - a.total);
+      return { ...p, total, sciPts, tresorPts, _pieces: parseInt(d.tresor) || 0 };
+    }).sort((a, b) => b.total - a.total || b._pieces - a._pieces); // égalité : le plus gros Trésor
   }
 
   // ── AZUL ──────────────────────────────────────────────────
   if (gameId === 'azul') {
-    data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
-    data.manches.forEach(m => { players.forEach(p => { data.totals[p.id] += (m.scores[p.id] || 0); }); });
+    data.totals = azulTotals(players, data.manches);
     results = players.map(p => {
       const sc = data.scores[p.id] || {};
       const lignes   = parseInt(sc.lignes)        || 0;
@@ -5494,15 +5751,15 @@ function finishGame(gameId) {
       const cinq     = parseInt(sc.cinq_couleurs) || 0;
       const bonus = (lignes * 2) + (colonnes * 7) + (cinq * 10);
       const total = (data.totals[p.id] || 0) + bonus;
-      return { ...p, total };
-    }).sort((a, b) => b.total - a.total);
+      return { ...p, total, _lignes: lignes };
+    }).sort((a, b) => b.total - a.total || b._lignes - a._lignes); // égalité : le plus de lignes horizontales complètes
   }
 
   // ── SMALL WORLD ───────────────────────────────────────────
   if (gameId === 'small_world') {
     data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
     data.manches.forEach(m => { players.forEach(p => { data.totals[p.id] += (m.scores[p.id] || 0); }); });
-    results = players.map(p => ({ ...p, total: data.totals[p.id] || 0 }))
+    results = players.map(p => ({ ...p, total: (data.totals[p.id] || 0) + swStart(session) }))
       .sort((a, b) => b.total - a.total);
   }
 
@@ -5513,8 +5770,8 @@ function finishGame(gameId) {
       let total = 0;
       data.manches.forEach(m => { total += (m.scores[p.id] || 0); });
       total += (dessertPts[p.id] || 0);
-      return { ...p, total, _dessertPts: dessertPts[p.id] || 0 };
-    }).sort((a, b) => b.total - a.total);
+      return { ...p, total, _dessertPts: dessertPts[p.id] || 0, _desserts: parseInt(data.dessert && data.dessert[p.id]) || 0 };
+    }).sort((a, b) => b.total - a.total || b._desserts - a._desserts); // égalité : le plus de Desserts
   }
 
   // ── CARTOGRAPHERS ─────────────────────────────────────────
@@ -5522,15 +5779,17 @@ function finishGame(gameId) {
     results = players.map(p => {
       let total = 0;
       const SAISONS = ['printemps','ete','automne','hiver'];
+      let monstres = 0;
       SAISONS.forEach(s => {
         const d = data.saisons[s]?.[p.id] || {};
         total += (parseInt(d.obj1)    || 0);
         total += (parseInt(d.obj2)    || 0);
         total += (parseInt(d.pieces)  || 0);
         total -= (parseInt(d.monstres)|| 0);
+        monstres += (parseInt(d.monstres) || 0);
       });
-      return { ...p, total };
-    }).sort((a, b) => b.total - a.total);
+      return { ...p, total, _monstres: monstres };
+    }).sort((a, b) => b.total - a.total || a._monstres - b._monstres); // égalité : le moins d'étoiles perdues à cause des monstres
   }
 
   // ── SPLENDOR ──────────────────────────────────────────────
@@ -5573,13 +5832,19 @@ function pushNewAzulManche() {
   });
 }
 
+// Règle Azul : le score ne descend jamais sous 0. Une manche peut être négative (plancher), mais le
+// cumul est remis à 0 s'il passerait en dessous.
+function azulTotals(players, manches) {
+  const t = Object.fromEntries(players.map(p => [p.id, 0]));
+  (manches || []).forEach(mn => { players.forEach(p => { t[p.id] = Math.max(0, t[p.id] + (parseInt(mn && mn.scores && mn.scores[p.id]) || 0)); }); });
+  return t;
+}
 function renderAzulManche() {
   const { players, data } = session;
   const m = data.manches[mancheIdx];
   const totalManches = data.manches.length;
 
-  data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
-  data.manches.forEach(mn => { players.forEach(p => { data.totals[p.id] += (mn.scores[p.id] || 0); }); });
+  data.totals = azulTotals(players, data.manches);
 
   const el = document.getElementById('view-game');
   el.innerHTML = `
@@ -5605,7 +5870,7 @@ function renderAzulManche() {
                   onblur="safeRerender(event, renderAzulManche)">
                 <button class="btn-circle" onclick="azulPlus('${p.id}')">+</button>
               </div>
-              <div style="font-size:11px;color:var(--text-3);text-align:center;margin-top:4px">pts cette manche (pénalités déduites)</div>
+              <div style="font-size:11px;color:var(--text-3);text-align:center;margin-top:4px">pts cette manche, pénalités du plancher déduites (peut être négatif)</div>
             </div>`;
         }).join('')}
       </div>
@@ -5657,10 +5922,9 @@ function renderAzulManche() {
 
 function azulInputSilent(pid, val) {
   const m = session.data.manches[mancheIdx];
-  m.scores[pid] = parseInt(val) || 0;
+  m.scores[pid] = parseInt(String(val).replace(/[−–]/g, '-')) || 0;
   const { players, data } = session;
-  data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
-  data.manches.forEach(mn => { players.forEach(p => { data.totals[p.id] += (mn.scores[p.id] || 0); }); });
+  data.totals = azulTotals(players, data.manches);
   saveCurrentSessionDebounced();
 }
 
@@ -5670,7 +5934,7 @@ function azulBonusSilent(pid, field, val) {
   saveCurrentSessionDebounced();
 }
 
-function azulMinus(pid) { const m = session.data.manches[mancheIdx]; m.scores[pid] = Math.max(0, (m.scores[pid]||0) - 1); renderAzulManche(); }
+function azulMinus(pid) { const m = session.data.manches[mancheIdx]; m.scores[pid] = (m.scores[pid]||0) - 1; renderAzulManche(); }
 function azulPlus(pid)  { const m = session.data.manches[mancheIdx]; m.scores[pid] = (m.scores[pid]||0) + 1; renderAzulManche(); }
 
 function addAzulManche() { pushNewAzulManche(); mancheIdx = session.data.manches.length - 1; renderAzulManche(); }
@@ -5678,9 +5942,15 @@ function addAzulManche() { pushNewAzulManche(); mancheIdx = session.data.manches
 // ============================================================
 //  SMALL WORLD
 // ============================================================
+// Règle Days of Wonder : chacun commence avec 5 jetons de victoire ; la partie dure 10 tours à 2 ou 3 joueurs,
+// 9 à 4 joueurs, 8 à 5 joueurs. Chaque tour, on note le gain net (jetons gagnés moins jetons payés pour
+// sauter des combinaisons), qui peut donc être négatif. Les anciennes parties n'ont pas les 5 jetons de départ.
+function swStart(s) { return s && s.data && s.data.start ? 5 : 0; }
+function swTours(n) { return n <= 3 ? 10 : n === 4 ? 9 : 8; }
 function initSmallWorld() {
   if (session.data.manches) return; // restauration
   session.data = {
+    start: 5,
     manches: [],
     totals: Object.fromEntries(session.players.map(p => [p.id, 0]))
   };
@@ -5703,31 +5973,32 @@ function renderSmallWorldManche() {
 function renderSmallWorldPlayerInput() {
   const { players, data } = session;
   const m = data.manches[mancheIdx];
-  const totalTours = data.manches.length;
   const p = players[swActivePlayerIdx];
   const allDone = swActivePlayerIdx >= players.length;
 
   const el = document.getElementById('view-game');
 
+  const maxTours = swTours(players.length);
   if (allDone) {
     // Tous les joueurs ont saisi → bouton tour suivant / résultats
+    const last = mancheIdx + 1 >= maxTours;
     el.innerHTML = `
       <div class="manche-screen">
         ${gameHeroHTML('small_world',
-          'Tour ' + (mancheIdx + 1) + ' / ' + totalTours + ' · ' + players.length + ' joueurs',
+          'Tour ' + (mancheIdx + 1) + ' / ' + maxTours + ' · ' + players.length + ' joueurs',
           '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>'
         )}
         <div style="padding:32px 20px;text-align:center">
           <div style="font-size:40px;margin-bottom:12px">✅</div>
           <div style="font-size:18px;font-weight:700;color:var(--text);margin-bottom:6px">Tour ${mancheIdx + 1} terminé !</div>
-          <div style="font-size:13px;color:var(--text-2);margin-bottom:24px">Tous les joueurs ont saisi leurs jetons.</div>
+          <div style="font-size:13px;color:var(--text-2);margin-bottom:24px">${last ? 'C\'était le dernier tour : la partie est finie.' : 'Tous les joueurs ont saisi leurs jetons.'}</div>
           ${players.map(p => `<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px;background:var(--glass);border-radius:var(--r);margin-bottom:6px">
             <span style="font-weight:600">${esc(p.name)}</span>
             <span style="color:var(--green);font-weight:700">✓ saisi</span>
           </div>`).join('')}
         </div>
         <div class="manche-actions">
-          <button class="btn btn-glass btn-full" style="margin-bottom:8px" onclick="addSmallWorldTour()">+ Tour suivant</button>
+          ${last ? '' : `<button class="btn btn-glass btn-full" style="margin-bottom:8px" onclick="addSmallWorldTour()">+ Tour suivant</button>`}
           <button class="btn btn-primary btn-full" onclick="finishGame('small_world')">Voir les résultats</button>
         </div>
       </div>`;
@@ -5737,7 +6008,7 @@ function renderSmallWorldPlayerInput() {
   el.innerHTML = `
     <div class="manche-screen">
       ${gameHeroHTML('small_world',
-        'Tour ' + (mancheIdx + 1) + ' / ' + totalTours,
+        'Tour ' + (mancheIdx + 1) + ' / ' + maxTours,
         (mancheIdx > 0 && swActivePlayerIdx === 0 ? '<button class="btn btn-glass btn-sm" onclick="mancheIdx--;renderSmallWorldManche()">← Préc.</button>' : '')
       )}
       <div style="padding:24px 20px 0;text-align:center">
@@ -5745,7 +6016,7 @@ function renderSmallWorldPlayerInput() {
           Joueur ${swActivePlayerIdx + 1} / ${players.length}
         </div>
         <div style="font-size:32px;font-weight:900;color:var(--text);margin-bottom:20px">${esc(p.name)}</div>
-        <div style="font-size:13px;color:var(--text-2);margin-bottom:16px">Combien de jetons victoire ce tour ?</div>
+        <div style="font-size:13px;color:var(--text-2);margin-bottom:16px;line-height:1.45">Combien de jetons de victoire ce tour ?<br><span style="font-size:12px;color:var(--text-3)">Jetons gagnés moins jetons payés pour sauter des combinaisons. Utilise − pour un total négatif.</span></div>
         <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:8px">
           <button class="btn-circle btn-circle-lg" onclick="swSecretMinus()">−</button>
           <input type="text" inputmode="numeric" class="score-input" id="sw-secret-inp"
@@ -5769,13 +6040,13 @@ function renderSmallWorldPlayerInput() {
 function swSecretInput(val) {
   const p = session.players[swActivePlayerIdx];
   const m = session.data.manches[mancheIdx];
-  m.scores[p.id] = Math.max(0, parseInt(val) || 0);
+  m.scores[p.id] = parseInt(String(val).replace(/[−–]/g, '-')) || 0;
 }
 
 function swSecretMinus() {
   const p = session.players[swActivePlayerIdx];
   const m = session.data.manches[mancheIdx];
-  m.scores[p.id] = Math.max(0, (m.scores[p.id]||0) - 1);
+  m.scores[p.id] = (m.scores[p.id]||0) - 1;
   const inp = document.getElementById('sw-secret-inp');
   if (inp) inp.value = m.scores[p.id] || '';
 }
@@ -5790,6 +6061,7 @@ function swSecretPlus() {
 
 function swConfirmPlayer() {
   swActivePlayerIdx++;
+  saveCurrentSessionDebounced();
   renderSmallWorldPlayerInput();
 }
 
@@ -5801,7 +6073,7 @@ function swInputSilent(pid, val) {
 
 function swMinus(pid) { const m = session.data.manches[mancheIdx]; m.scores[pid] = Math.max(0, (m.scores[pid]||0) - 1); renderSmallWorldManche(); }
 function swPlus(pid)  { const m = session.data.manches[mancheIdx]; m.scores[pid] = (m.scores[pid]||0) + 1; renderSmallWorldManche(); }
-function addSmallWorldTour() { pushNewSmallWorldTour(); mancheIdx = session.data.manches.length - 1; renderSmallWorldManche(); }
+function addSmallWorldTour() { if (session.data.manches.length >= swTours(session.players.length)) { renderSmallWorldManche(); return; } pushNewSmallWorldTour(); mancheIdx = session.data.manches.length - 1; renderSmallWorldManche(); }
 
 // ============================================================
 //  SPLENDOR
@@ -5971,7 +6243,8 @@ function calcSushiDessertPts(players, dessertData) {
   const winPts = Math.floor(6 / winners.length);
   winners.forEach(c => { pts[c.id] = winPts; });
 
-  // Moins de cartes → −6 pts partagés
+  // Moins de cartes → −6 pts partagés (règle Cocktail Games : à 2 joueurs, personne ne perd de points)
+  if (players.length === 2) return pts;
   const losers = counts.filter(c => c.n === minN);
   const losePts = Math.floor(6 / losers.length);
   losers.forEach(c => { pts[c.id] = -losePts; });
@@ -6566,10 +6839,11 @@ function freeManchesHTML() {
 // ============================================================
 // Skyjo : fin dès qu'un joueur atteint 100 points. Le joueur qui a terminé la manche voit son score
 // de manche doublé s'il n'a pas strictement le plus petit score ET si ce score est positif.
-// 6 qui prend! : on note les têtes de bœuf ramassées ; fin dès qu'un joueur atteint 66 têtes.
+// 6 qui prend! : on note les têtes de bœuf ramassées ; fin dès qu'un joueur dépasse 66 têtes.
 const LOW_GAMES = {
   skyjo:         { target: 100, warn: 80, unit: 'pts',   unitOne: 'pt',   negatives: true,  closer: true  },
-  six_qui_prend: { target: 66,  warn: 50, unit: 'têtes', unitOne: 'tête', negatives: false, closer: false },
+  // 6 qui prend (règle Gigamic) : la partie s'arrête quand un joueur a PLUS de 66 têtes, donc 67 ou plus.
+  six_qui_prend: { target: 66,  warn: 50, unit: 'têtes', unitOne: 'tête', negatives: false, closer: false, over: true },
   // Odin : 1 point par carte restant en main. Limite de 15 pour une première partie,
   // +5 pour une partie plus longue, −5 pour une plus courte, ou une seule manche.
   odin:          { target: 15,  warn: 12, unit: 'pts',   unitOne: 'pt',   negatives: false, closer: false, targets: [10, 15, 20], oneRound: true }
@@ -6591,6 +6865,9 @@ function lowSetTarget(v) {
   saveCurrentSessionDebounced();
 }
 function isLowGame(gid) { return !!LOW_GAMES[gid]; }
+// Limite atteinte ? (« over » : il faut la dépasser)
+function lowOut(c, t) { return !!c && !c.one && c.target != null && (c.over ? t > c.target : t >= c.target); }
+function lowEndLabel(c) { return c.over ? 'Fin au-delà de ' + c.target + ' ' + c.unit : 'Fin à ' + c.target + ' ' + c.unit; }
 function lowWinsSession(s) { return isLowGame(s.gameId) || (s.gameId === 'libre' && freeGridOf(s).winner === 'low'); }
 function lowUnit(gid, n) { const c = LOW_GAMES[gid]; return Math.abs(n) > 1 ? c.unit : c.unitOne; }
 
@@ -6620,7 +6897,7 @@ function lowTotals(s) {
 function lowEnded() {
   const c = lowCfg(session), tots = lowTotals(session);
   if (c.one) { const m = session.data.manches[0]; return !!m && session.players.every(p => m.scores && m.scores[p.id] !== undefined); }
-  return session.players.some(p => tots[p.id] >= c.target);
+  return session.players.some(p => lowOut(c, tots[p.id]));
 }
 function renderLowGame() {
   const gid = session.gameId, c = lowCfg(session);
@@ -6631,18 +6908,18 @@ function renderLowGame() {
   if (!m.scores) m.scores = {};
   const tots = lowTotals(session);
   const ended = lowEnded();
-  const reached = c.one ? [] : players.filter(p => tots[p.id] >= c.target);
+  const reached = c.one ? [] : players.filter(p => lowOut(c, tots[p.id]));
   const played = data.manches.some(x => x.scores && Object.keys(x.scores).length);
   const best = Math.min(...players.map(p => tots[p.id]));
   const el = document.getElementById('view-game');
   el.innerHTML = `
     <div class="manche-screen">
-      ${gameHeroHTML(gid, (c.one ? 'Une seule manche' : 'Fin à ' + c.target + ' ' + c.unit) + ' · le moins gagne',
+      ${gameHeroHTML(gid, (c.one ? 'Une seule manche' : lowEndLabel(c)) + ' · le moins gagne',
         '<span class="game-hero-all" onclick="openManchesModal()">Voir tout</span>' +
         '<button class="game-hero-btn" onclick="prevManche()"' + (mancheIdx === 0 ? ' disabled' : '') + '>‹</button>' +
         '<span class="game-hero-num">' + (mancheIdx + 1) + '/' + data.manches.length + '</span>' +
         '<button class="game-hero-btn" onclick="lowNextRound()">›</button>')}
-      ${reached.length ? `<div class="end-alert"><strong>${esc(reached.map(p => p.name).join(' & '))}</strong> ${reached.length > 1 ? 'ont' : 'a'} atteint ${c.target} ${c.unit} : fin de la partie !</div>` : ''}
+      ${reached.length ? `<div class="end-alert"><strong>${esc(reached.map(p => p.name).join(' & '))}</strong> ${reached.length > 1 ? 'ont' : 'a'} ${c.over ? 'dépassé' : 'atteint'} ${c.target} ${c.unit} : fin de la partie !</div>` : ''}
       ${c.one && ended ? `<div class="end-alert">Manche unique terminée : fin de la partie !</div>` : ''}
       ${c.targets ? `
       <div class="card" style="margin-bottom:10px;padding:10px 12px">
@@ -6661,8 +6938,8 @@ function renderLowGame() {
         const doubled = lowDoubled(gid, players, m, p.id);
         const t = tots[p.id];
         const isBest = played && t === best;
-        const danger = !c.one && t >= c.warn && t < c.target;
-        const out = !c.one && t >= c.target;
+        const out = lowOut(c, t);
+        const danger = !c.one && t >= c.warn && !out;
         const cls = out ? ' danger-zone' : danger ? ' danger-zone' : isBest ? ' leader' : '';
         const col = out ? 'var(--red)' : danger ? 'var(--gold)' : isBest ? 'var(--green)' : 'var(--text-2)';
         return `<div class="player-card-a${cls}">
@@ -8448,7 +8725,7 @@ function renderUno() {
       <div class="card" style="margin-bottom:10px;padding:10px 12px">
         <div style="font-size:13px;font-weight:600;margin-bottom:8px">Qui n'a plus de cartes ?</div>
         <div class="tn-segs">${players.map(p => seg(m.winner === p.id, `unoSetWinner('${p.id}')`, esc(p.name))).join('')}</div>
-        <div style="font-size:11px;color:var(--text-2);margin-top:8px;line-height:1.45">Il marque les points restant dans la main des autres. Cartes de 0 à 9 : leur chiffre · +2, Inversion, Passe ton tour : 20 · Joker, +4 : 50.</div>
+        <div style="font-size:11px;color:var(--text-2);margin-top:8px;line-height:1.45">Il marque les points restant dans la main des autres. Cartes de 0 à 9 : leur chiffre · +2, Inversion, Passe ton tour : 20 · Joker, +4 : 50 · Mélanger les mains, cartes à personnaliser : 40.</div>
       </div>
       ${players.map(p => {
         const t = tots[p.id];
@@ -8561,7 +8838,8 @@ function gamePlayersLabel(g) {
 // adversaire : il marque cartes + bonus de couleur, les autres leur bonus de couleur seulement.
 // Pari perdu : il marque seulement son bonus de couleur, les autres les points de leurs cartes.
 // Pioche vide en fin de tour : manche terminée sans points. 4 sirènes posées : victoire immédiate.
-// Fin de partie : 40 / 35 / 30 points à 2 / 3 / 4 joueurs ; égalité : le plus de points à la dernière manche.
+// Fin de partie : 40 / 35 / 30 points à 2 / 3 / 4 joueurs ; égalité : gagne celui qui a mis fin à la dernière manche
+// (règle Bombyx). S'il ne fait pas partie des ex aequo, la victoire est partagée.
 const SSP_TARGET = { 2: 40, 3: 35, 4: 30 };
 const SSP_FINS = [
   { id: 'stop',    label: 'STOP' },
@@ -8741,18 +9019,20 @@ function sspNextRound() {
   renderSeaSalt();
   saveCurrentSessionDebounced();
 }
-function sspLastRoundPts(s, pid) {
+// Qui a mis fin à la dernière manche (STOP ou DERNIÈRE CHANCE) ? Une manche finie par la pioche vide ne compte pas.
+function sspLastCaller(s) {
   const ms = listOf(s.data && s.data.manches);
   for (let i = ms.length - 1; i >= 0; i--) {
     const r = sspRound(s.players || [], ms[i]);
-    if (r && ms[i].fin !== 'vide') return r.pts[pid] || 0;
+    if (r && ms[i].fin !== 'vide') return ms[i].caller != null ? String(ms[i].caller) : null;
   }
-  return 0;
+  return null;
 }
 function seaSaltResults() {
   const tots = sspTotals(session), sir = sspSirenes(session);
-  return session.players.map(p => ({ ...p, total: tots[p.id], _last: sspLastRoundPts(session, p.id), _sir: p.id === sir }))
-    .sort((a, b) => (b.id === sir) - (a.id === sir) || b.total - a.total || b._last - a._last);
+  const caller = sspLastCaller(session);
+  return session.players.map(p => ({ ...p, total: tots[p.id], _end: String(p.id) === caller ? 1 : 0, _sir: p.id === sir }))
+    .sort((a, b) => (b.id === sir) - (a.id === sir) || b.total - a.total || b._end - a._end);
 }
 function sspRows(s, pid) {
   const rows = [];
@@ -9370,12 +9650,13 @@ function raceSteps(s, results) {
       if (!m || !m.players) return;
       const x = pid => m.players[pid] || {};
       if (!P.some(p => (x(p.id).mise ?? '') !== '' && (x(p.id).plis ?? '') !== '')) return; // manche pas jouée
-      add('Manche ' + (m.num || i + 1), pid => skPts(x(pid).mise ?? '', x(pid).plis ?? '', x(pid).bonus ?? '', m.cards));
+      add('Manche ' + (m.num || i + 1), pid => skPts(x(pid).mise ?? '', x(pid).plis ?? '', x(pid).bonus ?? '', m.cards, x(pid).pari));
     });
   } else if (gid === 'azul') {
     finalLabel = 'Bonus de fin';
     ms.forEach((m, i) => add('Manche ' + (i + 1), pid => num(m && m.scores && m.scores[pid])));
   } else if (gid === 'small_world') {
+    if (swStart(s)) finalLabel = 'Jetons de départ';
     ms.forEach((m, i) => add('Tour ' + (i + 1), pid => num(m && m.scores && m.scores[pid])));
   } else if (gid === 'sushi_go') {
     finalLabel = 'Desserts';
@@ -9434,12 +9715,20 @@ function raceCountMode(s, results, P) {
 }
 // Jeux qui ont une règle de départage : à total égal, l'ordre des résultats fait foi
 const RACE_TIEBREAK = new Set(['kingdomino', 'faraway', 'narak', 'conspiracy', 'maraudeurs', 'iaww', 'pillards', 'splendor', 'catan', 'dewan', 'libre', 'sea_salt']);
-// Deux résultats à la même place ? Sea Salt & Paper : égalité de total ET de points à la dernière manche
+// Deux résultats à la même place ? Sea Salt & Paper : égalité de total, et aucun des deux n'a mis fin à la dernière manche
 // (le livret ne départage pas plus loin : victoire partagée).
+// Départages officiels : si toutes les valeurs sont égales, la victoire est partagée.
+const RACE_TIE_KEYS = {
+  maraudeurs: ['_faveur'], kingdomino: ['_max_domain', '_couronnes'], iaww: ['_cartes_emp', '_personnages'],
+  narak: ['_temple_rang', '_recherche'], pillards: ['_valkyrie', '_armement'], faraway: ['_tiebreak'],
+  sushi_go: ['_desserts'], azul: ['_lignes'], cartographers: ['_monstres'], conspiracy: ['_perles'], dewan: ['terrain'], seven_wonders: ['_pieces'], splendor: ['_nb_cartes'], wingspan: ['_nourr_reste']
+};
 function raceSameRank(gid, a, b) {
   if (!a || !b || Number(a.total) !== Number(b.total)) return false;
+  if (RACE_TIE_KEYS[gid]) return RACE_TIE_KEYS[gid].every(k => Number(a[k]) === Number(b[k]));
+  if (gid === 'citadelles') return !(a._ed === '4e' && Number(a._rang) !== Number(b._rang)); // 4e édition : rang du dernier tour
   if (!RACE_TIEBREAK.has(gid)) return true;
-  if (gid === 'sea_salt') return !a._sir && !b._sir && Number(a._last) === Number(b._last);
+  if (gid === 'sea_salt') return !a._sir && !b._sir && !a._end && !b._end;
   return false;
 }
 
@@ -10209,11 +10498,11 @@ const SCORE_LABELS = {
   seven_wonders:{ militaire:'Militaire', tresor:'Trésor (pièces)', merveille:'Merveille', civil:'Civil', commercial:'Commercial', guildes:'Guildes', roue:'Science — Roues', compas:'Science — Compas', tablette:'Science — Tablettes (total)' },
   wingspan:     { oiseaux:'Oiseaux', bonus:'Carte Bonus', objectifs:'Objectifs', oeufs:'Œufs', nourriture:'Nourriture', cartes_gl:'Cartes glissées' },
   iaww:         { bruts:'PV bruts', combos:'Combos', generaux:'Généraux', financiers:'Financiers', cartes_emp:'Cartes Empire' },
-  pillards:     { pv_partie:'PV partie', valkyrie:'Valkyrie', armement:'Armement', offrandes:'Offrandes', equipage:'Équipage', or:'Or', fer:'Fer', betail:'Bétail' },
+  pillards:     { pv_partie:'PV partie', valk_pts:'Piste de Valkyrie', arm_pts:'Piste d\'Armement', valkyrie:'Valkyrie', armement:'Armement', offrandes:'Offrandes', equipage:'Équipage', or:'Or', fer:'Fer', betail:'Bétail' },
   maraudeurs:   { gloire:'Gloire', artefacts:'Artefacts', butin:'Butin', ferme:'Ferme', mur:'Mur', bastion:'Bastion', propheties:'Prophéties', terreur:'Terreur', faveur:'Faveur (départ.)' },
   narak:        { recherche:'Recherche', temple:'Temple', idoles:'Idoles', empl_vides:'Empl. vides', gardiens:'Gardiens', cartes:'Cartes', peurs:'Cartes Peur', tuiles_peur:'Tuiles Peur' },
-  citadelles:   { quartiers:'Quartiers', cinq_couleurs:'5 couleurs (+3)', premier_8:'Premier 8 (+4)', autre_8:'Autres 8 (+2)' },
-  viva_catrina: { ballons_rouge:'Ballons Rouges', ballons_bleu:'Ballons Bleus', ballons_vert:'Ballons Verts', ballons_jaune:'Ballons Jaunes', visiteurs:'Visiteurs', papillons:'Papillons', chimeres5:'Chimères 5pts', chimeres3:'Chimères 3pts', echoppes:'Échoppes', autels:'Autels' },
+  citadelles:   { quartiers:'Quartiers', cinq_couleurs:'5 couleurs (+3)', premier_8:'Premier à finir (+4)', autre_8:'Cité complète (+2)', rang:'Rang au dernier tour (départage)' },
+  viva_catrina: { ballons_rouge:'Ballons Rouges', ballons_bleu:'Ballons Bleus', ballons_vert:'Ballons Verts', ballons_jaune:'Ballons Jaunes', visiteurs:'Visiteurs', papillons:'Papillons', chimeres:'Chimères', chimeres5:'Chimères 5pts', chimeres3:'Chimères 3pts', echoppes:'Échoppes', autels:'Autels' },
   faraway:      { carte1:'Carte 1', carte2:'Carte 2', carte3:'Carte 3', carte4:'Carte 4', carte5:'Carte 5', carte6:'Carte 6', carte7:'Carte 7', carte8:'Carte 8', sanctuaires:'Sanctuaires' },
   conspiracy:   { seigneurs:'Seigneurs', lieux:'Lieux', coalition:'Coalition', maitre_perles:'Maître des Perles', perles:'Perles (départage)' },
   kingdomino:   {},
@@ -10277,12 +10566,10 @@ function renderDetailContent(s, opts) {
         const plis = parseInt(pd.plis) || 0;
         const bonus = parseInt(pd.bonus) || 0;
         const cards = m.cards || (mi + 1);
-        let pts = 0;
-        if (mise === 0) pts = plis === 0 ? cards * 10 : -(cards * 10);
-        else pts = mise === plis ? mise * 20 + bonus : -(Math.abs(mise - plis) * 10);
+        const pts = skPts(mise, plis, bonus, cards, pd.pari);
         const col = pts > 0 ? 'var(--accent)' : pts < 0 ? 'var(--red)' : 'var(--text-3)';
         return `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
-          <span style="flex:1;color:var(--text-2)">Manche ${mi + 1} · Mise ${mise} / Plis ${plis}${bonus ? ' +' + bonus : ''}</span>
+          <span style="flex:1;color:var(--text-2)">Manche ${mi + 1} · Mise ${mise} / Plis ${plis}${bonus ? ' · bonus ' + (bonus > 0 ? '+' : '') + bonus : ''}${[10, 20].includes(parseInt(pd.pari)) ? ' · pari ' + parseInt(pd.pari) : ''}</span>
           <span style="color:${col};font-weight:700;font-size:11px">${pts > 0 ? '+' : ''}${pts} pts</span>
         </div>`;
       }).join('');
@@ -10353,13 +10640,12 @@ function renderDetailContent(s, opts) {
     if (gid === 'small_world') {
       const manches = s.data?.manches || [];
       if (!manches.length) return '';
-      return manches.map((m, mi) => {
-        const pts = parseInt(m.scores?.[pid]) || 0;
-        return `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
-          <span style="flex:1;color:var(--text-2)">Tour ${mi + 1}</span>
-          <span style="color:var(--accent);font-weight:700;font-size:11px">+${pts} pts</span>
-        </div>`;
-      }).join('');
+      const rowsSW = manches.map((m, mi) => [`Tour ${mi + 1}`, parseInt(m.scores?.[pid]) || 0]);
+      if (swStart(s)) rowsSW.unshift(['Jetons de départ', 5]);
+      return rowsSW.map(([label, pts]) => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+          <span style="flex:1;color:var(--text-2)">${label}</span>
+          <span style="color:${pts < 0 ? 'var(--red)' : 'var(--accent)'};font-weight:700;font-size:11px">${pts > 0 ? '+' : ''}${pts} pts</span>
+        </div>`).join('');
     }
 
     // Cas spécial Kingdomino : domaines stockés en JSON, format incompatible avec le système générique
@@ -10418,6 +10704,7 @@ function renderDetailContent(s, opts) {
         const VK = [0,1,2,4,6,9,12,15];
         if (k==='valkyrie') pts = VK[Math.min(7,qty)] || 0;
         else if (k==='armement') pts = Math.min(10, qty);
+        else if (k==='valk_pts' || k==='arm_pts') pts = Math.max(0, qty);
         else if (k==='betail') pts = Math.floor(qty/2);
         else pts = qty;
       } else if (gid === 'maraudeurs') {
@@ -10437,7 +10724,7 @@ function renderDetailContent(s, opts) {
       } else if (gid === 'wingspan') {
         pts = qty; // oiseaux, bonus, objectifs, oeufs, nourriture, cartes_gl = direct ou 1pt
       } else if (gid === 'citadelles') {
-        pts = qty; // quartiers = direct
+        pts = k === 'rang' ? null : qty; // quartiers = direct, rang = départage
       } else if (gid === 'conspiracy') {
         if (k==='coalition') pts = qty * 3;
         else if (k==='perles') pts = null; // départage
@@ -13315,6 +13602,7 @@ function renderAdminGames() {
       const desc     = ov.desc     || g.desc;
       const maxP     = ov.maxPlayers !== undefined ? ov.maxPlayers : g.maxPlayers;
       const rulesUrl = ov.rules    || g.rules || '';
+      const videoUrl = ov.video    || '';
       return `<div class="admin-settings-card">
         <div class="admin-settings-title">${esc(g.name)}</div>
         <div class="admin-field-row">
@@ -13339,6 +13627,12 @@ function renderAdminGames() {
           <div class="admin-label">Lien PDF des règles</div>
           <input class="field" style="font-size:12px;padding:8px 12px" value="${esc(rulesUrl)}"
             id="admin-rules-${g.id}" placeholder="https://..."
+            onchange="saveGameOverride('${g.id}')">
+        </div>
+        <div class="admin-field-row">
+          <div class="admin-label">Lien vidéo des règles (YouTube)</div>
+          <input class="field" style="font-size:12px;padding:8px 12px" value="${esc(videoUrl)}"
+            id="admin-video-${g.id}" placeholder="Vide = recherche Ludochrono automatique"
             onchange="saveGameOverride('${g.id}')">
         </div>
         <div class="admin-field-row" style="margin-bottom:0">
@@ -13377,15 +13671,17 @@ function saveGameOverride(gameId) {
   const desc   = document.getElementById('admin-desc-'   + gameId)?.value.trim();
   const maxP   = parseInt(document.getElementById('admin-maxp-'  + gameId)?.value) || GAMES[gameId].maxPlayers;
   const rules  = document.getElementById('admin-rules-'  + gameId)?.value.trim();
+  const video  = (document.getElementById('admin-video-' + gameId)?.value || '').trim();
   const revEl  = document.getElementById('admin-reveal-' + gameId);
   const reveal = revEl ? revEl.checked : GAMES[gameId].reveal;
-  const data  = { name, desc, maxPlayers: maxP, rules, reveal };
+  const data  = { name, desc, maxPlayers: maxP, rules, reveal, video };
   db.ref(REF + '/game_overrides/' + gameId).set(data).then(() => {
     // Appliquer localement
     if (name)  GAMES[gameId].name = name;
     if (desc)  GAMES[gameId].desc = desc;
     GAMES[gameId].maxPlayers = maxP;
     if (rules) GAMES[gameId].rules = rules;
+    GAMES[gameId].video = safeUrl(video) || '';
     toast('Jeu mis à jour !');
     renderGameGrid();
   });
@@ -13431,7 +13727,7 @@ function applyGameOverrides(ovs) {
   ovs = (ovs && typeof ovs === 'object') ? ovs : {};
   Object.keys(GAMES).forEach(id => {
     const b = GAME_BASE[id]; if (!b) return;
-    Object.assign(GAMES[id], { name: b.name, desc: b.desc, maxPlayers: b.maxPlayers, rules: b.rules, reveal: b.reveal });
+    Object.assign(GAMES[id], { name: b.name, desc: b.desc, maxPlayers: b.maxPlayers, rules: b.rules, reveal: b.reveal, video: '' });
   });
   Object.keys(ovs).forEach(id => {
     if (!GAMES[id]) return;
@@ -13442,6 +13738,7 @@ function applyGameOverrides(ovs) {
     const mp = parseInt(ov.maxPlayers);
     if (mp >= 1 && mp <= 100)    GAMES[id].maxPlayers = mp;
     if (safeUrl(ov.rules))       GAMES[id].rules      = safeUrl(ov.rules);
+    if (safeUrl(ov.video))       GAMES[id].video      = safeUrl(ov.video);
     if (typeof ov.reveal === 'boolean') GAMES[id].reveal = ov.reveal;
   });
 }
@@ -14479,9 +14776,7 @@ function generateDetailShareCard(s) {
         const pd = m.players?.[pid] || {};
         const mise = parseInt(pd.mise); const plis = parseInt(pd.plis); const bonus = parseInt(pd.bonus) || 0;
         if (isNaN(mise) || isNaN(plis)) return;
-        let pts = 0;
-        if (mise === 0) pts = plis === 0 ? (mi + 1) * 10 : -((mi + 1) * 10);
-        else pts = mise === plis ? mise * 20 + bonus : -(Math.abs(mise - plis) * 10);
+        const pts = skPts(mise, plis, bonus, m.cards || (mi + 1), pd.pari);
         rows.push({ label: `Manche ${mi + 1}`, pts });
       });
       return rows;
@@ -14546,6 +14841,7 @@ function generateDetailShareCard(s) {
     // Cas Small World dans share card
     if (gid === 'small_world') {
       const manches = s.data?.manches || [];
+      if (swStart(s)) rows.push({ label: 'Jetons de départ', pts: 5 });
       manches.forEach((m, mi) => {
         rows.push({ label: 'Tour ' + (mi + 1), pts: parseInt(m.scores?.[pid]) || 0 });
       });
@@ -14592,12 +14888,15 @@ function generateDetailShareCard(s) {
       }
       else if (gid === 'pillards') {
         if (k==='valkyrie') { const V=[0,1,2,4,6,9,12,15]; pts = V[Math.min(7,qty)]; }
+        else if (k==='armement') pts = Math.min(10, qty);
+        else if (k==='betail') pts = Math.floor(qty / 2);
         else pts = qty;
       }
       else if (gid === 'citadelles') {
         if (k==='cinq_couleurs') pts = raw==='oui'?3:0;
         else if (k==='premier_8') pts = raw==='oui'?4:0;
         else if (k==='autre_8') pts = raw==='oui'?2:0;
+        else if (k==='rang') pts = null;
         else pts = qty;
       }
       else if (gid === 'conspiracy') {

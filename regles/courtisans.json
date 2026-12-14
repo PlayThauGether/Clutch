@@ -1,0 +1,60 @@
+{
+ "id": "courtisans",
+ "maj": "2026-12-14",
+ "source": "Catch Up Games",
+ "infos": {
+  "joueurs": "2 à 5"
+ },
+ "intro": "À la cour de la Reine, six familles se disputent les faveurs. À chaque tour, tu joues 3 cartes : une à la table de la Reine pour pousser une famille vers la lumière ou la disgrâce, une chez toi et une chez un adversaire. En fin de partie, les familles dans la lumière rapportent des points, celles en disgrâce en font perdre.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "On pose le tapis au centre. On mélange les 90 cartes Courtisan (6 familles de 15) et on en écarte sans les regarder : 30 à 2 joueurs, 18 à 3, 6 à 4, aucune à 5.",
+    "Chacun reçoit 3 cartes Courtisan, ainsi qu'une Mission blanche et une Mission bleue, gardées secrètes. Les autres Missions retournent dans la boîte.",
+    "Le premier joueur est tiré au sort."
+   ]
+  },
+  {
+   "titre": "Un tour",
+   "texte": [
+    "À ton tour, tu joues tes 3 cartes, une dans chaque zone, dans l'ordre que tu veux :"
+   ],
+   "liste": [
+    "À la table de la Reine : dans la colonne de sa famille, au-dessus du tapis (pour la pousser vers la lumière) ou au-dessous (vers la disgrâce).",
+    "Dans ton domaine, devant toi.",
+    "Dans le domaine d'un adversaire, celui de ton choix."
+   ],
+   "apres": [
+    "Puis tu pioches 3 cartes. Si la pioche est vide, c'était ton dernier tour. On joue dans le sens des aiguilles d'une montre."
+   ]
+  },
+  {
+   "titre": "Les rôles",
+   "liste": [
+    "Noble (4 par famille) : compte pour 2 cartes en fin de partie, à la table de la Reine comme dans un domaine.",
+    "Espion (2 par famille) : se joue face cachée, et personne ne peut le regarder. À la table de la Reine, il va dans la colonne centrale, au-dessus ou au-dessous, pour cacher sa famille.",
+    "Assassin (2 par famille) : en le posant, tu peux éliminer définitivement une autre carte de la même zone, espions compris. C'est facultatif.",
+    "Garde (3 par famille) : ne peut jamais être éliminé par un assassin."
+   ]
+  },
+  {
+   "titre": "Fin de partie et décompte",
+   "etapes": [
+    "Quand la pioche est vide et que plus personne n'a de cartes, on révèle tous les espions. Ceux de la table de la Reine rejoignent la colonne de leur famille, du même côté du tapis.",
+    "Pour chaque famille, on compare les cartes au-dessus et au-dessous du tapis (un noble compte double) : majorité au-dessus = lumière, majorité au-dessous = disgrâce, égalité = neutre.",
+    "Dans ton domaine, chaque carte d'une famille dans la lumière rapporte 1 point, chaque carte d'une famille en disgrâce en fait perdre 1 (un noble compte double). Les familles neutres ne comptent pas.",
+    "On révèle les Missions : chacune réussie rapporte 3 points."
+   ],
+   "apres": [
+    "Le plus haut total gagne. En cas d'égalité, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Indique le statut de chaque famille, puis, pour chaque joueur, le nombre de cartes de chaque famille dans son domaine (un noble compte pour 2). Choisis ensuite sa Mission blanche et sa Mission bleue : Clutch vérifie lui-même la plupart d'entre elles et te pose la question pour les autres."
+   ]
+  }
+ ]
+}

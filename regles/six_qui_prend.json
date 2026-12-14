@@ -1,0 +1,74 @@
+{
+ "id": "six_qui_prend",
+ "maj": "2026-12-14",
+ "source": "Gigamic",
+ "infos": {
+  "joueurs": "2 à 10",
+  "duree": "45 min"
+ },
+ "intro": "Tout le monde joue une carte en même temps, et celui qui pose la sixième carte d'une rangée ramasse les cinq autres. Chaque carte ramassée coûte des têtes de bœuf : le but est d'en avoir le moins possible à la fin de la partie.",
+ "sections": [
+  {
+   "titre": "Le matériel",
+   "texte": [
+    "104 cartes numérotées de 1 à 104. Chaque carte porte aussi des têtes de bœuf, qui sont des points de pénalité :"
+   ],
+   "liste": [
+    "1 tête pour la plupart des cartes.",
+    "2 têtes pour les cartes qui finissent par 5 (5, 15, 25…).",
+    "3 têtes pour les cartes qui finissent par 0 (10, 20, 30…).",
+    "5 têtes pour les doubles (11, 22, 33…).",
+    "7 têtes pour le 55, qui est à la fois un double et finit par 5."
+   ]
+  },
+  {
+   "titre": "Mise en place d'une manche",
+   "etapes": [
+    "Mélanger les 104 cartes et en donner 10 à chaque joueur.",
+    "Retourner 4 cartes face visible au centre, l'une sous l'autre : chacune ouvre une rangée.",
+    "Les cartes restantes ne servent pas pendant cette manche."
+   ]
+  },
+  {
+   "titre": "Un tour de jeu",
+   "etapes": [
+    "Chacun choisit une carte de sa main et la pose face cachée devant lui.",
+    "Tout le monde retourne sa carte en même temps.",
+    "On place les cartes une par une, en commençant par la plus petite, puis dans l'ordre croissant."
+   ],
+   "apres": [
+    "On joue ainsi 10 tours, jusqu'à ce que tout le monde ait posé ses 10 cartes."
+   ]
+  },
+  {
+   "titre": "Où va ma carte ?",
+   "texte": [
+    "Une carte va toujours au bout d'une rangée, jamais au milieu. Elle se place derrière la dernière carte qui est plus petite qu'elle et la plus proche en valeur. Exemple : si les rangées finissent par 12, 37, 58 et 90, la carte 41 va derrière le 37."
+   ],
+   "liste": [
+    "Sixième carte : si ta carte serait la 6e de la rangée, tu ramasses les 5 cartes déjà posées et ta carte devient la première de la nouvelle rangée.",
+    "Carte trop petite : si ta carte est plus petite que la dernière carte de toutes les rangées, tu choisis une rangée, tu la ramasses en entier, et ta carte la remplace. En général, on choisit celle qui a le moins de têtes.",
+    "Les cartes ramassées vont face cachée devant toi : c'est ta pile de têtes de bœuf. Elles ne reviennent jamais dans ta main."
+   ]
+  },
+  {
+   "titre": "Fin de manche et fin de partie",
+   "texte": [
+    "Après les 10 tours, chacun compte les têtes de bœuf de sa pile, et on les ajoute à son total. On rejoue des manches jusqu'à ce qu'un joueur ait plus de 66 têtes de bœuf au total. Celui qui en a le moins gagne la partie.",
+    "La règle ne prévoit pas de départage en cas d'égalité. Avant de jouer, on peut aussi se mettre d'accord sur un autre total, ou sur un nombre de manches fixé."
+   ]
+  },
+  {
+   "titre": "Variante pro",
+   "texte": [
+    "On joue seulement avec les cartes 1 à (nombre de joueurs × 10 + 4), pour que tout le monde sache quelles cartes sont en jeu. Par exemple, à 4 joueurs, avec les cartes 1 à 44. La règle officielle détaille le reste de la variante."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Après chaque manche, tape les têtes de bœuf ramassées par chacun. Clutch tient les totaux, prévient quand un joueur approche de la limite, puis annonce la fin de la partie et le vainqueur."
+   ]
+  }
+ ]
+}

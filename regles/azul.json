@@ -1,0 +1,79 @@
+{
+ "id": "azul",
+ "maj": "2026-12-14",
+ "source": "Plan B Games / Next Move",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "30 à 45 min",
+  "age": "8 ans et +"
+ },
+ "intro": "Chacun décore le mur du palais avec des carreaux de faïence. On prend des tuiles au centre de la table, on remplit ses lignes, et les tuiles posées sur le mur rapportent d'autant plus de points qu'elles touchent d'autres tuiles. Attention à celles qui tombent par terre : elles coûtent des points.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chaque joueur prend un plateau, côté coloré, et met son marqueur de score sur 0.",
+    "Le sac contient 100 tuiles, 20 de chacune des 5 couleurs.",
+    "On pose les fabriques au centre : 5 à 2 joueurs, 7 à 3 joueurs, 9 à 4 joueurs. Chaque fabrique reçoit 4 tuiles tirées du sac.",
+    "Le marqueur premier joueur se pose au centre de la table."
+   ]
+  },
+  {
+   "titre": "Phase 1 : prendre des tuiles",
+   "texte": [
+    "À son tour, on choisit une couleur et on prend toutes les tuiles de cette couleur :"
+   ],
+   "liste": [
+    "soit dans une fabrique : les autres tuiles de cette fabrique vont au centre de la table ;",
+    "soit au centre de la table : le premier à se servir au centre prend aussi le marqueur premier joueur, qui va sur sa ligne plancher."
+   ],
+   "apres": [
+    "On pose ensuite les tuiles sur une seule de ses 5 lignes de gauche (de 1 à 5 cases), en partant de la droite. Une ligne ne contient qu'une couleur, et on ne peut pas y mettre une couleur déjà posée sur la même ligne du mur. Les tuiles en trop, ou qu'on ne veut pas placer, tombent sur la ligne plancher. La phase s'arrête quand les fabriques et le centre sont vides."
+   ]
+  },
+  {
+   "titre": "Phase 2 : décorer le mur",
+   "texte": [
+    "Tout le monde le fait en même temps, de la ligne du haut à celle du bas. Pour chaque ligne complète, la tuile la plus à droite va sur la case de sa couleur du mur, et on marque des points tout de suite :"
+   ],
+   "liste": [
+    "Tuile isolée, sans voisine : 1 point.",
+    "Sinon, on compte les tuiles reliées en ligne horizontale, tuile posée comprise, et les tuiles reliées en colonne, tuile posée comprise, puis on additionne les deux.",
+    "Les autres tuiles de la ligne complète sont défaussées. Les lignes incomplètes restent en place pour la manche suivante."
+   ]
+  },
+  {
+   "titre": "Le plancher",
+   "texte": [
+    "Chaque tuile sur la ligne plancher fait perdre des points : −1, −1, −2, −2, −2, −3 et −3, de gauche à droite. Le marqueur premier joueur compte comme une tuile, et son propriétaire commence la manche suivante. Le score ne descend jamais sous 0."
+   ]
+  },
+  {
+   "titre": "Phase 3 et fin de partie",
+   "texte": [
+    "Si personne n'a complété une ligne horizontale de son mur, on remplit les fabriques et on rejoue une manche. Quand le sac est vide, on y remet les tuiles défaussées.",
+    "La partie s'arrête à la fin de la manche où au moins un joueur a complété une ligne horizontale de 5 tuiles. On ajoute alors des bonus :"
+   ],
+   "liste": [
+    "+2 points par ligne horizontale complète.",
+    "+7 points par colonne complète.",
+    "+10 points par couleur dont les 5 tuiles sont sur le mur."
+   ],
+   "apres": [
+    "Le plus haut score gagne. En cas d'égalité, celui qui a complété le plus de lignes horizontales sur son mur l'emporte."
+   ]
+  },
+  {
+   "titre": "Variante",
+   "texte": [
+    "Sur le côté gris du plateau, on choisit librement la case du mur où poser chaque tuile, à condition qu'une couleur n'apparaisse qu'une fois par ligne et une fois par colonne."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Après chaque manche, tape les points gagnés par chacun, pénalités du plancher déduites (le total de la manche peut être négatif : Clutch ne fait jamais descendre le score sous 0). À la fin, indique les lignes, colonnes et couleurs complètes : Clutch ajoute les bonus et départage une égalité avec les lignes complètes."
+   ]
+  }
+ ]
+}

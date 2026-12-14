@@ -1,0 +1,75 @@
+{
+ "id": "cartographers",
+ "maj": "2026-12-14",
+ "source": "Thunderworks Games / Intrafin",
+ "infos": {
+  "joueurs": "1 à 100",
+  "duree": "30 à 45 min",
+  "age": "10 ans et +"
+ },
+ "intro": "Tout le monde dessine en même temps sur sa propre carte les formes et terrains révélés. Pendant quatre saisons, on essaie de remplir les objectifs de la reine pour gagner des étoiles de réputation, en se méfiant des monstres que les voisins dessinent chez vous.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Chacun prend une feuille Carte, tous du même côté (A ou B), et un crayon.",
+    "On pose les 4 cartes Édit dans l'ordre : A, B, C, D.",
+    "On sépare les cartes Score en 4 paquets selon leur dos. On en tire une au hasard dans chaque paquet, on les mélange et on en place une sous chaque Édit.",
+    "On mélange une carte Embuscade dans le paquet Exploration, face cachée.",
+    "On empile les cartes Saison dans l'ordre : printemps, été, automne, hiver."
+   ]
+  },
+  {
+   "titre": "Un tour",
+   "etapes": [
+    "On révèle une carte Exploration et on l'ajoute à la colonne des cartes de la saison.",
+    "Chacun choisit en même temps une des formes et un des terrains montrés par la carte, puis les dessine sur sa carte.",
+    "On additionne les valeurs de temps des cartes révélées. Si le total atteint celui de la saison, la saison se termine."
+   ]
+  },
+  {
+   "titre": "Règles de dessin",
+   "liste": [
+    "La forme ne peut ni déborder de la carte ni recouvrir une case déjà remplie, montagnes comprises.",
+    "On peut la poser n'importe où, la tourner et la retourner.",
+    "Si elle ne rentre nulle part, on dessine une seule case n'importe où, du terrain choisi.",
+    "Certaines formes montrent une pièce : en les dessinant, on coche une pièce.",
+    "Quand les 4 cases autour d'une montagne sont remplies, on coche aussi une pièce."
+   ]
+  },
+  {
+   "titre": "Cartes spéciales",
+   "liste": [
+    "Ruines : on révèle aussi la carte suivante, et la forme dessinée doit chevaucher une case Ruines si c'est possible. Sinon, on dessine une seule case n'importe où, du terrain de la carte Exploration.",
+    "Terres de faille : on dessine une seule case, du terrain de son choix parmi ceux indiqués.",
+    "Embuscade : chacun passe sa feuille à son voisin, dans le sens de la flèche, et dessine le monstre sur la feuille reçue, à l'endroit le plus gênant (une seule case si la forme ne rentre pas). Puis les feuilles reviennent à leur propriétaire et la carte Embuscade sort du jeu."
+   ]
+  },
+  {
+   "titre": "Fin de saison",
+   "texte": [
+    "Les saisons durent 8 unités de temps au printemps, 8 en été, 7 en automne et 6 en hiver. À la fin de chacune, on note :"
+   ],
+   "liste": [
+    "Les deux Édits de la saison : A et B au printemps, B et C en été, C et D en automne, D et A en hiver.",
+    "+1 étoile par pièce cochée. Les pièces rapportent donc à chaque saison.",
+    "−1 étoile par case vide qui touche un monstre. Une case qui touche plusieurs monstres ne compte qu'une fois."
+   ],
+   "apres": [
+    "Puis on retire la carte Saison, on remet les cartes Exploration dans le paquet, on y ajoute une nouvelle Embuscade et on mélange."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Après le décompte de l'hiver, celui qui a le plus d'étoiles sur les quatre saisons gagne. En cas d'égalité, celui qui en a perdu le moins à cause des monstres l'emporte. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À chaque saison, tape les points des deux objectifs, les pièces et les monstres de chaque joueur : Clutch fait les totaux sur les quatre saisons et, en cas d'égalité, fait gagner celui qui a perdu le moins d'étoiles à cause des monstres."
+   ]
+  }
+ ]
+}

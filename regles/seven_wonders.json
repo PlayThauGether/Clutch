@@ -1,0 +1,94 @@
+{
+ "id": "seven_wonders",
+ "maj": "2026-12-14",
+ "source": "Repos Production, nouvelle édition",
+ "infos": {
+  "joueurs": "3 à 7",
+  "duree": "30 min",
+  "age": "10 ans et +"
+ },
+ "intro": "Chacun dirige une cité de l'Antiquité. Pendant trois âges, on choisit des cartes dans une main qui passe de joueur en joueur pour construire des bâtiments et sa Merveille. Celui qui a le plus de points de victoire à la fin du troisième âge gagne.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Chaque joueur reçoit un plateau Merveille, posé sur sa face Jour (conseillée pour les premières parties) ou Nuit. Le plateau donne une ressource de départ.",
+    "Chacun prend 3 pièces.",
+    "On prépare les paquets des trois âges en gardant seulement les cartes prévues pour le nombre de joueurs. Elles l'indiquent en bas.",
+    "Pour l'âge III, on ajoute au hasard un nombre de Guildes (cartes violettes) égal au nombre de joueurs plus 2."
+   ]
+  },
+  {
+   "titre": "Un âge",
+   "texte": [
+    "Au début de chaque âge, chacun reçoit 7 cartes. Un âge dure 6 tours."
+   ],
+   "etapes": [
+    "Chacun choisit une carte de sa main en secret et la pose face cachée.",
+    "Tout le monde révèle et joue sa carte en même temps.",
+    "On passe le reste de sa main à son voisin : vers la gauche aux âges I et III, vers la droite à l'âge II."
+   ],
+   "apres": [
+    "Au 6e tour, il reste 2 cartes en main : on en joue une, et l'autre est défaussée sans rien rapporter."
+   ]
+  },
+  {
+   "titre": "Que faire de sa carte ?",
+   "liste": [
+    "Construire le bâtiment : on paie son coût et on la pose devant soi. On ne peut pas construire deux bâtiments identiques.",
+    "Construire une étape de sa Merveille : on paie le coût de l'étape sur son plateau et on glisse la carte dessous, face cachée. Les étapes se construisent dans l'ordre, de gauche à droite.",
+    "Défausser la carte pour prendre 3 pièces."
+   ]
+  },
+  {
+   "titre": "Payer un coût",
+   "liste": [
+    "Ressources : chaque ressource que produit ta cité sert une fois par tour et ne se dépense jamais. Ce qui manque peut s'acheter à un de tes deux voisins directs : 2 pièces par ressource, payées au voisin, qui ne peut pas refuser. Certaines cartes jaunes rendent ces achats moins chers.",
+    "Pièces : certaines cartes coûtent des pièces, qu'on remet à la banque.",
+    "Chaînage : une carte qui porte le même symbole qu'un bâtiment que tu as déjà se construit gratuitement."
+   ]
+  },
+  {
+   "titre": "Les couleurs de cartes",
+   "liste": [
+    "Marron : matières premières (bois, pierre, argile, minerai).",
+    "Grises : produits manufacturés (verre, tissu, papyrus).",
+    "Bleues : bâtiments civils, qui rapportent des points.",
+    "Jaunes : commerce (pièces, réductions, ressources au choix, parfois des points).",
+    "Rouges : armée, avec des boucliers pour les conflits.",
+    "Vertes : science, avec trois symboles différents.",
+    "Violettes : guildes, qui rapportent des points selon ce que vous avez construits, toi et tes voisins."
+   ]
+  },
+  {
+   "titre": "Conflits militaires",
+   "texte": [
+    "À la fin de chaque âge, chacun compare le nombre de boucliers de sa cité avec celui de chacun de ses deux voisins. Contre chaque voisin plus faible, on gagne un jeton Victoire : 1 point à l'âge I, 3 à l'âge II, 5 à l'âge III. Contre chaque voisin plus fort, on prend un jeton Défaite, qui vaut −1. En cas d'égalité, il ne se passe rien."
+   ]
+  },
+  {
+   "titre": "Fin de partie et décompte",
+   "texte": [
+    "La partie s'arrête après le conflit de l'âge III. On additionne :"
+   ],
+   "liste": [
+    "Militaire : la somme des jetons Victoire et Défaite.",
+    "Trésor : 1 point par lot de 3 pièces.",
+    "Merveille : les points des étapes construites.",
+    "Bâtiments civils (bleus) : leurs points.",
+    "Commerce (jaunes) : les points indiqués sur les cartes.",
+    "Guildes (violettes) : les points selon leurs conditions.",
+    "Science (vertes) : pour chacun des trois symboles, le nombre de cartes avec ce symbole au carré (3 roues = 9 points), plus 7 points par série de trois symboles différents."
+   ],
+   "apres": [
+    "Le plus haut total gagne. En cas d'égalité, celui qui a le plus gros Trésor (le plus de pièces) l'emporte. Si l'égalité persiste, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin de la partie, tape pour chaque joueur les points de chaque catégorie, ses pièces pour le trésor et ses symboles pour la science : Clutch fait les calculs et, en cas d'égalité, fait gagner celui qui a le plus de pièces. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

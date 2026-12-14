@@ -1,0 +1,55 @@
+{
+ "id": "viva_catrina",
+ "maj": "2026-12-14",
+ "source": "Règle officielle The Flying Games",
+ "infos": {
+  "joueurs": "2 à 6",
+  "duree": "environ 30 min",
+  "age": "8 ans et +"
+ },
+ "intro": "Chacun prépare la fête du Día de los Muertos en construisant son village tuile par tuile : ballons, chimères, échoppes, visiteurs, papillons et autels. Seul ce qui est relié à sa tuile de départ compte.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Le plateau se pose sur la face qui correspond au nombre de joueurs (2-3 ou 4-6), et on le remplit de tuiles Chemin tirées du sac.",
+    "Chacun reçoit une tuile Départ au hasard : c'est le début de son Village.",
+    "Les Chimères sont triées par taille. Les tuiles Ballons du nombre de joueurs sont triées par couleur, la plus haute valeur sur le dessus.",
+    "Il y a autant de manches que de joueurs."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "etapes": [
+    "Prends une tuile au bout d'une des rangées du plateau.",
+    "Pose-la dans ton Village, dans le sens que tu veux, en touchant par un bord une tuile déjà posée."
+   ],
+   "apres": [
+    "Un élément ne compte que s'il est relié à ta tuile Départ par un Chemin pavé ou un Sentier fleuri. Quand la dernière tuile du plateau est prise, la manche s'arrête, on remplit le plateau et le pion Catrina passe au joueur suivant."
+   ]
+  },
+  {
+   "titre": "Les éléments",
+   "liste": [
+    "Ballons : à ton 3e ballon d'une couleur, prends la tuile Ballons du dessus de cette couleur. À 6 ballons de la couleur, retourne-la sur sa face dorée.",
+    "Chimères : construis un Socle fermé de la taille exacte d'une Chimère (petite ou grande), puis prends la première Chimère de cette taille. Un Socle de mauvaise taille, ou sans Chimère restante, ne rapporte rien.",
+    "Échoppes : 6 types. Quand tu poses ta 2e Échoppe d'un même type, tu pioches et poses une tuile en plus.",
+    "Visiteurs : 1 point chacun sur un Chemin pavé relié. Papillons : 2 points chacun sur un Sentier fleuri relié.",
+    "Autels : ils rapportent des points pour chaque élément demandé présent dans ton Village."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "La partie s'arrête quand la dernière tuile de la dernière manche est prise. On additionne ballons, chimères, échoppes (selon le nombre de types différents), autels, visiteurs et papillons. Le plus de points gagne."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape pour chacun les points de ses tuiles Ballons par couleur, son nombre de Visiteurs et de Papillons, son nombre de grandes et de petites Chimères, son nombre de types d'Échoppe différents et les points de ses Autels.",
+    "Clutch double les Papillons, compte 5 points par grande Chimère et 3 par petite, et applique le barème des Échoppes (1 type = 0, 2 = 1, 3 = 4, 4 = 9, 5 = 16, 6 = 25). Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

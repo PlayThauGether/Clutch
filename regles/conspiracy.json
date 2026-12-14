@@ -1,0 +1,67 @@
+{
+ "id": "conspiracy",
+ "maj": "2026-12-14",
+ "source": "Bombyx, univers Abyss",
+ "infos": {
+  "joueurs": "2 à 4"
+ },
+ "intro": "Chacun recrute des Seigneurs de l'Abysse pour remplir sa chambre sénatoriale, une pyramide de 15 cartes. Les clefs donnent des Lieux, les Perles donnent de l'influence, et la plus grande coalition d'une même couleur rapporte gros.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Les 60 Seigneurs (5 couleurs) forment une pioche face cachée. Les Lieux forment une autre pioche, et on en révèle un.",
+    "On pose la piste des Perles avec le pion Perle et le pion Maître des Perles.",
+    "Chacun prend 5 pions Blason, un de chaque couleur. Le premier joueur est tiré au sort."
+   ]
+  },
+  {
+   "titre": "Un tour : recruter",
+   "liste": [
+    "Soit on retourne 1, 2 ou 3 Seigneurs de la pioche, un par un, et on en garde un. Les autres sont défaussés face visible sur la pile de leur couleur.",
+    "Soit on prend en entier une de ces piles de défausse."
+   ]
+  },
+  {
+   "titre": "Un tour : agrandir sa chambre",
+   "texte": [
+    "On pose ses Seigneurs dans sa chambre, en pyramide renversée, de gauche à droite puis de haut en bas, et on applique leur pouvoir. Pour chaque couleur, son pion Blason se place sur le Seigneur le plus influent de cette couleur."
+   ]
+  },
+  {
+   "titre": "Clefs et Lieux",
+   "liste": [
+    "Les Seigneurs à 1 point portent une clef argent, ceux à 2 points une clef or.",
+    "Deux clefs identiques à la suite permettent de prendre un Lieu tout de suite. Avec deux clefs différentes, il en faut une troisième, de n'importe quelle forme.",
+    "Pour prendre un Lieu, on en pioche 1 à 3 et on en garde un (les autres restent face visible), ou on prend un Lieu déjà révélé. Il se pose sur le dernier Seigneur et cache sa clef : le compte des clefs repart de zéro."
+   ]
+  },
+  {
+   "titre": "Perles",
+   "texte": [
+    "Les Seigneurs à 3 points rapportent 2 Perles, ceux à 4 points en rapportent 1. Le premier à avoir des Perles prend le pion Maître des Perles. Un adversaire qui atteint ou dépasse son nombre de Perles le lui prend."
+   ]
+  },
+  {
+   "titre": "Fin de partie et décompte",
+   "texte": [
+    "Quand un joueur pose son 15e et dernier Seigneur, chaque adversaire joue encore un tour. Puis chacun additionne :"
+   ],
+   "liste": [
+    "Seigneurs : les points de son Seigneur le plus influent de chaque couleur, ceux qui portent un Blason.",
+    "Lieux : les points des Lieux qu'il contrôle.",
+    "Coalition : 3 points par Seigneur dans son plus grand groupe de Seigneurs voisins de même couleur.",
+    "Maître des Perles : 5 points pour celui qui a le pion."
+   ],
+   "apres": [
+    "Le plus haut total gagne. En cas d'égalité, celui qui a le plus de Perles l'emporte. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, tape pour chaque joueur les points de ses Seigneurs à Blason, de ses Lieux, le nombre de Seigneurs de sa plus grande coalition, et coche le Maître des Perles. En cas d'égalité, Clutch se sert du nombre de Perles. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

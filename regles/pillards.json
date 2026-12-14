@@ -1,0 +1,83 @@
+{
+ "id": "pillards",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Garphill Games / Pixie Games (version française 2023-2024)",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "60 à 80 min",
+  "age": "12 ans et +"
+ },
+ "intro": "Des Vikings préparent leurs raids : au village, on recrute un équipage et on rassemble des provisions, puis on part piller ports, avant-postes, monastères et forteresses. Le but : impressionner le Jarl avec le plus de points de victoire.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chacun reçoit 2 Pièces d'Argent, 1 Ouvrier Noir et une carte Bateau (côté 50 PV caché).",
+    "Chacun reçoit 5 cartes Villageois, en garde 3 et remet les 2 autres sous la pioche.",
+    "Trois Ouvriers Noirs sont posés sur la Grande Porte, la Demeure du Jarl et la Salle du Trésor.",
+    "Les marqueurs de chacun partent du 0 sur les pistes d'Armement, de Valkyrie et de Points de Victoire.",
+    "Le premier joueur est celui qui fait le plus haut total aux 2 dés."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Tu commences et finis toujours ton tour avec un seul Ouvrier. Deux possibilités :"
+   ],
+   "liste": [
+    "Travailler : poser ton Ouvrier sur un bâtiment libre du village et faire son action, puis reprendre un autre Ouvrier du village et faire l'action de ce bâtiment-là.",
+    "Piller : lancer un Raid (voir plus bas)."
+   ]
+  },
+  {
+   "titre": "Les bâtiments du village",
+   "liste": [
+    "Grande Porte : piocher 2 cartes.",
+    "Demeure du Jarl : jouer une carte de sa main et faire son action.",
+    "Salle du Trésor : défausser 1 carte pour 2 Pièces d'Argent, ou 2 cartes pour 1 Or.",
+    "Camp d'entraînement : recruter un membre d'équipage en payant son prix (5 au maximum devant soi).",
+    "Armurerie (Ouvrier Gris ou Blanc) : 1 Fer pour 2 d'Armement, ou 2 Pièces d'Argent pour 1 (10 au maximum).",
+    "Moulin : des Provisions, ou de l'Or avec un Ouvrier Blanc.",
+    "Atelier d'Orfèvre : des Pièces d'Argent (3 avec un Ouvrier Noir, 2 sinon).",
+    "Langhùs (Ouvrier Gris ou Blanc) : 1 Bétail contre 2 Provisions, ou faire une Offrande au Jarl : payer ce que demande une tuile Offrande et la garder face cachée pour la fin."
+   ]
+  },
+  {
+   "titre": "Les Raids",
+   "texte": [
+    "Il faut assez de membres d'équipage, assez de Provisions (et d'Or pour les Monastères et les Forteresses) et un Ouvrier de la bonne couleur."
+   ],
+   "etapes": [
+    "Pose ton Ouvrier sur l'Objectif : il y reste jusqu'à la fin de la partie.",
+    "Paie les Provisions (et l'Or).",
+    "Lance les dés et ajoute ta Force Militaire : dés + force de l'équipage + actions de l'équipage + Armement. Plus elle est haute, plus l'Objectif rapporte de points (les Ports donnent toujours 1 PV).",
+    "Ajoute les PV donnés par ton équipage.",
+    "Prends l'Ouvrier et le Butin de l'Objectif.",
+    "Valkyries : pour chacune, défausse un membre d'équipage et avance d'une case sur la piste de Valkyrie."
+   ]
+  },
+  {
+   "titre": "Fin de partie et décompte",
+   "texte": [
+    "La fin arrive quand il ne reste qu'un seul Raid possible sur les Forteresses, quand la pile de tuiles Offrande est vide, ou quand il n'y a plus de Valkyries sur le plateau. Le joueur actif finit son tour, puis tout le monde (lui compris) joue une dernière fois. On ajoute alors à ses PV :"
+   ],
+   "liste": [
+    "les points de la piste de Valkyrie, imprimés à côté de la piste (7 Valkyries au maximum comptées, soit 15 PV) ;",
+    "les points de la piste d'Armement, imprimés à côté de la piste ;",
+    "les PV de ses tuiles Offrande ;",
+    "les PV de certains membres d'équipage (Champions et Seigneurs de Guerre) ;",
+    "1 PV par Or, 1 PV par Fer et 1 PV par paire de Bétail. Les Pièces d'Argent ne rapportent rien."
+   ],
+   "apres": [
+    "Le plus de PV gagne. En cas d'égalité, gagne celui qui a le plus de points sur la piste de Valkyrie, puis le plus haut Armement."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape les PV de chacun sur la piste de score, puis les points de ses pistes de Valkyrie et d'Armement tels qu'ils sont imprimés sur le plateau en face de son marqueur (pas le nombre de Valkyries ni le niveau d'Armement).",
+    "Ajoute ensuite ses Offrandes et les PV de son équipage, puis son Or, son Fer et son Bétail : Clutch compte 1 point par paire de Bétail tout seul. En cas d'égalité, Clutch départage avec les points de Valkyrie puis d'Armement. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,62 @@
+{
+ "id": "odin",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Helvetiq",
+ "infos": {
+  "joueurs": "2 à 6",
+  "duree": "environ 15 min",
+  "age": "7 ans et +"
+ },
+ "intro": "Un jeu de défausse : on essaie de vider sa main le premier en posant des cartes plus fortes que celles du centre. Chaque carte qui reste en main à la fin d'une manche coûte 1 point. Le moins de points gagne.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "54 cartes numérotées de 1 à 9, en 6 couleurs.",
+    "Chacun reçoit 9 cartes et les regarde sans les montrer.",
+    "On tire au sort le premier joueur. On joue dans le sens des aiguilles d'une montre."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Le premier joueur pose une carte au centre. Ensuite, à ton tour, tu joues ou tu passes. Passer ne t'empêche pas de rejouer au tour suivant."
+   ],
+   "liste": [
+    "Tu poses autant de cartes qu'il y en a au centre, ou une de plus. Sur 2 cartes, tu en poses 2 ou 3, jamais 1 ni 4.",
+    "Plusieurs cartes doivent être de même valeur ou de même couleur. On les lit comme un nombre, du plus grand chiffre au plus petit : 2, 4 et 9 font 942.",
+    "Ton nombre doit être strictement plus grand que celui du centre.",
+    "Après avoir joué, tu récupères une des cartes qui étaient au centre (s'il y en a plusieurs, tu en gardes une et les autres sont défaussées)."
+   ]
+  },
+  {
+   "titre": "Fin d'un tour et fin de manche",
+   "liste": [
+    "Quand tous les joueurs sauf un ont passé, on défausse le centre. Celui qui a posé en dernier commence le tour suivant en posant une carte.",
+    "Si tu vides ta main en jouant, la manche s'arrête tout de suite, et tu ne reprends pas de carte au centre.",
+    "Si tu commences un tour et que toutes tes cartes ont la même valeur ou la même couleur, tu peux toutes les poser : la manche s'arrête."
+   ],
+   "apres": [
+    "Chacun marque 1 point par carte qui lui reste en main. Pour la manche suivante, on redistribue 9 cartes, et c'est le joueur à gauche du premier joueur précédent qui commence."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Pour une première partie, on joue en 15 points : dès qu'un joueur atteint ou dépasse ce total, la partie s'arrête et celui qui a le moins de points gagne. En cas d'égalité, la victoire est partagée."
+   ],
+   "liste": [
+    "Partie plus longue : 5 points de plus (20).",
+    "Partie plus courte : 5 points de moins (10).",
+    "Partie éclair : une seule manche."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "En haut, choisis la limite : 10, 15 ou 20 points, ou une seule manche.",
+    "À chaque manche, tape le nombre de cartes qui restent en main à chacun (0 pour celui qui a vidé sa main), puis passe à la manche suivante. Clutch prévient quand un joueur atteint la limite, et le moins de points gagne."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "id": "sea_salt",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Bombyx",
+ "infos": {
+  "joueurs": "2 à 4",
+  "age": "8 ans et +"
+ },
+ "intro": "Un jeu de collection de cartes en origami. On prend des cartes, on pose des duos pour leurs effets, et dès qu'on a 7 points on peut arrêter la manche : prudemment avec STOP, ou en pariant avec DERNIÈRE CHANCE.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "On mélange les 58 cartes en pioche face cachée et on retourne les deux premières pour former deux défausses.",
+    "On tire au sort le premier joueur."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "etapes": [
+    "Prendre une carte : soit les 2 premières de la pioche, tu en gardes une et poses l'autre sur la défausse de ton choix ; soit la carte du dessus d'une défausse.",
+    "Si tu veux, poser des duos devant toi pour faire leur effet (plusieurs par tour possibles).",
+    "Si tu as au moins 7 points (main et cartes posées), tu peux arrêter la manche."
+   ]
+  },
+  {
+   "titre": "Les duos",
+   "liste": [
+    "2 Crabes : choisis une des deux défausses (sans la regarder avant), puis prends-y la carte de ton choix, sans changer l'ordre des autres.",
+    "2 Bateaux : rejoue tout de suite.",
+    "2 Poissons : prends la première carte de la pioche.",
+    "Nageur + Requin : vole une carte au hasard à l'adversaire de ton choix."
+   ],
+   "apres": [
+    "Un duo rapporte 1 point même s'il reste en main, mais son effet ne marche que s'il est posé."
+   ]
+  },
+  {
+   "titre": "Arrêter la manche",
+   "texte": [
+    "Celui qui arrête la manche révèle sa main et annonce :"
+   ],
+   "liste": [
+    "STOP : tout le monde révèle sa main et marque les points de ses cartes.",
+    "DERNIÈRE CHANCE : chaque autre joueur joue un dernier tour, puis tout le monde compte. Si l'annonceur a au moins autant de points que chaque adversaire, il marque ses points plus son bonus de couleur, et les autres seulement leur bonus de couleur. Sinon, il ne marque que son bonus de couleur, et les autres marquent leurs points.",
+    "Le bonus de couleur vaut 1 point par carte de la couleur qu'on a le plus.",
+    "Si la pioche est vide à la fin d'un tour, la manche s'arrête sans marquer de points."
+   ]
+  },
+  {
+   "titre": "Points des cartes",
+   "liste": [
+    "Duos : 1 point par paire de Crabes, de Bateaux ou de Poissons, et par Nageur + Requin.",
+    "Sirène : 1 point par carte de la couleur que tu as le plus. Une même couleur ne peut pas compter pour plusieurs sirènes.",
+    "Coquillages : 0, 2, 4, 6, 8 ou 10 points pour 1 à 6 cartes. Poulpes : 0, 3, 6, 9 ou 12 points pour 1 à 5 cartes. Manchots : 1, 3 ou 5 points pour 1 à 3 cartes. Moussaillons : 0 ou 5 points pour 1 ou 2 cartes.",
+    "Phare : 1 point par Bateau. Banc de poissons : 1 point par Poisson. Colonie de manchots : 2 points par Manchot. Capitaine : 3 points par Moussaillon."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Celui qui pose les 4 Sirènes gagne tout de suite. Sinon, la partie s'arrête dès qu'un joueur atteint 40 points à 2 joueurs, 35 à 3 joueurs, ou 30 à 4 joueurs. Le plus de points gagne. En cas d'égalité, gagne celui qui a mis fin à la dernière manche."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À chaque manche, choisis comment elle s'est finie (STOP, Dernière chance, pioche vide ou 4 sirènes) et qui l'a annoncée. Tape ensuite les points de cartes de chacun, et en Dernière chance le bonus de couleur de chacun : Clutch décide tout seul si le pari est gagné et qui marque quoi.",
+    "Clutch annonce la fin de partie au bon seuil selon le nombre de joueurs. En cas d'égalité, il fait gagner celui qui a mis fin à la dernière manche."
+   ]
+  }
+ ]
+}

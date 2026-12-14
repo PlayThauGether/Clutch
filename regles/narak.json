@@ -1,0 +1,63 @@
+{
+ "id": "narak",
+ "maj": "2026-12-14",
+ "source": "Règle officielle IELLO / Czech Games Edition",
+ "infos": {
+  "joueurs": "1 à 4"
+ },
+ "intro": "Des expéditions explorent une île oubliée. On mélange construction de deck et pose d'ouvriers : on envoie ses archéologues sur des sites, on affronte des gardiens, on achète des objets et des artéfacts, et on avance sa recherche vers le Temple perdu. La partie dure 5 manches.",
+ "sections": [
+  {
+   "titre": "Une manche (5 en tout)",
+   "etapes": [
+    "Chacun complète sa main à 5 cartes.",
+    "À tour de rôle, chacun fait une action principale, plus autant d'actions gratuites qu'il veut.",
+    "Quand on ne veut ou ne peut plus jouer, on passe : on ne joue plus jusqu'à la fin de la manche.",
+    "Fin de manche : on récupère ses archéologues, ses assistants redeviennent disponibles, on remet sa zone de jeu sous sa pioche, on exile les cartes autour du Sceptre lunaire, on le décale d'un cran et on complète la rangée."
+   ]
+  },
+  {
+   "titre": "Les actions principales",
+   "liste": [
+    "Excaver un site déjà découvert.",
+    "Découvrir un nouveau site : on y gagne une idole, et un gardien vient s'y installer.",
+    "Maîtriser un gardien : il ne fait plus peur et rapporte des points à la fin.",
+    "Acheter une carte (objet ou artéfact).",
+    "Jouer une carte.",
+    "Rechercher : faire monter la loupe ou le calepin d'une case sur la piste Recherche, en payant le coût. Le calepin ne dépasse jamais la loupe et ne va pas au Temple perdu.",
+    "Passer."
+   ],
+   "apres": [
+    "À la fin de la manche, chaque archéologue qui revient d'un site occupé par un gardien non maîtrisé fait prendre 1 carte Peur. Quand la pioche Peur est vide, on prend une tuile Peur à la place."
+   ]
+  },
+  {
+   "titre": "Décompte final",
+   "liste": [
+    "Piste Recherche : les points de la loupe et du calepin selon leur position. Le Temple perdu rapporte plus si on y arrive tôt.",
+    "Tuiles Temple : les points imprimés sur chaque tuile.",
+    "Idoles : 3 points chacune, plus les points imprimés sur les emplacements Idole restés vides.",
+    "Gardiens maîtrisés : 5 points chacun, qu'on ait utilisé leur faveur ou non.",
+    "Cartes Objet et Artéfact : les points en bas à droite de chaque carte.",
+    "Cartes Peur : −1 point chacune. Tuiles Peur : −2 points chacune."
+   ],
+   "apres": [
+    "Le plus de points gagne. En cas d'égalité, gagne celui qui a atteint le Temple perdu le plus tôt. Si aucun des ex aequo ne l'a atteint, c'est le meilleur score de Recherche qui gagne. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "À savoir",
+   "liste": [
+    "Le plateau a deux faces : le Temple de l'oiseau, conseillé pour une première partie, et le Temple du serpent, avec des règles spéciales.",
+    "Une variante solo existe, avec sa propre mise en place."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, tape pour chaque joueur : les points de sa piste Recherche, de ses tuiles Temple, de ses emplacements Idole vides et de ses cartes. Pour les idoles, les gardiens, les cartes Peur et les tuiles Peur, tape seulement le nombre : Clutch fait les multiplications et les malus.",
+    "La ligne Départage sert seulement en cas d'égalité : note l'ordre d'arrivée au Temple perdu (1 pour le premier, 2 pour le deuxième…), ou laisse vide si le joueur ne l'a pas atteint. Ensuite, Clutch départage avec le score de Recherche."
+   ]
+  }
+ ]
+}

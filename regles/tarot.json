@@ -1,0 +1,55 @@
+{
+ "id": "tarot",
+ "maj": "2026-12-14",
+ "source": "Règlement officiel de la Fédération Française de Tarot (donnes libres)",
+ "infos": {
+  "joueurs": "3 à 5 (4 conseillé)"
+ },
+ "intro": "Le jeu de cartes français à 78 cartes. À chaque donne, un joueur, le preneur, s'engage à faire un minimum de points contre les autres. Plus il possède de bouts, moins il lui faut de points.",
+ "sections": [
+  {
+   "titre": "Les cartes",
+   "liste": [
+    "4 couleurs de 14 cartes (Roi, Dame, Cavalier, Valet, 10 à 1), 21 atouts et l'Excuse.",
+    "Les 3 bouts : le 21, le Petit (atout 1) et l'Excuse.",
+    "Valeur des cartes : bouts, Rois 4,5 ; Dames 3,5 ; Cavaliers 2,5 ; Valets 1,5 ; toutes les autres 0,5. Total : 91 points.",
+    "L'Excuse ne doit pas être jouée au dernier pli, sauf en cas de chelem : sinon elle change de camp."
+   ]
+  },
+  {
+   "titre": "Distribution et enchères",
+   "liste": [
+    "À 4 joueurs : 18 cartes chacun et 6 au chien. À 3 joueurs : 24 cartes et 6 au chien. À 5 joueurs : 15 cartes et 3 au chien.",
+    "Enchères, de la plus faible à la plus forte : Prise (×1), Garde (×2), Garde sans le chien (×4), Garde contre le chien (×6).",
+    "En Prise et en Garde, le preneur montre le chien, le prend et fait un écart. En Garde sans, le chien compte pour lui sans être vu. En Garde contre, il compte pour la défense.",
+    "À 5 joueurs, le preneur appelle un Roi : celui qui l'a devient son partenaire en secret."
+   ]
+  },
+  {
+   "titre": "Le contrat",
+   "texte": [
+    "Le preneur doit faire au moins 56 points sans bout, 51 avec 1 bout, 41 avec 2 bouts et 36 avec 3 bouts."
+   ],
+   "liste": [
+    "Valeur de la donne : 25 points plus l'écart avec le contrat, multipliés par le coefficient de l'enchère.",
+    "On compte au demi-point près. S'il reste un demi-point, il va toujours au camp gagnant : 40,5 points avec 2 bouts chutent d'un point, 41,5 points passent d'un point.",
+    "Petit au bout (le Petit dans le dernier pli) : 10 points multipliés par le coefficient, pour le camp qui le mène.",
+    "Poignée (montrée avant de jouer) : simple, double ou triple poignée = 20, 30 ou 40 points, non multipliés, au camp qui gagne la donne. À 4 joueurs il faut 10, 13 ou 15 atouts ; à 3 joueurs 13, 15 ou 18 ; à 5 joueurs 8, 10 ou 13.",
+    "Chelem (tous les plis) : +400 annoncé et réussi, +200 réussi sans annonce, −200 annoncé et chuté. Si c'est la défense qui fait tous les plis, chaque défenseur reçoit 200 points en plus de la marque normale."
+   ]
+  },
+  {
+   "titre": "Le score",
+   "texte": [
+    "Chaque défenseur marque le même score (positif si le contrat chute, négatif s'il est réussi). Le preneur marque l'opposé de leur somme. À 5 joueurs, le preneur en prend deux tiers et son partenaire un tiers."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À chaque donne, choisis le preneur, le contrat et, à 5 joueurs, le partenaire (ou « Seul »). Tape le nombre de bouts du preneur et ses points sur 91 (avec le demi-point si besoin).",
+    "Indique ensuite le Petit au bout, les poignées montrées par l'attaque ou la défense, et le chelem. Clutch calcule la donne selon le règlement FFT et le cumul de chacun. Le plus haut total gagne."
+   ]
+  }
+ ]
+}

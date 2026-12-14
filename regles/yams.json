@@ -1,0 +1,57 @@
+{
+ "id": "yams",
+ "maj": "2026-12-14",
+ "source": "Règle courante du Yams (Yahtzee), grille à 13 cases",
+ "infos": {
+  "joueurs": "2 et plus"
+ },
+ "intro": "Le jeu de dés classique. À chaque tour, on a jusqu'à 3 lancers de 5 dés pour faire une combinaison, puis on l'inscrit dans une case de sa grille. Il n'existe pas de règle officielle unique : Clutch suit la grille la plus répandue.",
+ "sections": [
+  {
+   "titre": "Ton tour",
+   "etapes": [
+    "Lance les 5 dés.",
+    "Garde ceux que tu veux et relance les autres, jusqu'à 2 fois de plus.",
+    "Inscris le résultat dans une case libre de ta grille. Si aucune ne convient, barre une case : elle vaudra 0."
+   ],
+   "apres": [
+    "La partie dure 13 tours : un par case."
+   ]
+  },
+  {
+   "titre": "Partie haute",
+   "liste": [
+    "Les 1, les 2… jusqu'aux 6 : le total des dés de cette valeur. Par exemple, trois 5 valent 15.",
+    "Bonus de 35 points si la partie haute fait 63 ou plus (l'équivalent de trois dés de chaque valeur)."
+   ]
+  },
+  {
+   "titre": "Partie basse",
+   "liste": [
+    "Brelan (3 dés identiques) : le total des 5 dés.",
+    "Carré (4 dés identiques) : le total des 5 dés.",
+    "Full (3 identiques + 2 identiques) : 25 points.",
+    "Petite suite (4 dés qui se suivent) : 30 points.",
+    "Grande suite (5 dés qui se suivent) : 40 points.",
+    "Yams (5 dés identiques) : 50 points.",
+    "Chance : le total des 5 dés, sans condition."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Quand toutes les grilles sont remplies, on additionne partie haute, bonus et partie basse. Le plus haut total gagne."
+   ],
+   "apres": [
+    "Beaucoup de familles ont leurs variantes (ordre imposé, bonus de Yams supplémentaire, valeurs différentes) : mettez-vous d'accord avant de commencer."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Chaque joueur a sa feuille. Pour la partie haute, tape le nombre de dés de la valeur : Clutch multiplie et ajoute le bonus de 35 dès 63 points. Pour le brelan, le carré et la chance, tape le total des dés ; pour les autres cases, coche-les (ou barre-les pour 0).",
+    "Clutch annonce la fin quand toutes les cases de tout le monde sont remplies."
+   ]
+  }
+ ]
+}

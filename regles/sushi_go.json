@@ -1,0 +1,53 @@
+{
+ "id": "sushi_go",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Cocktail Games",
+ "infos": {
+  "joueurs": "2 à 5",
+  "age": "8 ans et +"
+ },
+ "intro": "Un jeu de draft rapide : à chaque tour, on garde une carte et on passe le reste de sa main au voisin. On essaie de faire les meilleures combinaisons de sushis en 3 manches.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "On mélange les 108 cartes et on en distribue 10 chacun à 2 joueurs, 9 à 3 joueurs, 8 à 4 joueurs, 7 à 5 joueurs.",
+    "Le reste forme la pioche."
+   ]
+  },
+  {
+   "titre": "Une manche (3 en tout)",
+   "etapes": [
+    "Tout le monde choisit une carte de sa main et la pose face cachée.",
+    "On révèle en même temps.",
+    "Chacun passe le reste de sa main au voisin (à gauche aux manches 1 et 3, à droite à la manche 2), et on recommence jusqu'à ce que toutes les cartes soient jouées.",
+    "On compte les points, on défausse les cartes posées sauf les Desserts, qui restent jusqu'à la fin, puis on redistribue."
+   ]
+  },
+  {
+   "titre": "Points des cartes",
+   "liste": [
+    "Makis : le plus de symboles maki gagne 6 points, le deuxième 3 points. Égalités partagées (arrondi inférieur) ; à égalité pour la première place, pas de points pour la deuxième.",
+    "Tempura : 5 points par paire. Sashimi : 10 points par série de 3.",
+    "Raviolis : 1, 3, 6, 10, 15 points pour 1, 2, 3, 4, 5 cartes ou plus.",
+    "Sushis : calamar 3, saumon 2, omelette 1. Posé sur un Wasabi, le sushi vaut le triple.",
+    "Baguettes : te permettent plus tard de prendre 2 cartes en un tour (en disant « Sushi Go ! »). Elles ne valent rien."
+   ]
+  },
+  {
+   "titre": "Desserts et fin de partie",
+   "texte": [
+    "Après la 3e manche, celui qui a le plus de Desserts gagne 6 points, celui qui en a le moins perd 6 points (égalités partagées, arrondi inférieur). Si tout le monde en a autant, personne ne marque. À 2 joueurs, personne ne perd de points."
+   ],
+   "apres": [
+    "Le plus haut total gagne. En cas d'égalité, gagne celui qui a le plus de Desserts."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À chaque manche, tape les points de chacun. À la fin, entre le nombre de Desserts de chaque joueur : Clutch calcule les +6 et −6, sans pénalité à 2 joueurs, et départage une égalité avec les Desserts."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,67 @@
+{
+ "id": "faraway",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Catch Up Games",
+ "infos": {
+  "joueurs": "2 à 6",
+  "duree": "environ 25 min",
+  "age": "10 ans et +"
+ },
+ "intro": "On explore le continent d'Alula en posant 8 cartes Région en ligne, une par manche. Le piège : à la fin, on compte les points à l'envers, de la dernière carte posée à la première. Une quête ne voit que les cartes déjà retournées.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chacun reçoit 3 cartes Région, face cachée.",
+    "Au centre, on révèle autant de cartes Région que de joueurs, plus une.",
+    "Les cartes Sanctuaire forment une pioche face cachée à côté."
+   ]
+  },
+  {
+   "titre": "Une manche (8 en tout)",
+   "etapes": [
+    "Explorer : tout le monde choisit en même temps une carte de sa main, puis on révèle. Chacun pose sa carte à droite de celles déjà posées.",
+    "Trouver un Sanctuaire : si ta carte a un temps d'exploration (le grand nombre) plus élevé que celle posée à la manche d'avant, tu pioches des Sanctuaires : 1, plus 1 par Indice que tu possèdes (sur tes Régions et tes Sanctuaires).",
+    "Terminer : dans l'ordre du temps d'exploration, du plus petit au plus grand, chacun prend une Région au centre pour revenir à 3 cartes en main, et garde un seul des Sanctuaires piochés (les autres repartent sous la pioche).",
+    "La carte restée au centre est écartée, et on en révèle de nouvelles : autant que de joueurs, plus une."
+   ],
+   "apres": [
+    "À la 8e manche, on ne reprend pas de Région, mais on peut encore poser un Sanctuaire."
+   ]
+  },
+  {
+   "titre": "Ce qu'il y a sur les cartes",
+   "liste": [
+    "Les ressources : pierres, chimères et chardons. Une même ressource peut servir à plusieurs quêtes.",
+    "La couleur de la Région, et parfois un Indice ou une exploration de nuit, qui comptent pour certaines quêtes.",
+    "En bas, la quête de l'habitant : les points qu'elle rapporte, et à quelles conditions.",
+    "Les Sanctuaires restent visibles tout le temps. Certains ont une couleur et comptent comme une Région de cette couleur."
+   ]
+  },
+  {
+   "titre": "Décompte",
+   "etapes": [
+    "Retourne toutes tes Régions face cachée. Tes Sanctuaires restent visibles.",
+    "Retourne-les une par une, en commençant par la dernière posée (à droite) jusqu'à la première (à gauche).",
+    "Pour chaque carte, compte sa quête avec seulement ce qui est visible : les Régions déjà retournées (elle comprise) et tes Sanctuaires.",
+    "À la fin, ajoute les points des Sanctuaires."
+   ],
+   "apres": [
+    "Le plus de points gagne. En cas d'égalité, gagne celui qui possède la carte au plus petit temps d'exploration."
+   ]
+  },
+  {
+   "titre": "Variante avancée",
+   "texte": [
+    "Chacun reçoit 5 Régions au départ et en garde 3. Les 2 écartées sont remélangées dans la pioche avant de révéler le centre."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape les points de chaque carte en suivant l'écran : il commence par la carte 8 (la dernière posée) et remonte jusqu'à la carte 1, comme le décompte. Puis entre le total des Sanctuaires.",
+    "La ligne Départage sert seulement en cas d'égalité : note le plus petit temps d'exploration parmi tes cartes. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

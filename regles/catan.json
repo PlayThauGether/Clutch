@@ -1,0 +1,79 @@
+{
+ "id": "catan",
+ "maj": "2026-12-14",
+ "source": "Kosmos, jeu de base",
+ "infos": {
+  "joueurs": "3 à 4",
+  "duree": "environ 1 h 15",
+  "age": "10 ans et +"
+ },
+ "intro": "Chacun s'installe sur l'île de Catan. Les terrains produisent des ressources selon les dés, et on les dépense pour construire routes, colonies et villes. Le premier à atteindre 10 points de victoire pendant son tour gagne.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Première partie : on suit le plan du livret. Ensuite, on peut construire l'île au hasard.",
+    "Chaque joueur pose 2 colonies et 2 routes. La seconde colonie rapporte tout de suite une ressource par terrain qui la touche.",
+    "À 3 joueurs, on retire les pièces d'une couleur.",
+    "Chacun commence donc avec 2 points de victoire."
+   ]
+  },
+  {
+   "titre": "Un tour de jeu",
+   "etapes": [
+    "Production : le joueur lance les 2 dés. Chaque terrain qui porte ce numéro produit sa ressource : 1 carte par colonie qui le touche et 2 par ville, pour tous les joueurs.",
+    "Commerce : le joueur actif peut échanger avec les autres, qui ne commercent qu'avec lui, ou avec la banque : 4 cartes identiques contre 1, 3 contre 1 avec un port générique, 2 contre 1 avec un port spécialisé dans cette ressource.",
+    "Construction : il construit ce qu'il veut et peut payer.",
+    "Puis les dés passent au joueur de gauche."
+   ]
+  },
+  {
+   "titre": "Ce que coûtent les constructions",
+   "liste": [
+    "Route : 1 argile + 1 bois.",
+    "Colonie : 1 argile + 1 bois + 1 laine + 1 blé.",
+    "Ville, qui remplace une de tes colonies : 3 minerais + 2 blés.",
+    "Carte Développement : 1 minerai + 1 laine + 1 blé."
+   ],
+   "apres": [
+    "Une route doit toucher une de tes routes, colonies ou villes. Deux colonies ou villes ne peuvent jamais être sur des intersections voisines, quel que soit leur propriétaire. Chacun a au maximum 5 colonies, 4 villes et 15 routes."
+   ]
+  },
+  {
+   "titre": "Le 7 et le voleur",
+   "texte": [
+    "Sur un 7, aucun terrain ne produit. Chaque joueur qui a plus de 7 cartes en main en défausse la moitié, arrondie en sa faveur. Le joueur actif déplace ensuite le voleur sur un autre terrain et prend une carte au hasard à un joueur qui y a une colonie ou une ville. Tant que le voleur reste dessus, ce terrain ne produit plus."
+   ]
+  },
+  {
+   "titre": "Les cartes Développement",
+   "liste": [
+    "Chevalier : on déplace le voleur, comme sur un 7, et la carte reste posée devant soi.",
+    "Progrès : un effet unique, puis la carte est défaussée.",
+    "Point de victoire : 1 point, gardée secrète jusqu'à la victoire.",
+    "On peut jouer une carte à tout moment de son tour, même avant de lancer les dés, mais une seule par tour, et jamais celle qu'on vient d'acheter."
+   ]
+  },
+  {
+   "titre": "Les points de victoire",
+   "liste": [
+    "Colonie : 1 point. Ville : 2 points.",
+    "Route la plus longue : 2 points pour celui qui a au moins 5 routes à la suite, sans compter les embranchements. Une colonie adverse coupe la route. Elle change de main si quelqu'un fait plus long.",
+    "Armée la plus puissante : 2 points pour le premier à avoir joué 3 Chevaliers. Elle change de main si quelqu'un en joue plus.",
+    "Cartes Point de victoire : 1 point chacune."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Le joueur qui atteint 10 points ou plus pendant son propre tour gagne immédiatement, en révélant ses cartes Point de victoire si besoin."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, compte pour chaque joueur ses colonies, ses villes et ses cartes Point de victoire, et coche qui a la route la plus longue et l'armée la plus puissante. Si plusieurs joueurs ont 10 points, Clutch demande lequel les a atteints pendant son tour. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

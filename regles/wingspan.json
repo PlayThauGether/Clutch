@@ -1,0 +1,60 @@
+{
+ "id": "wingspan",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Stonemaier / Matagot",
+ "infos": {
+  "joueurs": "1 à 5",
+  "age": "10 ans et +"
+ },
+ "intro": "Des passionnés d'oiseaux attirent les plus beaux spécimens dans leur réserve. Chaque oiseau posé renforce une action, et les combinaisons de pouvoirs font tout l'intérêt du jeu. La partie dure 4 manches.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chacun reçoit 5 cartes Oiseau, 2 cartes Bonus et 5 jetons Nourriture (un de chaque type).",
+    "On garde des oiseaux et on défausse autant de jetons Nourriture que d'oiseaux gardés, puis on garde 1 carte Bonus.",
+    "On révèle les 4 objectifs de fin de manche sur le plateau Objectifs."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Tu poses un cube Action et tu fais une de ces 4 actions :"
+   ],
+   "liste": [
+    "Jouer un oiseau : payer sa nourriture (et des œufs selon la colonne), puis le poser dans un habitat qui lui convient.",
+    "Gagner de la nourriture (forêt) : prendre des dés de la mangeoire, puis activer les pouvoirs bruns de la forêt de droite à gauche.",
+    "Pondre des œufs (prairie) : poser des œufs sur tes oiseaux, puis activer les pouvoirs de la prairie.",
+    "Piocher des cartes Oiseau (zone humide), puis activer les pouvoirs de la zone humide."
+   ],
+   "apres": [
+    "Plus un habitat a d'oiseaux, plus son action est forte."
+   ]
+  },
+  {
+   "titre": "Les manches",
+   "texte": [
+    "Chaque manche, on a un cube de moins (8, puis 7, 6, 5 actions). À la fin de la manche, on compare les joueurs sur l'objectif de la manche et on marque les points correspondants."
+   ]
+  },
+  {
+   "titre": "Décompte final",
+   "liste": [
+    "Les points inscrits sur chaque carte Oiseau.",
+    "Les points des cartes Bonus remplies.",
+    "Les points des objectifs de fin de manche.",
+    "1 point par œuf sur tes oiseaux, par jeton Nourriture stocké sur une carte Oiseau et par carte glissée sous un oiseau."
+   ],
+   "apres": [
+    "Le plus de points gagne. En cas d'égalité, gagne celui qui a le plus de jetons Nourriture inutilisés. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, tape pour chacun ses points d'oiseaux, de cartes Bonus et d'objectifs, puis ses œufs, sa nourriture stockée et ses cartes glissées.",
+    "La ligne Départage sert seulement en cas d'égalité : note les jetons Nourriture restés dans ta réserve. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

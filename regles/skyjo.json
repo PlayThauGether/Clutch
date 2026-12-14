@@ -1,0 +1,61 @@
+{
+ "id": "skyjo",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Magilano",
+ "infos": {
+  "joueurs": "2 à 8",
+  "age": "8 ans et +"
+ },
+ "intro": "Chacun a une grille de 12 cartes cachées et essaie d'avoir le moins de points possible. On échange et on retourne des cartes, on fait disparaître des colonnes de trois cartes identiques, et on se méfie de celui qui termine la manche.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "150 cartes, de −2 à 12.",
+    "Chacun reçoit 12 cartes face cachée et les pose en 4 colonnes de 3. Puis chacun retourne 2 cartes de son choix.",
+    "Une carte de la pioche commence la défausse.",
+    "Celui dont les 2 cartes visibles font le plus grand total commence."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Deux possibilités :"
+   ],
+   "liste": [
+    "Prendre la carte du dessus de la défausse et l'échanger avec une de tes 12 cartes (cachée ou visible). La carte remplacée va face visible sur la défausse.",
+    "Piocher la carte du dessus de la pioche et la regarder. Soit tu l'échanges avec une de tes cartes, soit tu la défausses et tu retournes une de tes cartes cachées."
+   ]
+  },
+  {
+   "titre": "Trois cartes identiques",
+   "texte": [
+    "Si une colonne contient 3 cartes identiques, elles sont retirées et posées sur la défausse. Si c'est un échange qui crée la colonne, la carte échangée va d'abord sur la défausse, puis les trois cartes. La règle vaut aussi au moment du décompte."
+   ]
+  },
+  {
+   "titre": "Fin de manche",
+   "etapes": [
+    "Le premier joueur qui a retourné toutes ses cartes déclenche la fin de manche.",
+    "Les autres jouent encore un tour chacun.",
+    "Tout le monde retourne ses cartes cachées et additionne ses points."
+   ],
+   "apres": [
+    "Attention : si celui qui a terminé la manche n'a pas strictement le plus petit total de la manche, ses points sont doublés. Seuls les points positifs sont doublés, jamais un total négatif ou nul."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Les points de chaque manche s'ajoutent au total (un total négatif fait baisser le score). La partie s'arrête dès qu'un joueur atteint 100 points ou plus, et le plus petit total gagne."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À chaque manche, choisis d'abord qui a terminé la manche, puis tape le total de cartes de chacun, tel qu'il est (sans le doubler, et en négatif si besoin avec le bouton ±).",
+    "Clutch double tout seul les points de celui qui a terminé s'il n'a pas strictement le plus petit total, et ne double jamais un score négatif ou nul. Il prévient quand un joueur atteint 100 points, et le plus petit total gagne."
+   ]
+  }
+ ]
+}

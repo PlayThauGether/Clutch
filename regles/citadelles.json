@@ -1,0 +1,93 @@
+{
+ "id": "citadelles",
+ "maj": "2026-12-14",
+ "source": "Bruno Faidutti, édition classique et 4e édition (2016)",
+ "infos": {
+  "joueurs": "2 à 7 (classique) · 2 à 8 (4e édition)",
+  "duree": "environ 1 h"
+ },
+ "intro": "Chacun bâtit sa cité médiévale. À chaque manche, on choisit en secret un personnage aux pouvoirs différents, et on essaie de deviner qui a pris quoi. La partie s'arrête quand une cité est complète, et la plus belle cité gagne. Clutch gère les deux éditions : tu choisis la tienne au début du décompte.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chacun reçoit 4 cartes Quartier et 2 pièces d'or.",
+    "Un joueur tiré au sort prend la Couronne : il choisira son personnage en premier.",
+    "Les quartiers ont 5 couleurs : jaune (noblesse), bleu (religion), vert (commerce), rouge (soldatesque) et violet (prestige, avec un effet particulier). Le prix est indiqué sur chaque carte."
+   ]
+  },
+  {
+   "titre": "Le choix des personnages (édition classique)",
+   "texte": [
+    "On mélange les 8 personnages et on en écarte une partie : à 4 joueurs, 2 face visible et 1 face cachée ; à 5 joueurs, 1 face visible et 1 face cachée ; à 6 et 7 joueurs, seulement 1 face cachée. Le Roi n'est jamais écarté face visible. Le porteur de la Couronne choisit un personnage en secret, puis passe le paquet à gauche, et ainsi de suite."
+   ],
+   "liste": [
+    "À 7 joueurs, le dernier reçoit aussi la carte écartée face cachée et choisit entre les deux.",
+    "À 2 et 3 joueurs, chacun a 2 personnages et joue deux fois par manche (distribution détaillée dans la règle officielle). À 3 joueurs, on joue sans l'Assassin, et jusqu'à 10 quartiers au lieu de 8."
+   ]
+  },
+  {
+   "titre": "Le tour de chaque personnage",
+   "texte": [
+    "Le porteur de la Couronne appelle les personnages dans l'ordre, de 1 à 8. Celui qui l'a se révèle et joue son tour :"
+   ],
+   "etapes": [
+    "Il prend 2 pièces d'or, ou il pioche 2 quartiers, en garde 1 et remet l'autre sous la pioche.",
+    "Il peut construire un quartier de sa main en payant son prix. On ne peut jamais avoir deux quartiers du même nom dans sa cité.",
+    "Il utilise le pouvoir de son personnage au moment de son choix pendant son tour."
+   ]
+  },
+  {
+   "titre": "Les 8 personnages (édition classique)",
+   "liste": [
+    "1. Assassin : il désigne un personnage, qui ne jouera pas cette manche.",
+    "2. Voleur : il désigne un personnage (ni l'Assassin, ni la victime de l'Assassin). Quand ce personnage joue, le Voleur lui prend tout son or.",
+    "3. Magicien : il échange toute sa main avec un autre joueur, ou défausse les cartes de son choix pour en piocher autant.",
+    "4. Roi : 1 or par quartier jaune. Il prend la Couronne et choisira en premier à la manche suivante.",
+    "5. Évêque : 1 or par quartier bleu. Le Condottiere ne peut pas détruire ses quartiers.",
+    "6. Marchand : 1 or de plus, et 1 or par quartier vert.",
+    "7. Architecte : il pioche 2 quartiers de plus et peut construire jusqu'à 3 quartiers ce tour-ci.",
+    "8. Condottiere : 1 or par quartier rouge. Il peut détruire un quartier dans n'importe quelle cité en payant son prix moins 1 (gratuit pour un quartier à 1), sauf dans une cité déjà complète."
+   ]
+  },
+  {
+   "titre": "Fin de partie et décompte",
+   "texte": [
+    "Dès qu'un joueur construit son 8e quartier (10e à 3 joueurs), on termine la manche en cours, puis on compte :"
+   ],
+   "liste": [
+    "la somme des prix de tous ses quartiers ;",
+    "+3 points si sa cité a des quartiers des 5 couleurs ;",
+    "+4 points pour le premier joueur à avoir complété sa cité ;",
+    "+2 points pour chaque autre joueur qui l'a complétée aussi."
+   ],
+   "apres": [
+    "Le plus haut total gagne. La règle de l'édition classique ne prévoit pas de départage. Pour une partie plus courte, on peut s'arrêter à 7 ou 6 quartiers."
+   ]
+  },
+  {
+   "titre": "4e édition : ce qui change",
+   "texte": [
+    "Le déroulement est le même (choix secret d'un personnage, puis tours dans l'ordre des rangs). Les différences principales :"
+   ],
+   "liste": [
+    "Jusqu'à 8 joueurs, avec 9 rangs de personnages. Pour chaque rang, plusieurs personnages existent (par exemple Assassin, Sorcière ou Échevin au rang 1) : on en choisit un par rang avant la partie.",
+    "De 4 à 7 joueurs, on utilise 8 personnages (le rang 9 est en option). À 8 joueurs, les 9 sont obligatoires.",
+    "La cité est complète à 7 quartiers (8 à 2 et 3 joueurs). Dès qu'un joueur l'atteint, on termine la manche.",
+    "À 2 et 3 joueurs, chacun prend 2 personnages par manche et joue 2 tours.",
+    "Certains quartiers violets rapportent des points supplémentaires en fin de partie : on les ajoute au coût des quartiers."
+   ],
+   "apres": [
+    "Décompte identique : coût des quartiers, +3 pour les 5 types, +4 au premier à compléter sa cité, +2 aux autres cités complètes. En cas d'égalité, gagne celui qui a révélé le personnage de rang le plus élevé au dernier tour (un personnage assassiné ne compte pas comme révélé)."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "En haut de l'écran, choisis l'édition : Classique ou 4e édition. Clutch t'indique alors à combien de quartiers la cité est complète selon le nombre de joueurs. À 8 joueurs, seule la 4e édition est possible.",
+    "Tape la somme des prix des quartiers de chaque joueur, en y ajoutant les points bonus de certains quartiers violets, puis coche les bonus : 5 couleurs, premier à compléter sa cité, cité complète aussi.",
+    "En 4e édition, une ligne Départage apparaît : note le rang du personnage révélé par chacun au dernier tour (0 s'il a été assassiné). Elle ne sert qu'en cas d'égalité. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

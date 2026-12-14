@@ -1,0 +1,69 @@
+{
+ "id": "kingdomino",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Blue Orange",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "15 à 20 min"
+ },
+ "intro": "Chacun construit un royaume de 5 cases sur 5 avec des dominos de paysages. Plus un domaine est grand et plus il a de couronnes, plus il rapporte. Le domino qu'on choisit décide aussi de l'ordre de jeu au tour suivant.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chacun pose sa tuile de départ avec son château dessus.",
+    "À 4 joueurs, chacun a 1 roi et on joue avec tous les dominos. À 3 joueurs, 1 roi chacun et on retire 12 dominos au hasard. À 2 joueurs, 2 rois chacun et on retire 24 dominos.",
+    "On tire un domino par roi, on les range du plus petit numéro au plus grand, puis on les retourne côté paysage. Les rois sont mélangés et posés un par un sur ces dominos."
+   ]
+  },
+  {
+   "titre": "Un tour",
+   "texte": [
+    "On prépare la ligne suivante de dominos de la même façon. Puis, en commençant par le roi posé sur le premier domino (le plus petit numéro), chacun :"
+   ],
+   "etapes": [
+    "Ajoute à son royaume le domino où se trouve son roi.",
+    "Pose son roi sur un domino libre de la nouvelle ligne."
+   ],
+   "apres": [
+    "À 2 joueurs, chacun le fait deux fois, une par roi. Il y a 12 tours à 3 ou 4 joueurs, et 6 tours à 2 joueurs. Au dernier tour, on place seulement son domino."
+   ]
+  },
+  {
+   "titre": "Règles de pose",
+   "liste": [
+    "Un domino doit toucher la tuile de départ (qui va avec tout), ou toucher par un côté au moins une case du même paysage.",
+    "Le royaume doit tenir dans une grille de 5 cases sur 5.",
+    "Un domino impossible à placer est défaussé et ne rapporte rien."
+   ]
+  },
+  {
+   "titre": "Décompte",
+   "texte": [
+    "Un domaine, c'est un groupe de cases du même paysage qui se touchent par un côté. Chaque domaine rapporte son nombre de cases multiplié par son nombre de couronnes. Un domaine sans couronne ne rapporte rien."
+   ],
+   "apres": [
+    "En cas d'égalité, gagne celui qui a le plus grand domaine (avec ou sans couronne), puis celui qui a le plus de couronnes. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Règles optionnelles",
+   "liste": [
+    "Empire du milieu : +10 points si ton château est au centre de ton royaume.",
+    "Harmonie : +5 points si ton royaume est complet, sans aucun domino défaussé.",
+    "Dynastie : on joue 3 manches d'affilée, et le meilleur total cumulé gagne.",
+    "Le Grand Duel : à 2 joueurs, on utilise tous les dominos pour faire un royaume de 7 cases sur 7."
+   ],
+   "apres": [
+    "Ces règles se combinent comme vous voulez."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "En haut, coche Empire du milieu et Harmonie si vous jouez avec. Un bouton apparaît alors pour chaque joueur pour noter le bonus.",
+    "Pour chaque joueur, tape ses domaines un par un : nombre de cases × nombre de couronnes. « + Ajouter un domaine » ajoute une ligne. En cas d'égalité, Clutch départage avec le plus grand domaine saisi puis les couronnes : pense à taper aussi ton plus grand domaine s'il n'a pas de couronne (avec 0 couronne). Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

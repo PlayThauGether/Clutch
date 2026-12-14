@@ -1,0 +1,58 @@
+{
+ "id": "small_world",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Days of Wonder",
+ "infos": {
+  "joueurs": "2 à 5",
+  "duree": "environ 1 h",
+  "age": "8 ans et +"
+ },
+ "intro": "Un monde bien trop petit pour tous ses peuples. Chacun prend un peuple fantastique associé à un pouvoir spécial, conquiert des régions, puis le met en déclin pour en prendre un nouveau. Les jetons de victoire restent cachés jusqu'à la fin.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Utilisez la face du plateau qui correspond au nombre de joueurs, et posez le compte-tours sur la première case.",
+    "Chacun commence avec 5 jetons de victoire de valeur 1, gardés secrets.",
+    "On aligne une colonne de 6 combinaisons Peuple + Pouvoir spécial à côté du plateau.",
+    "La partie dure 10 tours à 2 ou 3 joueurs, 9 tours à 4 joueurs et 8 tours à 5 joueurs."
+   ]
+  },
+  {
+   "titre": "Choisir un peuple",
+   "texte": [
+    "Au premier tour, et chaque fois qu'on n'a plus de peuple actif, on choisit une combinaison dans la colonne. La première est gratuite. Pour en prendre une plus bas, on pose 1 jeton de victoire sur chacune des combinaisons sautées. Si la combinaison choisie porte des jetons, on les récupère."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "etapes": [
+    "Conquérir : il faut 2 pions de peuple pour une région, plus 1 par pion ennemi, montagne, campement, forteresse ou autre défense présente. On peut enchaîner les conquêtes. Pour la dernière, si on n'a plus assez de pions, on lance le dé de renfort.",
+    "Redéployer : à la fin des conquêtes, on répartit ses pions entre ses régions.",
+    "Ou passer en déclin : au lieu de conquérir, on retourne son peuple face déclin. Il reste sur le plateau et rapporte encore des points, et on choisira un nouveau peuple au tour suivant.",
+    "Marquer : 1 jeton de victoire par région occupée (peuple actif et peuple en déclin), plus les bonus du peuple et du pouvoir."
+   ]
+  },
+  {
+   "titre": "Points à retenir",
+   "liste": [
+    "Les pions qui perdent une région reviennent à leur propriétaire : il en défausse un et redéploie les autres à la fin du tour.",
+    "On ne peut avoir qu'un seul peuple en déclin à la fois : le précédent quitte le plateau.",
+    "Les jetons de victoire servent aussi de monnaie pour choisir un peuple plus bas dans la colonne."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Quand le compte-tours atteint la dernière case, c'est le dernier tour. Ensuite, chacun révèle ses jetons de victoire, et le plus riche gagne."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Clutch suit le nombre de tours selon le nombre de joueurs et compte déjà les 5 jetons de départ de chacun.",
+    "À la fin de chaque tour, chaque joueur tape à son tour, en secret, ce qu'il a gagné : les jetons reçus, moins ceux payés pour sauter des combinaisons. Le bouton − permet un total négatif. Les scores restent cachés jusqu'aux résultats."
+   ]
+  }
+ ]
+}

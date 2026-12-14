@@ -1,0 +1,69 @@
+{
+ "id": "batisseurs",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Bombyx",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "environ 30 min",
+  "age": "10 ans et +"
+ },
+ "intro": "Chacun recrute des ouvriers et les envoie sur des chantiers pour construire des bâtiments qui rapportent des points et des Sesterces. Esclaves, outils, emprunts et universités aident à aller plus vite, mais se paient à un moment ou à un autre.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "On mélange séparément les Bâtiments (face chantier visible) et les Ouvriers, et on en étale 5 de chaque en deux lignes.",
+    "Chacun reçoit un Apprenti au hasard et 10 Sesterces (pièce argent = 1, pièce or = 5).",
+    "Au-dessus des Bâtiments, la ligne des Investissements : les Esclaves, les Outils, les Emprunts et les Universités.",
+    "On tire au sort le premier joueur."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Tu as 3 actions gratuites. Chaque action en plus coûte 5 Sesterces. Les actions possibles :"
+   ],
+   "liste": [
+    "Ouvrir un chantier : prendre un Bâtiment de la ligne (on le remplace tout de suite).",
+    "Recruter un Ouvrier : prendre un Ouvrier de la ligne (on le remplace aussi).",
+    "Envoyer un Ouvrier travailler : payer son salaire en Sesterces. Sur un même chantier, le 1er envoi du tour coûte 1 action, le 2e coûte 2 actions, le 3e 3 actions… Sur des chantiers différents, c'est 1 action à chaque fois.",
+    "Prendre des Sesterces : 1 action pour 1, 2 actions pour 3, 3 actions pour 6.",
+    "Faire un investissement : 1 action, une seule fois par tour."
+   ],
+   "apres": [
+    "Un Bâtiment est terminé dès que ses ouvriers couvrent toutes ses ressources. Ça ne coûte pas d'action : tu gagnes ses Sesterces et ses points, et les ouvriers redeviennent libres."
+   ]
+  },
+  {
+   "titre": "Les investissements",
+   "liste": [
+    "Esclave (7 Sesterces) : il travaille sans salaire, mais ne peut pas avoir d'outil ni d'université. Il fait perdre 1 point à la fin s'il n'est pas affranchi. L'affranchir coûte 1 action en cours de partie, ou 5 Sesterces au décompte : il devient un ouvrier normal, payé à chaque envoi.",
+    "Outil (2 Sesterces) : un ouvrier (pas un esclave) le porte et produit une ressource de plus. Un seul outil par ouvrier.",
+    "Emprunt (gratuit) : tu reçois 10 Sesterces. Il faut rendre 15 Sesterces avant la fin, sans action, sinon il fait perdre 2 points.",
+    "Université (7 Sesterces) : un ouvrier (jamais un esclave) devient plus fort pour toujours, sans coûter plus cher. Une seule par ouvrier.",
+    "Machines : ce sont des Bâtiments. Une fois terminées, elles rapportent leurs points et travaillent ensuite comme des ouvriers sans salaire."
+   ]
+  },
+  {
+   "titre": "Fin de partie et décompte",
+   "texte": [
+    "Dès qu'un joueur a 17 points ou plus avec ses Bâtiments et Machines à la fin de son tour, on finit le tour pour que tout le monde ait joué autant de fois. Puis :"
+   ],
+   "etapes": [
+    "Chacun peut affranchir ses esclaves (5 Sesterces chacun) et rembourser ses emprunts (15 Sesterces chacun).",
+    "Chaque esclave encore là fait perdre 1 point, chaque emprunt non remboursé fait perdre 2 points.",
+    "On additionne les points des Bâtiments et Machines terminés, plus 0,1 point par Sesterce restant."
+   ],
+   "apres": [
+    "Le plus haut total gagne. En cas d'égalité, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, tape pour chaque joueur : les points de ses Bâtiments et Machines, ses Sesterces, ses emprunts pas encore remboursés et ses esclaves pas encore affranchis.",
+    "Clutch fait le reste tout seul : il affranchit les esclaves puis rembourse les emprunts tant qu'il reste assez de Sesterces (ça rapporte toujours un demi-point), compte 0,1 point par Sesterce restant et retire les pénalités. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

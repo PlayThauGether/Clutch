@@ -1,0 +1,78 @@
+{
+ "id": "dewan",
+ "maj": "2026-12-14",
+ "source": "Space Cowboys",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "environ 40 min",
+  "age": "10 ans et +"
+ },
+ "intro": "Chaque tribu explore un territoire et y installe ses camps pour remplir les conditions de ses tuiles Histoire. En chemin, on cueille des baies et on entretient le feu. Le premier à poser son dernier camp déclenche la fin de la partie.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chacun reçoit une tuile de départ au hasard. On ajoute autant de tuiles neutres que de joueurs, selon le schéma de la tuile Scénario.",
+    "On pose 2 jetons Baie sur chaque symbole Baie du territoire.",
+    "Chacun place 8 camps sur son plateau Tribu et le 9e au centre de sa tuile de départ.",
+    "On aligne 5 tuiles Histoire face visible. Dans l'ordre du tour, chacun en prend une (ou celle du dessus de la pile), en bas à gauche de son plateau.",
+    "Chacun reçoit 2 cartes Terrain, et on aligne 6 cartes Terrain face visible."
+   ]
+  },
+  {
+   "titre": "Un tour : deux choix",
+   "liste": [
+    "Prendre 2 cartes Terrain côte à côte dans la rangée, jamais dans la pile. Il n'y a pas de limite de cartes en main.",
+    "Ou placer un camp, comme expliqué ci-dessous."
+   ]
+  },
+  {
+   "titre": "Placer un camp",
+   "texte": [
+    "On part d'un de ses camps et on choisit une case d'arrivée libre, qui n'est pas de l'eau. On défausse une carte Terrain par case traversée, départ et arrivée compris, du même type que chaque case :"
+   ],
+   "liste": [
+    "En partant de son camp de départ, la première carte peut être de n'importe quel type.",
+    "Une carte à deux types compte pour celui de son choix.",
+    "Une zone d'eau se traverse en entier avec une seule carte Eau.",
+    "On peut passer par les camps adverses, mais la carte est alors donnée à leur propriétaire au lieu d'être défaussée."
+   ],
+   "apres": [
+    "On pose ensuite le camp le plus à gauche de son plateau sur l'arrivée. S'il y a une baie dans cette zone, on en prend une. L'emplacement libéré sur le plateau donne parfois un effet : prendre une nouvelle tuile Histoire, glisser une carte Terrain sous le plateau (elle comptera comme un terrain occupé), ou, pour le dernier camp, déclencher la fin de partie et gagner 1 Feu de plus."
+   ]
+  },
+  {
+   "titre": "Les tuiles Histoire",
+   "texte": [
+    "À la fin de son tour, on vérifie ses tuiles Histoire. Chaque tuile dont les conditions sont remplies glisse vers le haut, et on pioche une carte Terrain par tuile validée."
+   ],
+   "liste": [
+    "Un symbole de terrain répété demande des camps dans autant de zones différentes de ce type.",
+    "Un symbole Eau répété demande des camps qui touchent autant de zones d'eau différentes.",
+    "Un symbole de ressource répété demande des camps qui touchent autant de ces symboles différents.",
+    "Le camp de départ ne compte pas. Un même camp ou une même carte glissée sous le plateau peut servir pour plusieurs tuiles."
+   ]
+  },
+  {
+   "titre": "Fin de partie et décompte",
+   "texte": [
+    "Quand un joueur pose son dernier camp, on termine le tour pour que tout le monde ait joué autant de fois. Les tuiles Histoire non validées sont défaussées. Puis on compte :"
+   ],
+   "liste": [
+    "les points des tuiles Histoire validées ;",
+    "1 point par symbole Feu (sur les tuiles validées et les cartes glissées sous le plateau), et 4 points de plus pour le joueur qui en a le plus, ou pour chaque joueur à égalité ;",
+    "4 points par groupe d'au moins 2 de ses camps reliés sur le territoire ;",
+    "2 points par baie cueillie et par symbole Baie visible sous son plateau."
+   ],
+   "apres": [
+    "Le plus haut total gagne. En cas d'égalité, celui qui a le plus de cartes Terrain en main l'emporte. Sinon, la victoire est partagée. Les scénarios supplémentaires ont leurs propres règles de décompte."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, tape pour chaque joueur les points de ses tuiles Histoire, son nombre de symboles Feu, de groupes de camps et de baies : Clutch ajoute le bonus Feu. En cas d'égalité, Clutch se sert du nombre de cartes Terrain en main. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

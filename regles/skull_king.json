@@ -1,0 +1,115 @@
+{
+ "id": "skull_king",
+ "maj": "2026-12-14",
+ "source": "Règles officielles Grandpa Beck's Games (jeu de base, et règle française de l'extension 2025)",
+ "infos": {
+  "joueurs": "2 à 8 (9 avec l'extension)"
+ },
+ "intro": "Un jeu de plis en 10 manches. À chaque manche, on parie sur le nombre exact de plis qu'on va remporter. Pari réussi : on marque gros. Pari raté : on perd des points.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Pour la règle de base, retirez les 4 cartes vierges, les 2 Butins, le Kraken et la Baleine blanche : ils servent aux règles avancées.",
+    "Manche 1 : 1 carte chacun. Manche 2 : 2 cartes. Et ainsi de suite jusqu'à 10 cartes à la manche 10. On remélange tout à chaque manche.",
+    "Sans l'extension, à 8 joueurs, il n'y a pas assez de cartes pour les dernières manches : on redonne le même nombre de cartes qu'à la manche précédente."
+   ]
+  },
+  {
+   "titre": "La mise",
+   "texte": [
+    "Après avoir regardé ses cartes, tout le monde frappe trois fois la table en criant « Yo-ho-ho ! », puis montre sa mise en même temps avec ses doigts (poing fermé pour zéro)."
+   ]
+  },
+  {
+   "titre": "Les plis",
+   "liste": [
+    "On joue dans le sens des aiguilles d'une montre. Il faut suivre la couleur demandée si on en a.",
+    "Les 4 couleurs vont de 1 à 14. Le noir (Drapeau pirate) est l'atout : il bat les autres couleurs.",
+    "Fuite : perd toujours.",
+    "Pirate : bat toutes les cartes numérotées. Entre Pirates, le premier joué gagne.",
+    "Skull King : bat les cartes numérotées et les Pirates.",
+    "Sirène : bat les cartes numérotées et le Skull King, mais perd contre les Pirates. Si un Pirate, le Skull King et une Sirène sont dans le même pli, c'est la Sirène qui gagne.",
+    "Tigresse : à jouer au choix comme Pirate ou comme Fuite."
+   ],
+   "apres": [
+    "Si le pli commence par une Fuite, le joueur suivant choisit la couleur. S'il commence par un personnage (Pirate, Skull King, Sirène), il n'y a pas de couleur à suivre."
+   ]
+  },
+  {
+   "titre": "Compter les points",
+   "liste": [
+    "Mise de 1 ou plus réussie : 20 points par pli remporté.",
+    "Mise ratée : −10 points par pli d'écart, et aucun point de plis.",
+    "Mise à zéro réussie : 10 points par carte distribuée dans la manche.",
+    "Mise à zéro ratée : −10 points par carte distribuée."
+   ]
+  },
+  {
+   "titre": "Les bonus",
+   "texte": [
+    "Ils ne comptent que si la mise est réussie :"
+   ],
+   "liste": [
+    "+10 par 14 de couleur (vert, violet, jaune) dans tes plis, +20 pour le 14 noir.",
+    "+20 par Sirène capturée avec un Pirate.",
+    "+30 par Pirate capturé avec le Skull King.",
+    "+40 si une Sirène capture le Skull King."
+   ],
+   "apres": [
+    "Après la 10e manche, le meilleur score gagne et devient Capitaine des Sept Mers."
+   ]
+  },
+  {
+   "titre": "Règles avancées de la boîte de base",
+   "liste": [
+    "À 2 joueurs : on joue avec un troisième joueur fantôme, Barbe Grise, qui joue toujours en deuxième (on retourne la carte du dessus de sa main), sans miser ni marquer.",
+    "Butin : celui qui le joue s'allie au gagnant du pli. Si les deux réussissent leur mise, chacun gagne 20 points de bonus.",
+    "Kraken : le pli est détruit, personne ne le gagne. Le pli suivant est lancé par celui qui l'aurait gagné.",
+    "Baleine blanche : les cartes spéciales du pli ne comptent plus, seule la valeur des cartes numérotées compte (la plus haute gagne). Si le Kraken et la Baleine sont dans le même pli, c'est la deuxième jouée qui l'emporte.",
+    "Variante Rascal : une autre façon de compter, où le pari se gagne en entier, à moitié ou pas du tout selon l'écart."
+   ]
+  },
+  {
+   "titre": "Pouvoirs des pirates",
+   "texte": [
+    "Règle optionnelle : quand tu remportes un pli avec un Pirate, tu utilises son pouvoir tout de suite (seul celui de Harry peut servir après le dernier pli de la manche)."
+   ],
+   "liste": [
+    "Rosie la Douce : choisis qui commence le pli suivant (toi compris).",
+    "Will le Bandit : pioche 2 cartes, puis défausse-en 2.",
+    "Rascal le Flambeur : parie 0, 10 ou 20 points. Tu les gagnes si ta mise est juste, tu les perds sinon.",
+    "Juanita Jade : regarde en secret les cartes qui n'ont pas été distribuées.",
+    "Harry le Géant : change ta mise de 1 en plus ou en moins, ou garde-la."
+   ]
+  },
+  {
+   "titre": "L'extension (2025) : nouvelles cartes",
+   "texte": [
+    "On ajoute toujours les cartes de couleur supplémentaires, la nouvelle Pirate Mary Throne et le 15 joker. Les autres cartes de l'extension s'ajoutent au choix : Dernière salve, Supplice de la planche, Raie tachetée, Casier de Davy Jones et Second. Avec toutes les cartes de l'extension, on peut jouer les 10 manches jusqu'à 9 joueurs."
+   ],
+   "liste": [
+    "Un 7, un 8 et un 0/14 dans chaque couleur. Le 7 et le 8 se jouent comme des cartes normales : si ta mise est réussie, chaque 7 que tu as remporté te fait perdre 5 points et chaque 8 t'en fait gagner 5. Si plusieurs cartes de même valeur gagnent le pli, la première jouée l'emporte.",
+    "0/14 : en la posant, tu décides tout de suite si elle vaut 0 ou 14. Elle ne rapporte aucun bonus.",
+    "15 joker : un 15 jaune, violet ou vert. Si la couleur du pli n'est pas encore définie, tu choisis la couleur. Si une couleur autre que le noir est demandée, le 15 suit cette couleur. Si c'est le noir, tu n'as pas à choisir de couleur.",
+    "Mary Throne : une nouvelle Pirate, qui se joue comme un Pirate normal. Avec les pouvoirs des pirates : tu tires au hasard une carte de la main d'un autre joueur, sans la regarder, et ce joueur devra la jouer à la manche suivante, quelles que soient les cartes déjà jouées.",
+    "Second : bat toutes les cartes sauf le Skull King et les Sirènes. Il peut utiliser les pouvoirs des Pirates qu'il capture, mais ne gagne aucun bonus pour ces captures. Le Skull King ou une Sirène qui le capture gagne 30 points.",
+    "Supplice de la planche : ne gagne pas de pli. À la fin du pli, celui qui l'a posée retire un Pirate, s'il y en a un : ce Pirate ne peut plus gagner le pli ni rapporter de points.",
+    "Raie tachetée : c'est la carte la plus basse qui remporte le pli. En cas d'égalité, la première jouée l'emporte.",
+    "Casier de Davy Jones (seulement si vous jouez avec les Léviathans : Kraken, Baleine blanche, Raie tachetée) : ne gagne pas de pli. Il détruit tous les Léviathans du pli, puis la carte la plus forte remporte le pli. Il rapporte 20 points par Léviathan détruit, quel que soit l'ordre des cartes.",
+    "Dernière salve : ne gagne pas de pli et ne compte pas comme une Fuite. Quand tout le monde a joué, celui qui l'a posée doit jouer tout de suite une autre carte. Il a donc une carte de moins jusqu'à la fin de la manche et ne joue pas le dernier pli."
+   ],
+   "apres": [
+    "Si plusieurs Léviathans sont dans le même pli, c'est le dernier joué qui décide de l'effet. Au-delà de 9 joueurs, on joue les dernières manches avec le plus grand nombre de cartes possible pour que chacun en ait autant."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "En haut de l'écran, coche « Avec l'extension » si vous jouez avec les nouvelles cartes : à 8 joueurs, les manches 9 et 10 se jouent alors à 9 et 10 cartes. À 9 joueurs, l'extension est cochée d'office. Coche « Pouvoirs des pirates » pour faire apparaître le pari de Rascal (0, 10 ou 20).",
+    "À chaque manche, tape pour chacun sa mise (après un éventuel changement de Harry), ses plis remportés, et dans Bonus le total de ses bonus de la manche. Un bonus peut être négatif, par exemple −5 pour un 7 pris. Clutch ne compte les bonus que si la mise est réussie, et gagne ou retire le pari de Rascal selon la mise.",
+    "Clutch compte avec la règle classique, pas avec la variante Rascal. Un rappel de tous les bonus est affiché en haut de l'écran."
+   ]
+  }
+ ]
+}

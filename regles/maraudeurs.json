@@ -1,0 +1,85 @@
+{
+ "id": "maraudeurs",
+ "maj": "2026-12-14",
+ "source": "Règle officielle (Don't Panic Games / Grey Fox Games)",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "1 h à 2 h",
+  "age": "14 ans et +"
+ },
+ "intro": "Chaque joueur commande un drakkar viking et cherche la Gloire : recruter des Maraudeurs, commercer, combattre en mer, piller villages et forteresses, soumettre des territoires. Après 6 manches, la plus grande Gloire gagne.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chacun reçoit un plateau joueur, 1 jeton Faveur, son pion Drakkar et son marqueur de score sur le 0 de la piste de Gloire. À 2 joueurs, chacun a 2 pions Drakkar.",
+    "Nourriture de départ selon l'ordre de jeu : 4 pour le premier joueur, 5 pour le deuxième, 6 pour le troisième, 7 pour le quatrième.",
+    "Chacun prend 2 cartes Maraudeur de départ, lance les dés indiqués dessus, les pose sur son plateau, puis choisit pour chacun de le rallier, le spécialiser ou le promouvoir (comme pour l'action Recruter).",
+    "Les dés d'équipage communs (2 de chaque couleur) sont lancés et posés sur le lieu « Commercer avec les villages »."
+   ]
+  },
+  {
+   "titre": "Une manche (6 en tout)",
+   "etapes": [
+    "Le premier joueur pose son pion Drakkar sur un lieu d'action. Les Maraudeurs spécialisés dans cette action s'activent chez tout le monde.",
+    "Ensuite, chaque joueur peut activer ce lieu en payant son coût. Celui qui l'a choisi reçoit le gros bonus, les autres un bonus plus petit selon leur place autour de la table.",
+    "Un joueur qui ne peut pas ou ne veut pas payer se repose : il prend 2 Nourriture ou 1 dé d'équipage de la couleur de son choix.",
+    "Le joueur suivant choisit un autre lieu, et ainsi de suite. La manche s'arrête quand 4 lieux ont été activés (chaque lieu une seule fois par manche)."
+   ],
+   "apres": [
+    "À 2 joueurs, chacun pose 2 pions, en alternant. À 3 joueurs, chacun pose 1 pion, puis celui qui a le Bateau d'honneur choisit le 4e lieu."
+   ]
+  },
+  {
+   "titre": "Les lieux d'action",
+   "liste": [
+    "Recruter des Maraudeurs.",
+    "Commercer avec les villages.",
+    "Bataille en mer.",
+    "Piller des villages : on gagne des cartes Butin de village (Artéfacts, améliorations de bateau, fermes, murs, artisans…). Certains butins donnent un pion Ferme, Mur ou Bastion, souvent avec un jeton Terreur.",
+    "Piller des forteresses.",
+    "Soumettre des territoires."
+   ]
+  },
+  {
+   "titre": "Combat",
+   "texte": [
+    "Pour combattre, on défausse des dés d'équipage montrant un ou deux marteaux : chaque marteau donne un dé de combat. Chaque dé de combat donne 0 à 2 succès. On bat l'ennemi avec au moins autant de succès que sa Défense. Après chaque lancer, on peut dépenser 1 Faveur pour relancer les dés de combat de son choix, autant de fois qu'on veut."
+   ]
+  },
+  {
+   "titre": "Fin de manche",
+   "liste": [
+    "Chaque joueur gagne 1 Gloire par tuile Territoire devant lui.",
+    "On remplace les dés du lieu de commerce et on remplit les cartes du plateau.",
+    "Après la 6e manche, on passe au décompte final."
+   ]
+  },
+  {
+   "titre": "Décompte final",
+   "texte": [
+    "On reprend toutes les cartes de son plateau et de sa pile de Gloire, et on ajoute à sa Gloire :"
+   ],
+   "liste": [
+    "Terreur (malus) : 1 jeton = −1, 2 = −3, 3 = −6, 4 = −10, 5 = −15, 6 = −21, puis −6 par jeton en plus.",
+    "Artéfacts : la Gloire indiquée sur chaque carte.",
+    "Butins de forteresse : on les trie par série, chaque série rapporte selon sa taille.",
+    "Pions Ferme : 1 Gloire chacun de 1 à 3 pions, 2 chacun pour 4 ou 5, 3 chacun à partir de 6. Celui qui en a le plus gagne 3 de plus.",
+    "Pions Mur : 2 chacun de 1 à 3, 3 chacun pour 4 ou 5, 4 chacun à partir de 6. Le plus de Murs gagne 4 de plus.",
+    "Pions Bastion : 3 chacun de 1 à 3, 4 chacun pour 4 ou 5, 5 chacun à partir de 6. Le plus de Bastions gagne 5 de plus.",
+    "Prophéties : la Gloire indiquée sur chaque carte Prophétie."
+   ],
+   "apres": [
+    "Pour les bonus de majorité, tous les joueurs à égalité reçoivent le bonus complet. La plus grande Gloire gagne. En cas d'égalité, gagne celui qui a le plus de jetons Faveur, sinon la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape d'abord la Gloire de chacun sur la piste de score, puis les points de ses Artéfacts, de ses Butins de forteresse et de ses Prophéties.",
+    "Pour les pions Ferme, Mur et Bastion et pour la Terreur, tape seulement le nombre de pions : Clutch applique les barèmes et les bonus de majorité tout seul.",
+    "La ligne Départage sert seulement en cas d'égalité : note le nombre de jetons Faveur. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

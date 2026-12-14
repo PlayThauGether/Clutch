@@ -1,0 +1,61 @@
+{
+ "id": "uno",
+ "maj": "2026-12-14",
+ "source": "Règles officielles Mattel (paquet de 112 cartes)",
+ "infos": {
+  "joueurs": "2 à 10",
+  "age": "7 ans et +"
+ },
+ "intro": "Le grand classique : chacun essaie de se débarrasser de toutes ses cartes en posant une carte de la même couleur, du même chiffre ou du même symbole que celle de la défausse. Le gagnant de la manche marque les cartes restées chez les autres.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Le paquet actuel compte 112 cartes : 4 couleurs de cartes 0 à 9, des cartes +2, Inversion et Passe ton tour, 4 Jokers, 4 Jokers +4, 1 Joker Mélanger les mains et 3 cartes à personnaliser (les anciens paquets n'ont pas ces deux dernières).",
+    "Chacun reçoit 7 cartes. Le reste forme la pioche, et on retourne la première carte pour commencer la défausse.",
+    "Le joueur à gauche du donneur commence."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "liste": [
+    "Pose une carte de la même couleur, du même chiffre ou du même symbole que la carte de la défausse, ou un Joker.",
+    "Si tu ne peux pas (ou ne veux pas), pioche une carte. Tu peux la jouer tout de suite si elle convient, sinon ton tour s'arrête.",
+    "Quand il ne te reste qu'une carte, dis « UNO ! ». Si quelqu'un te prend avant, tu pioches 2 cartes."
+   ]
+  },
+  {
+   "titre": "Les cartes spéciales",
+   "liste": [
+    "+2 : le joueur suivant pioche 2 cartes et passe son tour.",
+    "Inversion : le sens du jeu change.",
+    "Passe ton tour : le joueur suivant ne joue pas.",
+    "Joker : tu choisis la couleur.",
+    "Joker +4 : tu choisis la couleur, et le joueur suivant pioche 4 cartes et passe son tour. On ne peut le jouer que si on n'a aucune carte de la couleur demandée. Le joueur visé peut contester : si le +4 était illégal, c'est celui qui l'a joué qui pioche 4 cartes ; sinon, le contestataire pioche 6 cartes.",
+    "Joker Mélanger les mains : on ramasse toutes les mains, on les mélange et on les redistribue ; il permet aussi de choisir la couleur.",
+    "Cartes à personnaliser : vous y écrivez votre propre règle avant la partie ; elles se jouent comme un Joker."
+   ]
+  },
+  {
+   "titre": "Points et fin de partie",
+   "texte": [
+    "Le premier qui n'a plus de cartes gagne la manche et marque les points des cartes restées dans la main des autres :"
+   ],
+   "liste": [
+    "cartes 0 à 9 : leur chiffre ;",
+    "+2, Inversion, Passe ton tour : 20 points ;",
+    "Joker et Joker +4 : 50 points ;",
+    "Joker Mélanger les mains et cartes à personnaliser : 40 points."
+   ],
+   "apres": [
+    "La partie s'arrête dès qu'un joueur atteint 500 points : il a gagné."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À chaque manche, indique qui n'a plus de cartes, puis tape pour chacun des autres les points des cartes qui lui restent en main (le barème est rappelé à l'écran). Clutch les donne au gagnant de la manche et annonce la fin à 500 points."
+   ]
+  }
+ ]
+}

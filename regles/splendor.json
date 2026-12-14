@@ -1,0 +1,58 @@
+{
+ "id": "splendor",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Space Cowboys",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "environ 30 min",
+  "age": "10 ans et +"
+ },
+ "intro": "Des marchands de pierres précieuses de la Renaissance. On prend des jetons pour acheter des cartes Développement, qui donnent des points de prestige et des réductions permanentes, et on attire la visite des nobles. Le premier à 15 points déclenche la fin.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "40 jetons : 7 de chaque pierre (émeraude, saphir, rubis, diamant, onyx) et 5 jokers Or.",
+    "Les cartes Développement en 3 paquets (niveaux 1, 2, 3), avec 4 cartes visibles de chaque niveau.",
+    "On révèle autant de nobles que de joueurs plus un.",
+    "À 2 joueurs, on retire 3 jetons de chaque pierre. À 3 joueurs, on en retire 2. L'Or ne change pas."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Tu fais une seule action :"
+   ],
+   "liste": [
+    "Prendre 3 jetons de pierres différentes.",
+    "Prendre 2 jetons de la même pierre, s'il en reste au moins 4 de cette couleur.",
+    "Réserver une carte (visible ou du dessus d'une pioche) et prendre 1 Or s'il en reste. On ne peut pas avoir plus de 3 cartes réservées.",
+    "Acheter une carte visible ou une de tes cartes réservées, en payant son coût."
+   ],
+   "apres": [
+    "À la fin de ton tour, tu ne peux pas garder plus de 10 jetons (Or compris) : rends le surplus."
+   ]
+  },
+  {
+   "titre": "Les bonus et les nobles",
+   "liste": [
+    "Chaque carte achetée donne un bonus permanent d'une pierre : il réduit d'autant le prix des cartes suivantes.",
+    "À la fin de ton tour, si tes bonus remplissent les conditions d'un noble, il te rend visite. Tu ne peux pas refuser, et c'est un seul noble par tour.",
+    "Chaque noble vaut 3 points de prestige."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "texte": [
+    "Dès qu'un joueur atteint 15 points de prestige, on termine le tour en cours pour que tout le monde ait joué autant de fois. Le plus de prestige gagne. En cas d'égalité, gagne celui qui a acheté le moins de cartes Développement."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, tape pour chacun les points de prestige de ses cartes, puis son nombre de nobles : Clutch compte 3 points par noble.",
+    "Note aussi le nombre de cartes Développement achetées : il sert seulement en cas d'égalité (le moins de cartes gagne). Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

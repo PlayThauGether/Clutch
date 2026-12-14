@@ -1,0 +1,81 @@
+{
+ "id": "agricola",
+ "maj": "2026-12-14",
+ "source": "Uwe Rosenberg, édition révisée (Lookout / Funforge)",
+ "infos": {
+  "joueurs": "1 à 4 (édition révisée)",
+  "duree": "environ 30 min par joueur",
+  "age": "12 ans et +"
+ },
+ "intro": "Chacun développe sa ferme au XVIIe siècle : labourer, semer, élever des animaux, agrandir sa maison et sa famille, sans oublier de nourrir tout le monde à chaque récolte. Après 14 tours, la ferme la plus complète et la mieux équilibrée gagne.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chaque joueur prend un plateau Ferme de 15 cases, avec une cabane en bois de 2 pièces et 2 membres de famille.",
+    "Le premier joueur commence avec 2 nourritures, les autres avec 3.",
+    "Partie complète : chacun reçoit 7 cartes Savoir-faire (métiers) et 7 cartes Aménagement mineur, gardées en main. Partie familiale, conseillée pour débuter : on joue sans ces cartes.",
+    "Les aménagements majeurs (foyers, fours, puits…) sont posés à la disposition de tous."
+   ]
+  },
+  {
+   "titre": "Le déroulement",
+   "texte": [
+    "La partie dure 14 tours, regroupés en 6 périodes. Une récolte a lieu à la fin de chaque période, après les tours 4, 7, 9, 11, 13 et 14."
+   ],
+   "etapes": [
+    "Au début du tour, on révèle une nouvelle carte Action, qui ajoute une action disponible pour le reste de la partie.",
+    "On remplit les cases qui accumulent des ressources (bois, argile, roseau, nourriture, animaux…).",
+    "En commençant par le premier joueur, chacun pose un membre de sa famille sur une case Action libre et fait l'action tout de suite, puis on continue jusqu'à ce que tous les membres soient posés. Une case occupée n'est plus disponible.",
+    "En fin de tour, tout le monde rentre à la maison."
+   ]
+  },
+  {
+   "titre": "Les actions principales",
+   "liste": [
+    "Labourer : un nouveau champ, à côté des autres.",
+    "Semer : 1 céréale posée sur un champ en donne 3, 1 légume en donne 2. On les récolte au fil des récoltes.",
+    "Clôtures et étables : un pâturage clôturé accueille 2 animaux par case, et une étable dans un pâturage double sa capacité. Une étable seule, sans clôture, garde 1 animal.",
+    "Agrandir la maison : on ajoute une pièce, en bois, en argile ou en pierre selon sa maison.",
+    "Rénover : bois vers argile, puis argile vers pierre.",
+    "Agrandir sa famille : il faut une pièce libre pour le nouveau membre. Plus tard dans la partie, une action permet de le faire même sans pièce libre.",
+    "Jouer un Savoir-faire ou un Aménagement, majeur ou mineur."
+   ]
+  },
+  {
+   "titre": "La récolte",
+   "etapes": [
+    "Champs : on prend 1 céréale ou 1 légume sur chaque champ semé.",
+    "Nourrir la famille : 2 nourritures par membre, et 1 seulement pour un enfant né pendant cette période. Pour chaque nourriture qui manque, on prend une carte Mendicité.",
+    "Reproduction : pour chaque type d'animal dont on a au moins 2, on gagne 1 petit, à condition d'avoir la place de le loger."
+   ],
+   "apres": [
+    "Céréales et légumes se mangent crus, pour 1 nourriture chacun. Pour cuire les animaux, ou pour mieux cuire céréales et légumes, il faut un foyer, une cuisinière ou un four. Sans place pour un animal, on doit le cuire ou le relâcher. On peut aussi garder un animal dans sa maison."
+   ]
+  },
+  {
+   "titre": "Décompte final",
+   "texte": [
+    "Après la récolte du 14e tour, chaque catégorie rapporte de −1 à 4 points :"
+   ],
+   "liste": [
+    "Champs : 0 ou 1 = −1, 2 = 1, 3 = 2, 4 = 3, 5 et plus = 4.",
+    "Pâturages : 0 = −1, 1 = 1, 2 = 2, 3 = 3, 4 et plus = 4.",
+    "Céréales (champs et réserve) : 0 = −1, 1 à 3 = 1, 4 ou 5 = 2, 6 ou 7 = 3, 8 et plus = 4.",
+    "Légumes : 0 = −1, 1 = 1, 2 = 2, 3 = 3, 4 et plus = 4.",
+    "Moutons : 0 = −1, 1 à 3 = 1, 4 ou 5 = 2, 6 ou 7 = 3, 8 et plus = 4.",
+    "Sangliers : 0 = −1, 1 ou 2 = 1, 3 ou 4 = 2, 5 ou 6 = 3, 7 et plus = 4.",
+    "Bovins : 0 = −1, 1 = 1, 2 ou 3 = 2, 4 ou 5 = 3, 6 et plus = 4."
+   ],
+   "apres": [
+    "On ajoute ensuite : −1 par case de la ferme inutilisée, +1 par étable clôturée, +1 par pièce en argile, +2 par pièce en pierre, +3 par membre de la famille, les points des cartes et les bonus, et −3 par carte Mendicité. Le plus haut total gagne."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape les quantités de chaque catégorie pour chaque joueur : Clutch applique le barème. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}

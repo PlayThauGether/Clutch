@@ -1,0 +1,68 @@
+{
+ "id": "iaww",
+ "maj": "2026-12-14",
+ "source": "Règle officielle La Boîte de Jeu",
+ "infos": {
+  "joueurs": "1 à 5",
+  "duree": "environ 45 min",
+  "age": "14 ans et +"
+ },
+ "intro": "Chacun développe son Empire en 4 tours. On choisit des cartes en draft, puis on décide lesquelles construire et lesquelles recycler pour leurs ressources. Tout le monde joue en même temps.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "liste": [
+    "Chacun prend une carte Empire, tous sur la même face (la face A est conseillée pour une première partie).",
+    "Les cartes Développement forment la pioche. Les cubes de ressources et les jetons Personnage (Généraux et Financiers) forment la réserve."
+   ]
+  },
+  {
+   "titre": "Un tour (4 en tout)",
+   "etapes": [
+    "Draft : chacun reçoit 7 cartes. On en garde une et on passe le reste au voisin, à gauche aux tours 1 et 3, à droite aux tours 2 et 4, jusqu'à avoir 7 cartes devant soi.",
+    "Planification : pour chaque carte, on choisit de la mettre en construction ou de la recycler. Recycler donne la ressource indiquée, à poser sur une carte en construction ou dans sa zone de transformation.",
+    "Production : en 5 étapes, dans l'ordre Matériaux, Énergie, Science, Or, Exploration. À chaque étape, on compte ce que produisent son Empire et ses cartes construites (pas celles en construction), on prend les cubes et on les place."
+   ],
+   "apres": [
+    "Une carte dont toutes les cases sont remplies est construite : on rend les cubes à la réserve, on prend son bonus éventuel, et elle rejoint l'Empire."
+   ]
+  },
+  {
+   "titre": "Suprématie, Krystallium et Personnages",
+   "liste": [
+    "À chaque étape de production, celui qui produit strictement le plus de cette ressource gagne un Personnage (pour la Science, il choisit Général ou Financier). En cas d'égalité, personne ne le gagne.",
+    "Chaque fois que 5 cubes sont dans la zone de transformation, on les échange contre 1 Krystallium, qui remplace n'importe quelle ressource. Il ne rapporte aucun point.",
+    "Les Généraux et Financiers servent à remplir certaines cases de construction, et rapportent des points à la fin."
+   ]
+  },
+  {
+   "titre": "Décompte",
+   "texte": [
+    "Après le 4e tour, on additionne :"
+   ],
+   "liste": [
+    "les points de victoire inscrits sur les cartes construites ;",
+    "les points combos, qui dépendent du nombre de cartes d'un type ;",
+    "les Généraux : 1 point chacun, plus les bonus de certaines cartes ;",
+    "les Financiers : 1 point chacun, plus les bonus de certaines cartes."
+   ],
+   "apres": [
+    "Le plus haut total gagne. En cas d'égalité, gagne celui qui a le plus de cartes dans son Empire, puis celui qui a le plus de Personnages. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "À 2 joueurs et en solo",
+   "liste": [
+    "À 2 joueurs : on distribue 10 cartes au lieu de 7. Le draft s'arrête quand il en reste 3 en main, qui sont défaussées sans rien rapporter. Chacun garde donc 7 cartes.",
+    "En solo : pas de draft. On joue avec des paquets de 5 cartes, et la Suprématie ne s'obtient qu'en produisant au moins 5 ressources du type. Le détail est dans la règle officielle."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, tape pour chaque joueur ses points bruts, ses points combos, puis le total de ses Généraux et celui de ses Financiers (1 point chacun plus les bonus des cartes).",
+    "La ligne Départage sert seulement en cas d'égalité : note le nombre de cartes de ton Empire. Si l'égalité continue, Clutch départage avec le nombre de Personnages. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}
