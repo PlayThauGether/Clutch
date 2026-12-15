@@ -1861,6 +1861,10 @@ const GAMES_DEF = {
     img:'', img_banner:'' },
   courtisans:    { id:'courtisans', reveal:true, rules:'', name:'Courtisans', emoji:'', desc:'Décompte final · familles et missions', maxPlayers: 5,
     img:'', img_banner:'' },
+  sw_duel:       { id:'sw_duel', reveal:true, rules:'', name:'7 Wonders Duel', emoji:'', desc:'Suprématie ou décompte · 2 joueurs', maxPlayers: 2,
+    img:'', img_banner:'' },
+  sda_duel:      { id:'sda_duel', reveal:false, rules:'', name:'Le Seigneur des Anneaux : Duel pour la Terre du Milieu', emoji:'', desc:'Communauté contre Sauron · 2 joueurs', maxPlayers: 2,
+    img:'', img_banner:'' },
   batisseurs:    { id:'batisseurs', reveal:true, rules:'https://ilo307.fidelio.ca/Public/pdf/BX-BAT-ANT-001_REGLES.pdf', name:'Les Bâtisseurs : Antiquité', emoji:'', desc:'Décompte final · fin à 17', maxPlayers: 4,
     img:'', img_banner:'' },
   flip7:         { id:'flip7', reveal:false, rules:'https://media.play-in.com/pdf/rules_games/flip_7_fr.pdf',         name:'Flip 7',                     emoji:'', desc:'Stop ou encore · 200 pts', maxPlayers: 18,
@@ -2111,6 +2115,11 @@ function finishOnboarding() {
 // À chaque mise en ligne : ajouter une entrée EN HAUT de la liste, avec un numéro plus grand.
 // Les joueurs qui ont déjà l'app la voient à la prochaine ouverture ; les nouveaux, non.
 const CHANGELOG = [
+  { v: '1.3', date: '14 décembre 2026', items: [
+    'Nouveau jeu : 7 Wonders Duel. Suprématie militaire, scientifique ou décompte : Clutch calcule le trésor et les jetons Progrès, et départage aux bâtiments bleus.',
+    'Nouveau jeu : Le Seigneur des Anneaux, Duel pour la Terre du Milieu. Pas de points : Clutch note le camp de chacun et la façon de gagner, et les stats comptent les victoires de la Communauté et de Sauron.',
+    'Fiches de règles : elles peuvent proposer plusieurs vidéos et règles, par exemple pour les extensions.'
+  ] },
   { v: '1.2', date: '14 décembre 2026', items: [
     'Citadelles : choisis ton édition, classique ou 4e édition. Clutch indique à combien de quartiers la cité est complète et gère le départage de la 4e édition.',
     '6 qui prend : la partie s\'arrête quand un joueur dépasse 66 têtes, comme dans la règle.',
@@ -2126,8 +2135,7 @@ const CHANGELOG = [
     'Small World : les 5 jetons de départ sont comptés, la partie s\'arrête au bon nombre de tours et un tour peut être négatif.',
     'Sushi Go : à 2 joueurs, personne ne perd de points avec les Desserts, et une égalité se départage aux Desserts.',
     'Wingspan : départage à la Nourriture inutilisée.',
-    'Règles : vingt nouveaux résumés, tous les jeux ont maintenant le leur.',
-    'Fiches de règles : elles peuvent proposer plusieurs vidéos et règles, par exemple pour les extensions.'
+    'Règles : vingt nouveaux résumés, tous les jeux ont maintenant le leur.'
   ] },
   { v: '1.1', date: '13 décembre 2026', items: [
     'Six nouveaux jeux : Tarot, Uno, Sea Salt & Paper, Les Bâtisseurs : Antiquité, Odin et Courtisans.',
@@ -2934,6 +2942,8 @@ function startGame() {
   if (g.id === 'sea_salt')      initSeaSalt();
   if (g.id === 'batisseurs')    initBatisseurs();
   if (g.id === 'courtisans')    initCourtisans();
+  if (g.id === 'sw_duel')       initSwDuel();
+  if (g.id === 'sda_duel')      initSdaDuel();
   showView('game');
   renderCurrentManche();
   requestWakeLock();
@@ -5390,6 +5400,8 @@ function renderCurrentManche() {
   if (session.gameId === 'sea_salt')      renderSeaSalt();
   if (session.gameId === 'batisseurs')    renderBatisseurs();
   if (session.gameId === 'courtisans')    renderCourtisans();
+  if (session.gameId === 'sw_duel')       renderSwDuel();
+  if (session.gameId === 'sda_duel')      renderSdaDuel();
   saveCurrentSession();
 }
 
@@ -5509,6 +5521,8 @@ function finishGame(gameId) {
   if (gameId === 'catan' && catanNeedsWinner()) { toast('Indique qui a atteint 10 points pendant son tour'); renderCatan(); return; }
   if (gameId === 'courtisans' && courtMissing(session).length) { toast('Choisis le statut de chaque famille : ' + courtMissing(session).map(f => f.label).join(', ')); renderCourtisans(); return; }
   if (gameId === 'courtisans' && courtMissionMissing(session).length) { toast('Missions à compléter : ' + courtMissionMissing(session).map(p => p.name).join(', ')); renderCourtisans(); return; }
+  if (gameId === 'sw_duel' && duelMissing(session)) { toast(duelMissing(session)); renderSwDuel(); return; }
+  if (gameId === 'sda_duel' && sdaMissing(session)) { toast(sdaMissing(session)); renderSdaDuel(); return; }
   let results = [];
   const { players, data } = session;
 
@@ -5521,6 +5535,8 @@ function finishGame(gameId) {
   if (gameId === 'sea_salt')   results = seaSaltResults();
   if (gameId === 'batisseurs') results = batisseursResults();
   if (gameId === 'courtisans') results = courtisansResults();
+  if (gameId === 'sw_duel')    results = swDuelResults();
+  if (gameId === 'sda_duel')   results = sdaDuelResults();
 
   if (gameId === 'flip7') {
     data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
@@ -7653,7 +7669,7 @@ function renderHistory() {
       <div class="hthumb"${img ? ` style="background-image:url('${esc(cssUrl(img))}')"` : ''}>${img ? '' : `<span style="font-size:${designShort(s.gameName).length <= 2 ? 26 : 15}px">${esc(designShort(s.gameName))}</span>`}</div>
       <div style="flex:1;min-width:0">
         <div style="font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(s.gameName)}${s.sessionName ? ' · ' + esc(s.sessionName) : ''}</div>
-        ${w ? `<div style="font-size:13px;color:rgba(255,255,255,.72);margin-top:3px"><span class="hwin">${esc(w.name)}</span> gagne avec ${esc(w.total)} ${unit}${lowWinsSession(s) ? ' · le moins gagne' : ''}</div>` : ''}
+        ${w ? `<div style="font-size:13px;color:rgba(255,255,255,.72);margin-top:3px"><span class="hwin">${esc(w.name)}</span> ${resVtxt(w) ? 'gagne · ' + esc(resVtxt(w)) : `gagne avec ${esc(w.total)} ${unit}`}${lowWinsSession(s) ? ' · le moins gagne' : ''}</div>` : ''}
         <div style="display:flex;align-items:center;margin-top:6px;padding-left:6px">${avs}${s.localOnly ? '<span style="font-size:11px;color:rgba(255,255,255,.6);margin-left:10px">sur cet appareil</span>' : ''}</div>
       </div>
       <div style="text-align:right;font-size:12px;color:rgba(255,255,255,.6);flex-shrink:0">${esc(time)}<div style="font-size:18px;margin-top:6px">›</div></div>
@@ -7705,7 +7721,7 @@ function openPlayerProfile(i) {
   mine.forEach(s => { const e = byGame.get(s.gameName) || { n: 0, w: 0, best: null, date: null, low: lowWinsSession(s), gid: s.gameId };
     e.n++; if (isWin(s)) e.w++;
     const r = listOf(s.results).find(x => x && x.name === name);
-    if (r && isFinite(Number(r.total))) {
+    if (r && !resVtxt(r) && isFinite(Number(r.total))) {
       const t = Number(r.total);
       if (e.best === null || (e.low ? t < e.best : t > e.best)) { e.best = t; e.date = s.savedAt; }
     }
@@ -7720,7 +7736,7 @@ function openPlayerProfile(i) {
     res.forEach((x, j) => {
       if (!x || x.name === name) return;
       const e = riv.get(x.name) || { me: 0, them: 0 };
-      if (Number(x.total) === Number(res[me].total) && !RACE_TIEBREAK.has(s.gameId)) { /* égalité */ }
+      if (raceSameRank(s.gameId, x, res[me])) { /* égalité */ }
       else if (me < j) e.me++; else e.them++;
       riv.set(x.name, e);
     });
@@ -8210,7 +8226,7 @@ function homeRenderUnsaved() {
     <div style="flex:1;min-width:0">
       <div class="home-label" style="color:var(--gold)">Partie terminée, pas enregistrée</div>
       <div style="font-size:16px;font-weight:700;margin-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(u.s.gameName)}</div>
-      <div style="font-size:13px;color:rgba(255,255,255,.72);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span class="hwin">${esc(w.name)}</span> gagne avec ${esc(w.total)} ${unit} · ${esc(designWhen(new Date(u.at)).toLowerCase())}</div>
+      <div style="font-size:13px;color:rgba(255,255,255,.72);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><span class="hwin">${esc(w.name)}</span> ${resVtxt(w) ? 'gagne · ' + esc(resVtxt(w)) : `gagne avec ${esc(w.total)} ${unit}`} · ${esc(designWhen(new Date(u.at)).toLowerCase())}</div>
     </div>
     <button type="button" class="btn btn-primary btn-sm" onclick="designSaveUnsaved()">Enregistrer</button>
     <button type="button" class="pm-x" aria-label="Oublier cette partie" onclick="designDropUnsaved()">×</button>
@@ -9189,6 +9205,342 @@ function batDetailHTML(s, pid) {
 }
 
 // ============================================================
+//  7 WONDERS DUEL (règle Repos Production, jeu de base)
+// ============================================================
+// Fin immédiate : suprématie militaire (le pion Conflit atteint la capitale adverse)
+// ou scientifique (6 symboles scientifiques différents ; le jeton Loi en donne un).
+// Sinon, à la fin de l'Âge III : décompte. Piste militaire 0/2/5/10 au joueur en tête,
+// bâtiments bleus, verts, jaunes, Guildes, Merveilles construites, jetons Progrès
+// (Agriculture 4, Philosophie 7, Mathématiques 3 par jeton Progrès possédé, lui compris),
+// 1 point par lot complet de 3 pièces. Égalité : le plus de points de bâtiments bleus, sinon partagée.
+const DUEL_FINS = [
+  { id: 'militaire', label: 'Suprématie militaire', hint: 'Le pion Conflit a atteint la capitale adverse : victoire immédiate.' },
+  { id: 'science',   label: 'Suprématie scientifique', hint: 'Un joueur a réuni 6 symboles scientifiques différents : victoire immédiate.' },
+  { id: 'civile',    label: 'Décompte', hint: 'Personne n\'a gagné avant la fin de l\'Âge III : on compte les points.' }
+];
+const DUEL_FIELDS = [
+  { id: 'bleus',      label: 'Bâtiments bleus',  hint: 'Points des bâtiments civils' },
+  { id: 'verts',      label: 'Bâtiments verts',  hint: 'Points des bâtiments scientifiques' },
+  { id: 'jaunes',     label: 'Bâtiments jaunes', hint: 'Points des bâtiments commerciaux' },
+  { id: 'guildes',    label: 'Guildes',          hint: 'Points calculés sur chaque Guilde' },
+  { id: 'merveilles', label: 'Merveilles',       hint: 'Points des Merveilles construites' },
+  { id: 'pieces',     label: 'Pièces',           hint: '1 point par lot de 3 pièces' },
+  { id: 'nbprog',     label: 'Jetons Progrès',   hint: 'Combien de jetons Progrès en tout' }
+];
+const DUEL_PROG = [
+  { id: 'agri',  label: 'Agriculture' },
+  { id: 'philo', label: 'Philosophie' },
+  { id: 'maths', label: 'Mathématiques' }
+];
+function initSwDuel() {
+  if (session.data.duel) return; // restauration
+  session.data = { duel: { fin: '', gagnant: '', mil: { qui: '', zone: 0 }, p: {} } };
+  session.players.forEach(p => { session.data.duel.p[p.id] = {}; });
+}
+function duelNum(v, max) { const n = parseInt(v, 10); return isFinite(n) && n >= 0 ? Math.min(n, max) : 0; }
+function duelData(s) {
+  const D = (s.data && s.data.duel && typeof s.data.duel === 'object') ? s.data.duel : {};
+  return { fin: DUEL_FINS.some(f => f.id === D.fin) ? D.fin : '', gagnant: D.gagnant || '', mil: (D.mil && typeof D.mil === 'object') ? D.mil : {}, p: (D.p && typeof D.p === 'object') ? D.p : {} };
+}
+function duelProgCount(d) { return DUEL_PROG.filter(t => d[t.id]).length; }
+function duelScore(s, pid) {
+  const D = duelData(s), d = D.p[pid] || {};
+  const zone = Number(D.mil.zone);
+  const mil = D.mil.qui === pid && [2, 5, 10].includes(zone) ? zone : 0;
+  const nb = Math.max(duelNum(d.nbprog, 10), duelProgCount(d));
+  const pieces = duelNum(d.pieces, 999);
+  const x = { mil, nb, pieces, tresor: Math.floor(pieces / 3), agri: d.agri ? 4 : 0, philo: d.philo ? 7 : 0, maths: d.maths ? 3 * nb : 0 };
+  ['bleus', 'verts', 'jaunes', 'guildes', 'merveilles'].forEach(k => { x[k] = duelNum(d[k], 199); });
+  x.prog = x.agri + x.philo + x.maths;
+  x.total = x.mil + x.bleus + x.verts + x.jaunes + x.guildes + x.merveilles + x.prog + x.tresor;
+  return x;
+}
+function renderSwDuel() {
+  const { players } = session;
+  if (!session.data.duel) initSwDuel();
+  const D = session.data.duel;
+  if (!D.mil) D.mil = { qui: '', zone: 0 };
+  if (!D.p) D.p = {};
+  players.forEach(p => { if (!D.p[p.id]) D.p[p.id] = {}; });
+  const seg = (on, onclick, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="${onclick}">${txt}</button>`;
+  const fin = DUEL_FINS.find(f => f.id === D.fin);
+  const instant = D.fin === 'militaire' || D.fin === 'science';
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('sw_duel', 'Suprématie ou décompte final', '')}
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Comment la partie s'est-elle terminée ?</div>
+        <div class="tn-segs">${DUEL_FINS.map(f => seg(D.fin === f.id, `duelSetFin('${f.id}')`, f.label)).join('')}</div>
+        ${fin ? `<div style="font-size:12px;color:var(--text-2);margin-top:8px">${fin.hint}</div>` : ''}
+      </div>
+      ${instant ? `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Qui a gagné ?</div>
+        <div class="tn-segs">${players.map(p => seg(D.gagnant === p.id, `duelSetGagnant('${p.id}')`, esc(p.name))).join('')}</div>
+      </div>` : ''}
+      ${D.fin === 'civile' ? `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:2px">Piste militaire</div>
+        <div style="font-size:11px;color:var(--text-2);margin-bottom:8px">Qui a le pion Conflit de son côté, vers la capitale adverse ?</div>
+        <div class="tn-segs">${seg(!D.mil.qui, `duelSetMil('','')`, 'Personne (centre)')}${players.map(p => seg(D.mil.qui === p.id, `duelSetMil('${p.id}','')`, esc(p.name))).join('')}</div>
+        ${D.mil.qui ? `
+        <div style="font-size:11px;color:var(--text-2);margin:10px 0 8px">Points de la zone où se trouve le pion</div>
+        <div class="tn-segs">${[2, 5, 10].map(z => seg(Number(D.mil.zone) === z, `duelSetMil('${D.mil.qui}',${z})`, z + ' points')).join('')}</div>` : ''}
+      </div>
+      ${players.map(p => {
+        const d = D.p[p.id];
+        return `<div class="player-card-a">
+          <div class="pca-header"><span class="pca-name">${esc(p.name)}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            ${DUEL_FIELDS.map(f => `<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)">${f.label}
+              <input type="text" inputmode="numeric" class="score-input" id="duel-${f.id}-${p.id}" placeholder="0" value="${d[f.id] !== undefined && d[f.id] !== '' ? esc(duelNum(d[f.id], 999)) : ''}"
+                oninput="duelInput('${p.id}','${f.id}',this.value)">
+              <span style="font-size:10.5px;color:var(--text-3)">${f.hint}</span>
+            </label>`).join('')}
+          </div>
+          <div style="font-size:12px;color:var(--text-2);margin:12px 0 6px">Jetons Progrès qui rapportent des points</div>
+          <div class="tn-segs">${DUEL_PROG.map(t => seg(!!d[t.id], `duelToggleProg('${p.id}','${t.id}')`, t.label).replace('style="min-width:0"', 'style="min-width:0;font-size:12.5px;padding:10px 4px"')).join('')}</div>
+          <div style="font-size:10.5px;color:var(--text-3);margin-top:6px">Agriculture 4 points, Philosophie 7 points, Mathématiques 3 points par jeton Progrès (lui compris).</div>
+        </div>`;
+      }).join('')}` : ''}
+      <div class="manche-footer">
+        <button class="btn btn-primary btn-full" onclick="finishGame('sw_duel')">Voir les résultats</button>
+      </div>
+    </div>`;
+}
+function duelSetFin(f) {
+  if (!DUEL_FINS.some(x => x.id === f)) return;
+  session.data.duel.fin = f;
+  saveCurrentSessionDebounced(); renderSwDuel();
+}
+function duelSetGagnant(pid) {
+  if (!session.players.some(p => p.id === pid)) return;
+  session.data.duel.gagnant = pid;
+  saveCurrentSessionDebounced(); renderSwDuel();
+}
+function duelSetMil(pid, zone) {
+  const D = session.data.duel;
+  if (pid && !session.players.some(p => p.id === pid)) return;
+  const z = Number(zone);
+  D.mil = { qui: pid || '', zone: pid ? ([2, 5, 10].includes(z) ? z : (D.mil && D.mil.qui === pid ? Number(D.mil.zone) || 0 : 0)) : 0 };
+  saveCurrentSessionDebounced(); renderSwDuel();
+}
+function duelInput(pid, field, val) {
+  if (!DUEL_FIELDS.some(f => f.id === field)) return;
+  const d = session.data.duel.p[pid] || (session.data.duel.p[pid] = {});
+  const t = String(val).replace(/[^\d]/g, '').slice(0, field === 'nbprog' ? 2 : 3);
+  if (t === '') delete d[field]; else d[field] = parseInt(t, 10);
+  const inp = document.getElementById('duel-' + field + '-' + pid);
+  if (inp && inp.value !== t) inp.value = t;
+  saveCurrentSessionDebounced();
+}
+function duelToggleProg(pid, id) {
+  if (!DUEL_PROG.some(t => t.id === id)) return;
+  const d = session.data.duel.p[pid] || (session.data.duel.p[pid] = {});
+  if (d[id]) delete d[id]; else d[id] = true;
+  if (duelNum(d.nbprog, 10) < duelProgCount(d)) d.nbprog = duelProgCount(d); // au moins autant de jetons que de jetons cochés
+  saveCurrentSessionDebounced(); renderSwDuel();
+}
+function duelMissing(s) {
+  const D = duelData(s);
+  if (!D.fin) return 'Indique comment la partie s\'est terminée';
+  if (D.fin !== 'civile' && !s.players.some(p => p.id === D.gagnant)) return 'Indique qui a gagné';
+  if (D.fin === 'civile' && D.mil.qui && ![2, 5, 10].includes(Number(D.mil.zone))) return 'Indique la zone du pion Conflit (2, 5 ou 10 points)';
+  return '';
+}
+function swDuelResults() {
+  const D = duelData(session);
+  if (D.fin !== 'civile') {
+    const label = (DUEL_FINS.find(f => f.id === D.fin) || {}).label || '';
+    return session.players.map(p => ({ ...p, total: p.id === D.gagnant ? 1 : 0, vtxt: p.id === D.gagnant ? label : 'Défaite', _fin: D.fin }))
+      .sort((a, b) => b.total - a.total);
+  }
+  return session.players.map(p => { const x = duelScore(session, p.id); return { ...p, total: x.total, _bleus: x.bleus, _fin: 'civile' }; })
+    .sort((a, b) => b.total - a.total || b._bleus - a._bleus);
+}
+function duelRows(s, pid) {
+  const D = duelData(s);
+  if (D.fin && D.fin !== 'civile') {
+    const label = (DUEL_FINS.find(f => f.id === D.fin) || {}).label || '';
+    return [{ label: D.gagnant === pid ? label + ' : victoire immédiate' : 'Défaite (' + label.toLowerCase() + ' de l\'adversaire)', pts: null }];
+  }
+  const x = duelScore(s, pid);
+  const rows = [
+    { label: 'Piste militaire', pts: x.mil },
+    { label: 'Bâtiments bleus', pts: x.bleus },
+    { label: 'Bâtiments verts', pts: x.verts },
+    { label: 'Bâtiments jaunes', pts: x.jaunes },
+    { label: 'Guildes', pts: x.guildes },
+    { label: 'Merveilles', pts: x.merveilles }
+  ];
+  if (x.agri) rows.push({ label: 'Agriculture', pts: x.agri });
+  if (x.philo) rows.push({ label: 'Philosophie', pts: x.philo });
+  if (x.maths) rows.push({ label: `Mathématiques (${x.nb} jeton${x.nb > 1 ? 's' : ''} Progrès)`, pts: x.maths });
+  rows.push({ label: `Trésor (${x.pieces} pièce${x.pieces > 1 ? 's' : ''})`, pts: x.tresor });
+  return rows;
+}
+
+// ============================================================
+//  LE SEIGNEUR DES ANNEAUX : DUEL POUR LA TERRE DU MILIEU (Repos Production)
+// ============================================================
+// Pas de points. Victoire immédiate par la Quête de l'Anneau (la Communauté si Frodon et Sam
+// atteignent la Montagne du Destin, Sauron si le Nazgûl les rattrape), par le Soutien des Peuples
+// (6 symboles de Peuple différents) ou par la Conquête (présent dans les 7 régions).
+// Sinon, à la fin du chapitre 3 : le joueur présent dans le plus de régions gagne ; égalité = victoire partagée.
+const SDA_CAMPS = { communaute: 'Communauté', sauron: 'Sauron' };
+const SDA_FINS = [
+  { id: 'quete',     label: 'Quête de l\'Anneau', hint: 'La Communauté gagne si Frodon et Sam atteignent la Montagne du Destin. Sauron gagne si le Nazgûl rattrape Frodon et Sam.' },
+  { id: 'peuples',   label: 'Soutien des Peuples', hint: '6 symboles Peuple différents sur ses cartes vertes (le symbole Aigles d\'un jeton Alliance compte).' },
+  { id: 'conquete',  label: 'Conquête de la Terre du Milieu', hint: 'Présent dans les 7 régions, avec une Forteresse et/ou au moins une Unité dans chacune.' },
+  { id: 'chapitre3', label: 'Fin du chapitre 3', hint: 'Personne n\'a gagné : le joueur présent dans le plus de régions l\'emporte. À égalité, la victoire est partagée.' }
+];
+function initSdaDuel() {
+  if (session.data.sda) return; // restauration
+  session.data = { sda: { communaute: '', fin: '', gagnant: '', regions: {} } };
+}
+function sdaData(s) {
+  const D = (s.data && s.data.sda && typeof s.data.sda === 'object') ? s.data.sda : {};
+  const ids = (s.players || []).map(p => p.id);
+  return {
+    communaute: ids.includes(D.communaute) ? D.communaute : '',
+    fin: SDA_FINS.some(f => f.id === D.fin) ? D.fin : '',
+    gagnant: ids.includes(D.gagnant) ? D.gagnant : '',
+    regions: (D.regions && typeof D.regions === 'object') ? D.regions : {}
+  };
+}
+function sdaCamp(s, pid) { const c = sdaData(s).communaute; return c ? (pid === c ? 'communaute' : 'sauron') : ''; }
+function sdaRegions(s, pid) { const v = sdaData(s).regions[pid]; return typeof v === 'number' && v >= 0 && v <= 6 ? v : null; }
+function renderSdaDuel() {
+  const { players } = session;
+  if (!session.data.sda) initSdaDuel();
+  const D = session.data.sda;
+  if (!D.regions) D.regions = {};
+  const seg = (on, onclick, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="${onclick}">${txt}</button>`;
+  const fin = SDA_FINS.find(f => f.id === D.fin);
+  const camp = pid => SDA_CAMPS[sdaCamp(session, pid)] || '';
+  const nameCamp = p => esc(p.name) + (camp(p.id) ? ` <span style="opacity:.7">· ${camp(p.id)}</span>` : '');
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('sda_duel', 'Communauté contre Sauron · 3 façons de gagner', '')}
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Qui joue la Communauté ?</div>
+        <div class="tn-segs">${players.map(p => seg(D.communaute === p.id, `sdaSetCommunaute('${p.id}')`, esc(p.name))).join('')}</div>
+        ${D.communaute ? `<div style="font-size:12px;color:var(--text-2);margin-top:8px">${players.map(p => `${esc(p.name)} : ${camp(p.id)}`).join(' · ')}</div>` : ''}
+      </div>
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Comment la partie s'est-elle terminée ?</div>
+        <div class="tn-segs">${SDA_FINS.map(f => seg(D.fin === f.id, `sdaSetFin('${f.id}')`, f.label).replace('style="min-width:0"', 'style="min-width:0;flex:1 1 40%"')).join('')}</div>
+        ${fin ? `<div style="font-size:12px;color:var(--text-2);margin-top:8px">${fin.hint}</div>` : ''}
+      </div>
+      ${fin && D.fin !== 'chapitre3' ? `
+      <div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">Qui a gagné ?</div>
+        <div class="tn-segs">${players.map(p => seg(D.gagnant === p.id, `sdaSetGagnant('${p.id}')`, nameCamp(p))).join('')}</div>
+      </div>` : ''}
+      ${D.fin === 'chapitre3' ? players.map(p => {
+        const n = sdaRegions(session, p.id);
+        return `<div class="player-card-a">
+          <div class="pca-header"><span class="pca-name">${nameCamp(p)}</span></div>
+          <div class="agr-row" style="align-items:center">
+            <div class="agr-label"><div class="agr-label-text">Régions occupées</div><div class="agr-label-hint">Une Forteresse ou au moins une Unité (de 0 à 6)</div></div>
+            <div style="display:flex;align-items:center;gap:6px">
+              <button class="btn-circle" onclick="sdaStep('${p.id}',-1)">−</button>
+              <div id="sda-reg-${p.id}" style="width:40px;text-align:center;font-size:18px;font-weight:800">${n === null ? '–' : n}</div>
+              <button class="btn-circle" onclick="sdaStep('${p.id}',1)">+</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('') : ''}
+      <div class="manche-footer">
+        <button class="btn btn-primary btn-full" onclick="finishGame('sda_duel')">Voir les résultats</button>
+      </div>
+    </div>`;
+}
+function sdaSetCommunaute(pid) {
+  if (!session.players.some(p => p.id === pid)) return;
+  session.data.sda.communaute = pid;
+  saveCurrentSessionDebounced(); renderSdaDuel();
+}
+function sdaSetFin(f) {
+  if (!SDA_FINS.some(x => x.id === f)) return;
+  session.data.sda.fin = f;
+  saveCurrentSessionDebounced(); renderSdaDuel();
+}
+function sdaSetGagnant(pid) {
+  if (!session.players.some(p => p.id === pid)) return;
+  session.data.sda.gagnant = pid;
+  saveCurrentSessionDebounced(); renderSdaDuel();
+}
+function sdaStep(pid, delta) {
+  if (!session.players.some(p => p.id === pid)) return;
+  const D = session.data.sda;
+  if (!D.regions) D.regions = {};
+  const cur = sdaRegions(session, pid);
+  D.regions[pid] = Math.max(0, Math.min(6, (cur === null ? (delta > 0 ? 0 : 1) : cur) + delta));
+  const el = document.getElementById('sda-reg-' + pid);
+  if (el) el.textContent = D.regions[pid];
+  saveCurrentSessionDebounced();
+}
+function sdaMissing(s) {
+  const D = sdaData(s);
+  if (!D.communaute) return 'Indique qui joue la Communauté';
+  if (!D.fin) return 'Indique comment la partie s\'est terminée';
+  if (D.fin !== 'chapitre3' && !D.gagnant) return 'Indique qui a gagné';
+  if (D.fin === 'chapitre3' && s.players.some(p => sdaRegions(s, p.id) === null)) return 'Indique les régions occupées par chaque joueur';
+  return '';
+}
+function sdaDuelResults() {
+  const D = sdaData(session);
+  const label = (SDA_FINS.find(f => f.id === D.fin) || {}).label || '';
+  return session.players.map(p => {
+    const camp = sdaCamp(session, p.id), cl = SDA_CAMPS[camp] || '';
+    if (D.fin === 'chapitre3') {
+      const n = sdaRegions(session, p.id) || 0;
+      return { ...p, total: n, vtxt: `${cl} · ${n} région${n > 1 ? 's' : ''}`, _camp: camp, _fin: D.fin };
+    }
+    const win = p.id === D.gagnant;
+    return { ...p, total: win ? 1 : 0, vtxt: `${cl} · ${win ? label : 'Défaite'}`, _camp: camp, _fin: D.fin };
+  }).sort((a, b) => b.total - a.total);
+}
+function sdaRows(s, pid) {
+  const D = sdaData(s);
+  const camp = SDA_CAMPS[sdaCamp(s, pid)] || '?';
+  const fin = SDA_FINS.find(f => f.id === D.fin);
+  const rows = [{ label: 'Camp : ' + camp, pts: null }];
+  if (D.fin === 'chapitre3') rows.push({ label: 'Fin du chapitre 3 : ' + (sdaRegions(s, pid) || 0) + ' région(s) occupée(s)', pts: null });
+  else if (fin) rows.push({ label: (D.gagnant === pid ? 'Victoire : ' : 'Défaite, victoire adverse : ') + fin.label, pts: null });
+  return rows;
+}
+// Stats du Seigneur des Anneaux Duel : victoires par camp et par façon de gagner (victoires partagées à part)
+function sdaStatsHTML(sessions) {
+  const list = (sessions || []).filter(s => s && s.gameId === 'sda_duel' && Array.isArray(s.results) && s.results.length);
+  if (!list.length) return '';
+  const camp = { communaute: 0, sauron: 0 }, fins = {}; let partagees = 0;
+  list.forEach(s => {
+    const [a, b] = s.results;
+    if (b && raceSameRank('sda_duel', a, b)) { partagees++; return; }
+    if (a._camp in camp) camp[a._camp]++;
+    if (SDA_FINS.some(f => f.id === a._fin)) fins[a._fin] = (fins[a._fin] || 0) + 1;
+  });
+  const line = (l, n) => `<div style="display:flex;padding:3px 0;font-size:12px"><span style="flex:1;color:var(--text-2)">${l}</span><span style="font-weight:700">${n}</span></div>`;
+  return `<div style="border:1px solid var(--border);border-radius:var(--r);padding:8px 12px;margin-bottom:10px">
+    ${line('Victoires de la Communauté', camp.communaute)}${line('Victoires de Sauron', camp.sauron)}
+    ${SDA_FINS.filter(f => fins[f.id]).map(f => line(f.label, fins[f.id])).join('')}
+    ${partagees ? line('Victoires partagées', partagees) : ''}
+  </div>`;
+}
+// Détail commun aux deux jeux de duel (une ligne sans points = texte seul)
+function duelDetailHTML(rows) {
+  return rows.map(r => `<div style="display:flex;align-items:center;padding:4px 0;border-bottom:1px solid rgba(255,255,255,.04)">
+      <span style="flex:1;color:var(--text-2)">${esc(r.label)}</span>
+      ${r.pts === null ? '' : `<span style="color:${r.pts > 0 ? 'var(--accent)' : 'var(--text-3)'};font-weight:700;font-size:12px">${r.pts > 0 ? '+' : ''}${esc(r.pts)} pts</span>`}
+    </div>`).join('');
+}
+
+
+// ============================================================
 //  COURTISANS (règles Catch Up Games)
 // ============================================================
 // Statut de chaque famille à la table de la reine : plus de cartes au-dessus = dans la lumière,
@@ -9431,6 +9783,9 @@ function courtDetailHTML(s, pid) {
 // ============================================================
 //  SHOW RESULTS
 // ============================================================
+// Partie sans points (victoire immédiate, Seigneur des Anneaux Duel) : un texte remplace le score
+function resVtxt(r) { return (r && typeof r.vtxt === 'string') ? cleanText(r.vtxt, 60) : ''; }
+function resPts(r, unit) { const v = resVtxt(r); return v || (r ? r.total : '') + (unit === false ? '' : ' pts'); }
 function showResults(results) {
   designRememberFinished();
   usageCount(session);
@@ -9439,8 +9794,11 @@ function showResults(results) {
   session.finished = true;
   const game = GAMES[session.gameId];
   const reveal = session.gameId === 'libre' ? freeGridOf(session).mode === 'final' : !!(game && game.reveal === true);
-  const race = raceSteps(session, results);
-  if (race) {
+  const noPts = results.some(r => resVtxt(r));
+  const race = noPts ? null : raceSteps(session, results);
+  if (noPts) {
+    launchSimplePodium(results);
+  } else if (race) {
     launchRace(results, race);
   } else if (reveal) {
     launchReveal(results);
@@ -9461,12 +9819,15 @@ function launchSimplePodium(results) {
     <div class="reveal-title">Résultats de la partie</div>
     <div class="reveal-cards" style="width:100%;max-width:420px">
       ${results.map((r, rank) => {
-        const rankCls   = rankClasses[rank] || 'other';
-        const rankLabel = rankLabels[rank]  || (rank+1)+'.';
-        return `<div class="reveal-card${rank===0?' first':''}" id="sp-card-${rank}" style="opacity:0;transform:translateY(20px)">
+        let place = rank; // à égalité (victoire partagée), même médaille
+        while (place > 0 && raceSameRank(session.gameId, results[place - 1], results[rank])) place--;
+        const rankCls   = rankClasses[place] || 'other';
+        const rankLabel = rankLabels[place]  || (place+1)+'.';
+        const vt = resVtxt(r);
+        return `<div class="reveal-card${place===0?' first':''}" id="sp-card-${rank}" style="opacity:0;transform:translateY(20px)">
           <div class="reveal-rank ${rankCls}">${rankLabel}</div>
           <div class="reveal-name">${esc(r.name)}</div>
-          <div class="reveal-score" id="sp-score-${rank}">${esc(r.total)}</div>
+          <div class="reveal-score" id="sp-score-${rank}"${vt ? ' style="font-size:15px;line-height:1.25;text-align:right;max-width:55%"' : ''}>${esc(vt || r.total)}</div>
         </div>`;
       }).join('')}
     </div>
@@ -9744,7 +10105,7 @@ const RACE_TIEBREAK = new Set(['kingdomino', 'faraway', 'narak', 'conspiracy', '
 const RACE_TIE_KEYS = {
   maraudeurs: ['_faveur'], kingdomino: ['_max_domain', '_couronnes'], iaww: ['_cartes_emp', '_personnages'],
   narak: ['_temple_rang', '_recherche'], pillards: ['_valkyrie', '_armement'], faraway: ['_tiebreak'],
-  sushi_go: ['_desserts'], azul: ['_lignes'], cartographers: ['_monstres'], conspiracy: ['_perles'], dewan: ['terrain'], seven_wonders: ['_pieces'], splendor: ['_nb_cartes'], wingspan: ['_nourr_reste']
+  sushi_go: ['_desserts'], azul: ['_lignes'], cartographers: ['_monstres'], conspiracy: ['_perles'], dewan: ['terrain'], seven_wonders: ['_pieces'], sw_duel: ['_bleus'], splendor: ['_nb_cartes'], wingspan: ['_nourr_reste']
 };
 function raceSameRank(gid, a, b) {
   if (!a || !b || Number(a.total) !== Number(b.total)) return false;
@@ -10294,8 +10655,7 @@ function renderDuel() {
     if (r1.total === r2.total) draws++;
     else if (s.results.indexOf(r1) < s.results.indexOf(r2)) w1++;
     else w2++;
-    scores1.push(r1.total);
-    scores2.push(r2.total);
+    if (!resVtxt(r1) && !resVtxt(r2)) { scores1.push(r1.total); scores2.push(r2.total); }
     if (!lastGame || new Date(s.savedAt) > new Date(lastGame.savedAt)) lastGame = s;
   });
   const avg1 = scores1.length ? Math.round(scores1.reduce((a,b)=>a+b,0)/scores1.length) : 0;
@@ -10562,6 +10922,8 @@ function renderDetailContent(s, opts) {
     if (gid === 'sea_salt')   return sspDetailHTML(s, pid);
     if (gid === 'batisseurs') return batDetailHTML(s, pid);
     if (gid === 'courtisans') return courtDetailHTML(s, pid);
+    if (gid === 'sw_duel')    return duelDetailHTML(duelRows(s, pid));
+    if (gid === 'sda_duel')   return duelDetailHTML(sdaRows(s, pid));
 
     // Cas spécial Flip7 : scores stockés dans data.manches[i].scores[pid]
     if (gid === 'flip7') {
@@ -10796,8 +11158,8 @@ function renderDetailContent(s, opts) {
       ${s.results.slice(0,3).map((r,i) => `
         <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
           <div style="font-size:${i===0?'22':'18'}px">${rankEmojis[i]||''}</div>
-          <div style="font-size:${i===0?'22':'18'}px;font-weight:900;color:${i===0?rankColors[0]:rankColors[i]||'var(--text)'}">
-            ${esc(r.total)}
+          <div style="font-size:${resVtxt(r) ? '12' : i===0?'22':'18'}px;font-weight:900;text-align:center;color:${i===0?rankColors[0]:rankColors[i]||'var(--text)'}">
+            ${esc(resPts(r, false))}
           </div>
           <div style="font-size:11px;font-weight:600;color:var(--text);text-align:center">${esc(r.name)}</div>
           <div style="width:100%;height:${i===0?80:i===1?60:45}px;
@@ -10817,7 +11179,7 @@ function renderDetailContent(s, opts) {
           style="display:flex;align-items:center;gap:10px;padding:10px 14px;cursor:${detail ? 'pointer' : 'default'}">
           <span style="font-size:16px">${rankEmojis[i]||((i+1)+'.')}</span>
           <span style="flex:1;font-size:14px;font-weight:600">${esc(r.name)}</span>
-          <span style="font-size:16px;font-weight:800;color:${i===0?rankColors[0]:'var(--text)'}">${esc(r.total)} pts</span>
+          <span style="font-size:${resVtxt(r) ? '12' : '16'}px;font-weight:800;text-align:right;color:${i===0?rankColors[0]:'var(--text)'}">${esc(resPts(r))}</span>
           ${detail ? '<span style="color:var(--text-3);font-size:12px;margin-left:6px">▾</span>' : ''}
         </div>
         ${detail ? `<div id="${uid}" style="display:none;padding:4px 14px 12px;border-top:1px solid rgba(255,255,255,.06);font-size:12px">
@@ -10934,7 +11296,7 @@ function renderStats() {
       gameMap[gid].wins[p.name].games++;
       // Record : meilleur score individuel
       const result = s.results?.find(r => r.name === p.name);
-      if (result && (gameMap[gid].record === null || (lowWins ? result.total < gameMap[gid].record.total : result.total > gameMap[gid].record.total))) {
+      if (result && !resVtxt(result) && (gameMap[gid].record === null || (lowWins ? result.total < gameMap[gid].record.total : result.total > gameMap[gid].record.total))) {
         gameMap[gid].record = { name: p.name, total: result.total, date: s.savedAt, gameName: s.gameName };
       }
     });
@@ -10965,6 +11327,7 @@ function renderStats() {
           <div style="font-size:10px;color:var(--text-3);margin-top:1px">${recDate}</div>
         </div>
       </div>` : ''}
+      ${sdaStatsHTML(g.sessions)}
       ${topPlayers.length ? topPlayers.map((p, i) => `
         <div style="display:flex;align-items:center;padding:7px 0;border-bottom:1px solid rgba(255,255,255,.05)">
           <span style="width:20px;font-size:11px;color:var(--text-3)">${i+1}.</span>
@@ -14723,7 +15086,7 @@ function generateShareCard(s) {
           <div style="margin-bottom:20px">
             <div style="font-size:11px;color:#FFD60A;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">🏆 Vainqueur</div>
             <div style="font-size:44px;font-weight:900;color:#fff;line-height:1;letter-spacing:-.02em">${esc(winner.name)}</div>
-            <div style="font-size:24px;font-weight:800;color:#FFD60A;margin-top:6px">${esc(winner.total)} pts</div>
+            <div style="font-size:${resVtxt(winner) ? '18' : '24'}px;font-weight:800;color:#FFD60A;margin-top:6px">${esc(resPts(winner))}</div>
           </div>` : ''}
           <div style="height:1px;background:rgba(255,255,255,.08);margin-bottom:14px"></div>
           <div style="display:flex;flex-direction:column;gap:7px;margin-bottom:18px">
@@ -14731,7 +15094,7 @@ function generateShareCard(s) {
               <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:9px 13px">
                 <span style="font-size:16px;min-width:22px">${rankEmojis[i+1] || (i+2)+'.'}</span>
                 <span style="flex:1;font-size:14px;font-weight:600;color:rgba(255,255,255,.8)">${esc(r.name)}</span>
-                <span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.45)">${esc(r.total)} pts</span>
+                <span style="font-size:14px;font-weight:700;color:rgba(255,255,255,.45)">${esc(resPts(r))}</span>
               </div>`).join('')}
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;padding-top:12px;border-top:1px solid rgba(255,255,255,.07)">
@@ -14787,6 +15150,7 @@ function generateDetailShareCard(s) {
     if (gid === 'sea_salt')   return sspRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
     if (gid === 'batisseurs') return batRows(s, pid).map(r => ({ label: r.label, pts: Math.round(r.pts * 10) / 10 }));
     if (gid === 'courtisans') return courtRows(s, pid).map(r => ({ label: r.label, val: r.note, pts: r.pts }));
+    if (gid === 'sw_duel' || gid === 'sda_duel') return (gid === 'sw_duel' ? duelRows(s, pid) : []).filter(r => r.pts !== null).map(r => ({ label: r.label, pts: r.pts }));
 
     if (gid === 'kingdomino') {
       let domaines = [];
@@ -14999,7 +15363,7 @@ function generateDetailShareCard(s) {
               border:1px solid ${i===0?'rgba(255,214,10,.3)':'rgba(255,255,255,.08)'};
               border-radius:12px;padding:8px 4px">
               <div style="font-size:${i===0?'18':'15'}px">${rankEmojis[i]||''}</div>
-              <div style="font-size:${i===0?'20':'16'}px;font-weight:900;color:${rankColors[i]||'var(--text)'}">${esc(r.total)}</div>
+              <div style="font-size:${resVtxt(r) ? '11' : i===0?'20':'16'}px;font-weight:900;text-align:center;color:${rankColors[i]||'var(--text)'}">${esc(resPts(r, false))}</div>
               <div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.8);text-align:center;word-break:break-word">${esc(r.name)}</div>
             </div>`).join('')}
         </div>` : ''}
@@ -15015,7 +15379,7 @@ function generateDetailShareCard(s) {
               <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px">
                 <span style="font-size:14px">${rankEmojis[ri]||(ri+1)+'.'}</span>
                 <span style="font-size:13px;font-weight:700;color:#fff;flex:1">${esc(r.name)}</span>
-                <span style="font-size:14px;font-weight:800;color:${ri===0?'#FFD60A':'rgba(255,255,255,.7)'}">${esc(r.total)} pts</span>
+                <span style="font-size:${resVtxt(r) ? '12' : '14'}px;font-weight:800;text-align:right;color:${ri===0?'#FFD60A':'rgba(255,255,255,.7)'}">${esc(resPts(r))}</span>
               </div>
             </div>`;
           return `
@@ -15027,7 +15391,7 @@ function generateDetailShareCard(s) {
                 border-radius:10px;padding:8px 12px;margin-bottom:4px">
                 <span style="font-size:14px">${rankEmojis[ri]||(ri+1)+'.'}</span>
                 <span style="font-size:13px;font-weight:700;color:#fff;flex:1">${esc(r.name)}</span>
-                <span style="font-size:15px;font-weight:900;color:${ri===0?'#FFD60A':'rgba(255,255,255,.8)'}">${esc(r.total)} pts</span>
+                <span style="font-size:15px;font-weight:900;color:${ri===0?'#FFD60A':'rgba(255,255,255,.8)'}">${esc(resPts(r))}</span>
               </div>
               <!-- Lignes de score -->
               <div style="padding:4px 4px 0">

@@ -1,0 +1,85 @@
+{
+ "id": "sda_duel",
+ "maj": "2026-12-14",
+ "source": "Règle officielle Repos Production",
+ "infos": {
+  "joueurs": "2",
+  "duree": "30 min",
+  "age": "10 ans et +"
+ },
+ "intro": "L'un joue la Communauté de l'Anneau, l'autre Sauron. Pendant trois chapitres, on prend des cartes au centre de la table pour avancer dans la Quête de l'Anneau, s'allier aux Peuples et étendre sa présence en Terre du Milieu. Il n'y a pas de points : on gagne en remplissant une des trois conditions de victoire.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Choisissez, ou tirez au hasard, qui joue la Communauté et qui joue Sauron. Chacun prend les Unités et les Forteresses de son camp.",
+    "Posez le plateau central entre vous. Placez 2 Unités de la Communauté en Arnor et 2 Unités de Sauron au Mordor.",
+    "Assemblez la piste Quête de l'Anneau comme sur le schéma de la règle, sous le plateau central. Frodon et Sam d'un côté, le Nazgûl de l'autre partent chacun de leur case de départ.",
+    "La Communauté prend 3 Pièces, Sauron 2. Le reste forme la réserve.",
+    "Triez les jetons Alliance par Peuple, mélangez chaque pile et posez-les face cachée au-dessus du plateau.",
+    "Mélangez les tuiles Haut-Lieu et révélez-en 3. Triez les cartes Chapitre en trois paquets (1, 2 et 3) et mélangez chacun.",
+    "Disposez le chapitre 1 selon le schéma de la règle (certaines cartes face visible, d'autres face cachée). Les 3 cartes en trop vont face cachée dans la défausse."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Sauron commence la partie, puis chacun joue à son tour. Tu fais une seule de ces deux actions :"
+   ],
+   "liste": [
+    "Prendre une carte Chapitre accessible (qui n'est pas recouverte). Soit tu la joues devant toi en payant son coût, soit tu la défausses face cachée pour prendre des Pièces : 1 au chapitre 1, 2 au chapitre 2, 3 au chapitre 3. Tu retournes ensuite les cartes devenues accessibles.",
+    "Prendre une tuile Haut-Lieu visible : tu paies son coût, tu la poses devant toi, tu places une Forteresse dans la région indiquée et tu appliques ses autres effets. On ne révèle pas de nouvelle tuile."
+   ]
+  },
+  {
+   "titre": "Coûts",
+   "liste": [
+    "Pièces : payées à la réserve. Une carte sans coût se joue gratuitement.",
+    "Compétences : tu dois les avoir sur tes cartes grises. Chaque Compétence qui te manque coûte 1 Pièce, sans limite par tour.",
+    "Tuiles Haut-Lieu : en plus de leur coût, 1 Pièce par Forteresse que tu as déjà sur le plateau (ta première tuile n'a donc pas de surcoût).",
+    "Chaînage : à partir du chapitre 2, si tu as déjà une carte avec le même symbole dans son coin supérieur droit, tu joues la nouvelle gratuitement."
+   ]
+  },
+  {
+   "titre": "Les cartes",
+   "liste": [
+    "Grises : des Compétences (Ruse, Force, Courage, Savoir, Commandement). Chaque symbole sert une fois par tour. Quand plusieurs Compétences sont séparées par une barre, tu n'en utilises qu'une par tour.",
+    "Jaunes : tu prends des Pièces dans la réserve.",
+    "Bleues : ton personnage avance sur la piste de la Quête, d'une case par Anneau. Si tu atteins ou dépasses une case Bonus, tu profites de son effet. Le Nazgûl est posé sur l'élément de Frodon et Sam : quand ils avancent, il avance aussi, donc l'écart ne peut que diminuer.",
+    "Vertes : des Peuples (Elfes, Ent, Hobbits, Humains, Nains, Sorciers). Dès que tu as 2 symboles du même Peuple, tu prends les 2 premiers jetons Alliance de ce Peuple, tu en gardes un et tu remets l'autre face cachée sur la pile. Une fois par partie, dès que tu as 3 Peuples différents, tu prends le premier jeton de chacun et tu en gardes un. Un même symbole peut servir aux deux.",
+    "Rouges : tu places les Unités indiquées dans une des deux régions au choix.",
+    "Violettes (chapitre 3 seulement) : des manœuvres, comme déplacer une de tes Unités vers une région voisine, faire perdre 1 Pièce à l'adversaire ou retirer une Unité adverse."
+   ]
+  },
+  {
+   "titre": "Conflits",
+   "liste": [
+    "Quand tu places ou déplaces des Unités dans une région où il y a des Unités adverses, chaque joueur retire une de ses Unités et la repose devant lui, jusqu'à ce qu'au moins un joueur n'en ait plus dans la région.",
+    "Avec plusieurs déplacements, tu peux bouger la même Unité plusieurs fois ou en bouger plusieurs. Chaque déplacement se fait vers une région reliée, et chaque conflit se règle tout de suite.",
+    "Une Forteresse adverse ne déclenche pas de conflit : les deux joueurs peuvent être présents dans la même région."
+   ]
+  },
+  {
+   "titre": "Fin d'un chapitre",
+   "liste": [
+    "Un chapitre se termine quand sa dernière carte est prise. On dispose le chapitre suivant et on révèle des tuiles Haut-Lieu pour en avoir 3 si possible, puis on continue. Comme on joue en alternance, celui qui termine un chapitre ne commence pas le suivant, sauf avec un effet « Jouer un tour supplémentaire »."
+   ]
+  },
+  {
+   "titre": "Comment gagner",
+   "liste": [
+    "Quête de l'Anneau : la Communauté gagne si Frodon et Sam atteignent la Montagne du Destin. Sauron gagne si le Nazgûl rattrape Frodon et Sam.",
+    "Soutien des Peuples : réunir 6 symboles Peuple différents sur ses cartes vertes. Le symbole Aigles, sur un des jetons Alliance, compte comme un des 6.",
+    "Conquête de la Terre du Milieu : être présent dans les 7 régions, avec une Forteresse et/ou au moins une Unité dans chacune.",
+    "Ces trois victoires sont immédiates. Si personne n'a gagné avant la fin du chapitre 3, le joueur présent dans le plus de régions gagne. À égalité, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Indique qui joue la Communauté, puis comment la partie s'est terminée et qui a gagné. Pour la fin du chapitre 3, tape le nombre de régions où chacun est présent.",
+    "Il n'y a pas de points : Clutch affiche la façon de gagner, et les stats comptent les victoires de chaque camp."
+   ]
+  }
+ ]
+}

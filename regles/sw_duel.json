@@ -1,0 +1,76 @@
+{
+ "id": "sw_duel",
+ "maj": "2026-12-14",
+ "source": "Repos Production, jeu de base",
+ "infos": {
+  "joueurs": "2",
+  "duree": "30 min",
+  "age": "10 ans et +"
+ },
+ "intro": "Deux civilisations s'affrontent pendant trois âges. On prend à tour de rôle des cartes dans une pyramide posée au centre pour construire des bâtiments et des Merveilles. On peut gagner tout de suite par la force militaire ou par la science, sinon on compte les points à la fin du troisième âge.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Posez le plateau entre vous, le pion Conflit au centre et les 4 jetons Militaire sur leurs cases. Tirez 5 jetons Progrès au hasard et posez-les sur le plateau.",
+    "Chaque joueur prend 7 pièces.",
+    "Choix des Merveilles : on en révèle 4. Le premier joueur en prend une, le second deux, puis le premier prend la dernière. On recommence avec 4 autres en commençant par le second joueur. Chacun a ainsi 4 Merveilles.",
+    "Pour chaque âge, on retire 3 cartes du paquet sans les regarder. À l'Âge III, on ajoute 3 Guildes tirées au hasard. Les 20 cartes de l'âge sont disposées selon le schéma de la règle, certaines face visible, d'autres face cachée."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Tu prends une carte accessible (qui n'est recouverte par aucune autre), puis tu fais une de ces trois actions :"
+   ],
+   "liste": [
+    "Construire le bâtiment, en payant son coût en ressources ou en pièces.",
+    "Défausser la carte pour prendre 2 pièces, plus 1 pièce par carte jaune de ta cité.",
+    "Construire une de tes Merveilles : tu paies son coût et tu glisses la carte dessous, sans son effet."
+   ],
+   "apres": [
+    "Ensuite, on retourne les cartes cachées qui viennent d'être dégagées."
+   ]
+  },
+  {
+   "titre": "Ressources, commerce et chaînage",
+   "liste": [
+    "Les cartes marron et grises produisent des ressources, utilisables à chaque tour.",
+    "Une ressource qui te manque s'achète à la banque : 2 pièces, plus 1 pièce par symbole de cette ressource produit par les cartes marron et grises de ton adversaire.",
+    "Chaînage : à partir de l'Âge II, si ta cité contient le bâtiment dont le symbole figure sur la carte, tu la construis gratuitement.",
+    "Dès que 7 Merveilles sont construites en tout, la huitième retourne dans la boîte.",
+    "Certaines Merveilles et le jeton Théologie font rejouer tout de suite. Cet effet est perdu s'il tombe en fin d'âge."
+   ]
+  },
+  {
+   "titre": "Militaire et science",
+   "liste": [
+    "Chaque bouclier fait avancer le pion Conflit d'une case vers la capitale adverse. En passant sur un jeton Militaire, l'adversaire perd 2 ou 5 pièces (ou tout ce qu'il a), puis le jeton est retiré.",
+    "Deux symboles scientifiques identiques permettent de choisir un jeton Progrès sur le plateau."
+   ]
+  },
+  {
+   "titre": "Changement d'âge",
+   "liste": [
+    "Le joueur le plus faible militairement (le pion Conflit est de son côté) choisit qui commence l'âge suivant. Si le pion est au centre, c'est celui qui a joué en dernier qui choisit."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "liste": [
+    "Suprématie militaire : si le pion Conflit atteint la capitale adverse, tu gagnes tout de suite.",
+    "Suprématie scientifique : si tu réunis 6 symboles scientifiques différents sur 7 (le jeton Loi en donne un), tu gagnes tout de suite.",
+    "Victoire civile : sinon, à la fin de l'Âge III, on compte les points de la piste militaire (0, 2, 5 ou 10 selon la zone du pion), des bâtiments bleus, verts, jaunes et des Guildes, des Merveilles construites et des jetons Progrès, plus 1 point par lot de 3 pièces.",
+    "Jetons Progrès qui rapportent des points : Agriculture 4, Philosophie 7, Mathématiques 3 par jeton Progrès que tu possèdes (lui compris).",
+    "Le plus de points gagne. En cas d'égalité, gagne celui qui a le plus de points de bâtiments bleus. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À la fin, choisis comment la partie s'est terminée. Pour une suprématie, indique simplement le gagnant.",
+    "Pour un décompte, indique qui a le pion Conflit de son côté et dans quelle zone, puis tape pour chacun les points de ses bâtiments par couleur, de ses Guildes et de ses Merveilles, ses pièces et son nombre de jetons Progrès. Coche Agriculture, Philosophie et Mathématiques s'il les a : Clutch calcule le trésor et les jetons, et départage une égalité aux bâtiments bleus. Les totaux restent cachés jusqu'au podium."
+   ]
+  }
+ ]
+}
