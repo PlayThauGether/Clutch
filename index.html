@@ -1166,6 +1166,15 @@ body.kp-open .main { padding-bottom: 380px; }
 .tn-tv-clock .tn-clock.big { font-size:clamp(30px,3.6vw,68px); }
 #tn-tv .tn-dbl { flex-direction:row; align-items:flex-start; gap:3vw; }
 #tn-tv .tn-dbl-t { font-size:22px; }
+/* Interrupteur on/off (admin, choix du thème) */
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.toggle-switch{position:relative;display:inline-block;width:46px;height:28px;flex-shrink:0}
+.toggle-switch input{position:absolute;opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:rgba(255,255,255,.14);border-radius:999px;transition:background .2s;cursor:pointer}
+.toggle-slider::before{content:'';position:absolute;width:22px;height:22px;left:3px;top:3px;background:#fff;border-radius:50%;transition:transform .2s}
+.toggle-switch input:checked + .toggle-slider{background:var(--accent)}
+.toggle-switch input:checked + .toggle-slider::before{transform:translateX(18px)}
+.toggle-switch input:focus-visible + .toggle-slider{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -2143,6 +2152,7 @@ const CHANGELOG = [
     'Nouveau jeu : Great Western Trail. Les 11 catégories du bloc de score, avec le calcul des bonus des Chefs de gare.',
     'Nouveaux jeux : Everdell et Wyrmspan, avec leurs départages officiels.',
     'Small World : en cas d\'égalité en tête, Clutch applique le départage officiel (le plus de pions de Peuple sur le plateau).',
+    'Musique : certains jeux ont maintenant leur propre musique, lancée pendant la partie. Tu peux la couper dans le choix du thème.',
     'Tournois : l\'écran TV est mieux protégé contre les données piégées.'
   ] },
   { v: '1.3', date: '14 décembre 2026', items: [
@@ -2500,6 +2510,7 @@ function showView(name, keep) {
   if (name === 'regles') reglesRender();
   if (name === 'home')    { checkRestoreSession(); setTimeout(newsCheck, 400); }
   designAfterView(name);
+  try { musicSync(); } catch (e) {}
 }
 
 function switchScoresTab(tab) {
@@ -14799,6 +14810,7 @@ function renderAdminGames() {
       const rulesUrl = ov.rules    || g.rules || '';
       const videoUrl = ov.video    || '';
       const linksTxt = gameLinks(ov.links).map(l => l.t + ' | ' + l.u).join('\n');
+      const musicId  = typeof ov.music === 'string' ? ov.music : '';
       return `<div class="admin-settings-card">
         <div class="admin-settings-title">${esc(g.name)}</div>
         <div class="admin-field-row">
@@ -14836,6 +14848,14 @@ function renderAdminGames() {
           <textarea class="field" style="font-size:12px;padding:8px 12px;min-height:64px;resize:vertical;width:100%;box-sizing:border-box"
             id="admin-links-${g.id}" placeholder="Vidéo de l'extension | https://youtu.be/...&#10;Règle de l'extension | https://..."
             onchange="saveGameOverride('${g.id}')">${esc(linksTxt)}</textarea>
+        </div>
+        <div class="admin-field-row">
+          <div class="admin-label">Musique du jeu</div>
+          <select class="field" style="font-size:13px;padding:8px 12px" id="admin-music-${g.id}" onchange="saveGameOverride('${g.id}')">
+            <option value="">Aucune (le thème choisi par le joueur)</option>
+            ${audioTracks.map(t => `<option value="${esc(t.id)}"${t.id === musicId ? ' selected' : ''}>${esc(t.name)}</option>`).join('')}
+            ${musicId && !audioTracks.some(t => t.id === musicId) ? '<option value="" selected>Thème supprimé : choisis-en un autre</option>' : ''}
+          </select>
         </div>
         <div class="admin-field-row" style="margin-bottom:0">
           <div class="toggle-row">
@@ -14877,7 +14897,9 @@ function saveGameOverride(gameId) {
   const revEl  = document.getElementById('admin-reveal-' + gameId);
   const reveal = revEl ? revEl.checked : GAMES[gameId].reveal;
   const lk     = parseGameLinks(document.getElementById('admin-links-' + gameId)?.value);
-  const data  = { name, desc, maxPlayers: maxP, rules, reveal, video, links: lk.links };
+  const musicSel = document.getElementById('admin-music-' + gameId);
+  const music  = musicSel && SAFE_KEY.test(musicSel.value) ? musicSel.value : '';
+  const data  = { name, desc, maxPlayers: maxP, rules, reveal, video, links: lk.links, music };
   db.ref(REF + '/game_overrides/' + gameId).set(data).then(() => {
     GAMES[gameId].links = lk.links;
     if (lk.bad) setTimeout(() => toast(lk.bad + ' ligne' + (lk.bad > 1 ? 's ignorées' : ' ignorée') + ' : lien invalide'), 1600);
@@ -14887,6 +14909,7 @@ function saveGameOverride(gameId) {
     GAMES[gameId].maxPlayers = maxP;
     if (rules) GAMES[gameId].rules = rules;
     GAMES[gameId].video = safeUrl(video) || '';
+    GAMES[gameId].music = music;
     toast('Jeu mis à jour !');
     renderGameGrid();
   });
@@ -14932,7 +14955,7 @@ function applyGameOverrides(ovs) {
   ovs = (ovs && typeof ovs === 'object') ? ovs : {};
   Object.keys(GAMES).forEach(id => {
     const b = GAME_BASE[id]; if (!b) return;
-    Object.assign(GAMES[id], { name: b.name, desc: b.desc, maxPlayers: b.maxPlayers, rules: b.rules, reveal: b.reveal, video: '', links: [] });
+    Object.assign(GAMES[id], { name: b.name, desc: b.desc, maxPlayers: b.maxPlayers, rules: b.rules, reveal: b.reveal, video: '', links: [], music: '' });
   });
   Object.keys(ovs).forEach(id => {
     if (!GAMES[id]) return;
@@ -14946,7 +14969,9 @@ function applyGameOverrides(ovs) {
     if (safeUrl(ov.video))       GAMES[id].video      = safeUrl(ov.video);
     GAMES[id].links = gameLinks(ov.links);
     if (typeof ov.reveal === 'boolean') GAMES[id].reveal = ov.reveal;
+    if (typeof ov.music === 'string' && SAFE_KEY.test(ov.music)) GAMES[id].music = ov.music;
   });
+  try { musicSync(); } catch (e) {}
 }
 function gameCacheRead() {
   try { const c = JSON.parse(localStorage.getItem(GAME_CACHE_KEY) || 'null'); return (c && typeof c === 'object') ? c : null; } catch (e) { return null; }
@@ -15483,30 +15508,123 @@ function loadUserSessions() {
 // ============================================================
 let audioTracks  = [];
 let activeThemeIdx = -1;
+let _audioListening = false;
+// Lien d'un fichier audio : http(s) ou fichier du site (audio/xxx.mp3)
+function audioUrl(u) {
+  const s = String(u == null ? '' : u).trim();
+  if (/^https?:\/\/[^\s"'<>]+$/i.test(s)) return s;
+  if (/^(\.\/)?[a-z0-9_\-\/]+\.(mp3|ogg|m4a|wav|aac)$/i.test(s)) return s;
+  return '';
+}
 
 function loadAudioConfig() {
+  if (_audioListening) return; // un seul écouteur : les changements de l'admin arrivent tout seuls
+  _audioListening = true;
   db.ref(REF + '/audio').on('value', snap => {
     const data = snap.val() || {};
-    audioTracks = Object.values(data.tracks || {}).sort((a,b) => (a.order||0)-(b.order||0));
+    audioTracks = Object.entries(data.tracks || {})
+      .filter(([id, t]) => SAFE_KEY.test(id) && t && typeof t === 'object')
+      .map(([id, t]) => ({ id, name: cleanText(t.name, 40) || 'Thème', url: audioUrl(t.url), order: Number(t.order) || 0 }))
+      .sort((a, b) => a.order - b.order);
     // Restaurer le thème sauvegardé, sinon démarrer le premier thème de la liste
     const saved = parseInt(localStorage.getItem('ptg_theme') || '-1');
-    if (saved >= 0 && audioTracks[saved]) {
-      activeThemeIdx = saved;
-      playTheme(saved);
-    } else if (audioTracks.length > 0) {
+    if (localStorage.getItem('ptg_theme') === '-1') activeThemeIdx = -1;
+    else if (saved >= 0 && audioTracks[saved]) activeThemeIdx = saved;
+    else if (audioTracks.length > 0) {
       const medievalIdx = audioTracks.findIndex(t => t.name.toLowerCase().includes('medieval'));
-      const defaultIdx = medievalIdx >= 0 ? medievalIdx : 0;
-      activeThemeIdx = defaultIdx;
-      playTheme(defaultIdx);
+      activeThemeIdx = medievalIdx >= 0 ? medievalIdx : 0;
     }
-    updateThemeBtn();
+    musicSync();
   });
+}
+
+// ---------- Musique propre à chaque jeu ----------
+// Pendant une partie, le jeu peut avoir sa musique (choisie dans l'admin). En revenant à l'accueil,
+// on retrouve le thème choisi par le joueur. « Silence » coupe tout. Le joueur peut désactiver la
+// musique des jeux, ou choisir un autre thème pendant une partie (il est gardé jusqu'à la fin de celle-ci).
+let _musicKeepThemeFor = null; // id de la partie où le joueur a choisi un autre thème
+function gameMusicOn() { return localStorage.getItem('ptg_game_music') !== '0'; }
+function gameMusicTrack(gid) {
+  const g = GAMES[gid];
+  return (g && g.music && audioTracks.find(t => t.id === g.music && t.url)) || null;
+}
+function musicWanted() {
+  if (activeThemeIdx < 0) return null; // Silence
+  const v = document.getElementById('view-game');
+  const inGame = v && v.classList.contains('active') && session && session.gameId;
+  if (inGame && gameMusicOn() && _musicKeepThemeFor !== session.id) {
+    const t = gameMusicTrack(session.gameId);
+    if (t) return t;
+  }
+  const t = audioTracks[activeThemeIdx];
+  return t && t.url ? t : null;
+}
+function musicSync() {
+  const audio = document.getElementById('bg-audio');
+  if (!audio) return;
+  const t = musicWanted();
+  if (!t) { stopTheme(); updateThemeBtn(); return; }
+  if (audio.dataset.track !== t.id || !audio.src) {
+    audio.dataset.track = t.id;
+    audio.src = t.url;
+    audio.loop = true;
+    audio.volume = 0.5;
+    if (document.visibilityState !== 'hidden') musicTryPlay(audio);
+  } else if (audio.paused && document.visibilityState !== 'hidden') {
+    musicTryPlay(audio);
+  }
+  updateThemeBtn();
+}
+// Les navigateurs bloquent le son tant qu'on n'a pas touché l'écran : si le lancement est refusé,
+// on relance la musique au premier toucher (ou à la première touche du clavier).
+let _musicNeedsGesture = false;
+function musicTryPlay(audio) {
+  try {
+    const pr = audio.play();
+    if (pr && typeof pr.then === 'function') pr.then(() => { _musicNeedsGesture = false; }, () => { _musicNeedsGesture = true; });
+  } catch (e) { _musicNeedsGesture = true; }
+}
+function musicOnGesture() {
+  if (!_musicNeedsGesture || document.visibilityState === 'hidden') return;
+  const audio = document.getElementById('bg-audio');
+  if (!audio || !musicWanted()) return;
+  if (!audio.dataset.track) { _musicNeedsGesture = false; musicSync(); return; } // fichier en erreur : on le recharge
+  if (audio.getAttribute('src') && audio.paused) musicTryPlay(audio);
+}
+['pointerdown', 'touchend', 'keydown'].forEach(ev => document.addEventListener(ev, musicOnGesture, { capture: true, passive: true }));
+// Fichier qui n'a pas pu se charger (réseau coupé au lancement) : on le recharge au prochain toucher
+(function () {
+  const a = document.getElementById('bg-audio');
+  let retries = 0;
+  if (a) {
+    a.addEventListener('error', () => { if (a.getAttribute('src') && retries < 3) { retries++; _musicNeedsGesture = true; delete a.dataset.track; } });
+    a.addEventListener('playing', () => { retries = 0; });
+  }
+})();
+function toggleGameMusic(on) {
+  localStorage.setItem('ptg_game_music', on ? '1' : '0');
+  musicSync();
+  openThemePicker();
 }
 
 function openThemePicker() {
   const list = document.getElementById('theme-list');
   if (!list) return;
-  list.innerHTML = [
+  const playing = musicWanted();
+  const anyGameMusic = Object.values(GAMES).some(g => gameMusicTrack(g.id));
+  const gameRow = anyGameMusic ? `<div class="toggle-row" style="padding:4px 2px 10px">
+      <div>
+        <div style="font-size:14px;font-weight:600;color:var(--text)">Musique propre à chaque jeu</div>
+        <div style="font-size:12px;color:var(--text-3)">Pendant une partie, le jeu lance sa musique</div>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" ${gameMusicOn() ? 'checked' : ''} onchange="toggleGameMusic(this.checked)">
+        <span class="toggle-slider"></span>
+      </label>
+    </div>` : '';
+  const gameNow = playing && audioTracks.indexOf(playing) !== activeThemeIdx && activeThemeIdx >= 0
+    ? `<div style="font-size:12px;color:var(--text-2);margin:0 2px 10px">Musique du jeu en cours : <strong style="color:var(--accent)">${esc(playing.name)}</strong>. Choisis un thème pour la remplacer pendant cette partie.</div>` : '';
+  list.innerHTML = gameRow + gameNow + [
     { name: 'Silence', url: '', idx: -1 },
     ...audioTracks.map((t, i) => ({ ...t, idx: i }))
   ].map(t => {
@@ -15528,27 +15646,21 @@ function openThemePicker() {
 function selectTheme(idx) {
   activeThemeIdx = idx;
   localStorage.setItem('ptg_theme', idx);
-  if (idx < 0) {
-    stopTheme();
-  } else {
-    playTheme(idx);
-  }
-  updateThemeBtn();
+  // Choix fait pendant une partie : ce thème remplace la musique du jeu jusqu'à la fin de la partie
+  const v = document.getElementById('view-game');
+  if (idx >= 0 && v && v.classList.contains('active') && session && session.id) _musicKeepThemeFor = session.id;
+  musicSync();
 }
 
 function playTheme(idx) {
   if (!audioTracks[idx]) return;
-  const audio = document.getElementById('bg-audio');
-  if (!audio) return;
-  audio.src = audioTracks[idx].url;
-  audio.loop = true;
-  audio.volume = 0.5;
-  audio.play().catch(() => {});
+  activeThemeIdx = idx;
+  musicSync();
 }
 
 function stopTheme() {
   const audio = document.getElementById('bg-audio');
-  if (audio) { audio.pause(); audio.src = ''; }
+  if (audio) { audio.pause(); audio.removeAttribute('src'); audio.load(); delete audio.dataset.track; }
 }
 
 // Musique coupée dès qu'on quitte l'appli (arrière-plan, autre appli, écran verrouillé),
@@ -15556,12 +15668,12 @@ function stopTheme() {
 let _musicPausedByHide = false;
 function musicOnHide() {
   const audio = document.getElementById('bg-audio');
-  if (audio && audio.src && !audio.paused) { audio.pause(); _musicPausedByHide = true; }
+  if (audio && audio.getAttribute('src') && !audio.paused) { audio.pause(); _musicPausedByHide = true; }
   try { if (raceSfx.ctx && raceSfx.ctx.state === 'running') raceSfx.ctx.suspend(); } catch (e) {}
 }
 function musicOnShow() {
   const audio = document.getElementById('bg-audio');
-  if (_musicPausedByHide && audio && audio.src && activeThemeIdx >= 0) audio.play().catch(() => {});
+  if (_musicPausedByHide && audio && audio.getAttribute('src') && activeThemeIdx >= 0) musicTryPlay(audio);
   _musicPausedByHide = false;
   try { if (raceSfx.ctx && raceSfx.ctx.state === 'suspended' && raceSfx.on()) raceSfx.ctx.resume(); } catch (e) {}
 }
@@ -15572,9 +15684,10 @@ function updateThemeBtn() {
   const btn = document.getElementById('music-toggle-btn');
   const lbl = document.getElementById('music-btn-label');
   if (!btn) return;
-  if (activeThemeIdx >= 0 && audioTracks[activeThemeIdx]) {
+  const playing = musicWanted();
+  if (playing) {
     btn.className = 'music-header-btn playing';
-    if (lbl) lbl.textContent = audioTracks[activeThemeIdx].name;
+    if (lbl) lbl.textContent = playing.name;
   } else {
     btn.className = 'music-header-btn';
     if (lbl) lbl.textContent = 'Thème';
@@ -15608,6 +15721,7 @@ function showAdminMusicSection() {
         </div>
         <input class="field" style="font-size:12px;padding:7px 10px" placeholder="URL du fichier MP3..."
           value="${esc(t.url || '')}" id="atrack-url-${id}" onchange="saveTheme('${id}')">
+        ${(() => { const used = Object.values(GAMES).filter(g => g.music === id).map(g => g.name); return used.length ? `<div style="font-size:11px;color:var(--text-3)">Musique de : ${esc(used.join(', '))}</div>` : ''; })()}
       </div>`).join('');
   });
 }
@@ -15621,7 +15735,7 @@ function adminAddTheme() {
 function saveTheme(id) {
   const name = document.getElementById('atrack-name-' + id)?.value.trim() || '';
   const url  = document.getElementById('atrack-url-'  + id)?.value.trim() || '';
-  db.ref(REF + '/audio/tracks/' + id).set({ name, url })
+  db.ref(REF + '/audio/tracks/' + id).update({ name, url })
     .then(() => { toast('Thème sauvegardé !'); loadAudioConfig(); });
 }
 
