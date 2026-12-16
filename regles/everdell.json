@@ -1,0 +1,58 @@
+{
+ "id": "everdell",
+ "maj": "2026-12-16",
+ "source": "Règle officielle Starling Games (VF)",
+ "infos": {
+  "joueurs": "1 à 4",
+  "duree": "",
+  "age": ""
+ },
+ "intro": "Dans la vallée d'Everdell, vous placez vos ouvriers pour récolter des ressources, puis vous jouez des cartes Créature et Construction pour bâtir votre ville forestière. La partie se termine quand tout le monde a fini l'automne, et le plus de points gagne.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Placez le plateau et l'Arbre éternel, les ressources (brindilles, résine, galets, baies) et les jetons Point.",
+    "Posez les cartes Forêt sur les clairières : 3 à 2 joueurs, 4 à 3 ou 4 joueurs.",
+    "Posez les 4 tuiles Événement de base, et 4 cartes Événement spécial tirées au hasard sur l'Arbre éternel.",
+    "Mélangez les cartes et révélez-en 8 dans la Prairie.",
+    "Chacun commence avec 2 ouvriers. Le premier joueur prend 5 cartes, le deuxième 6, le troisième 7, le quatrième 8.",
+    "Chacun place ses 4 autres ouvriers sur l'Arbre éternel : 1 au printemps, 1 en été et 2 en automne."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Tu fais une seule de ces trois actions :"
+   ],
+   "liste": [
+    "Placer un ouvrier sur un lieu libre et prendre aussitôt ce qu'il donne. Un lieu exclusif n'accueille qu'un ouvrier, un lieu partagé en accepte plusieurs. Les ouvriers servent aussi aux cartes Destination, aux Événements et, en automne seulement, au Voyage.",
+    "Jouer une carte de ta main ou de la Prairie en payant son coût. Une Créature est gratuite si sa Construction est dans ta ville (on pose alors un jeton Occupé sur la Construction, une seule fois).",
+    "Se préparer pour la saison, si tous tes ouvriers sont placés : tu les récupères, tu gagnes le ou les ouvriers de la saison suivante et son bonus (production au printemps et en automne, 2 cartes de la Prairie en été)."
+   ]
+  },
+  {
+   "titre": "Règles de ville",
+   "liste": [
+    "Ta ville a 15 cases ; les Événements n'en prennent pas.",
+    "Plusieurs exemplaires d'une carte commune sont permis, mais une seule de chaque carte unique.",
+    "8 cartes en main au maximum.",
+    "Un seul joueur peut réussir chaque Événement : il faut remplir toutes les conditions et payer en y plaçant son ouvrier."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "liste": [
+    "Quand tu as fini l'automne et que tu ne peux plus (ou ne veux plus) agir, tu passes. Les autres continuent jusqu'à ce que tout le monde ait passé.",
+    "Chacun additionne : la valeur de base de ses cartes, ses jetons Point, les bonus de ses cartes Prospérité violettes, ses points de Voyage et ses Événements. Exemple de la règle : 22 + 14 + 10 + 4 + 12 = 62.",
+    "En cas d'égalité, celui qui a réalisé le plus d'Événements gagne, puis celui qui a le plus de ressources restantes. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape les cinq catégories de points, puis le nombre d'Événements réalisés et de ressources restantes : Clutch s'en sert pour départager une égalité dans l'ordre de la règle. Clutch compte les parties de 2 à 4 joueurs."
+   ]
+  }
+ ]
+}

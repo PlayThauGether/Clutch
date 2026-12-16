@@ -1,0 +1,82 @@
+{
+ "id": "draftosaurus",
+ "maj": "2026-12-15",
+ "source": "Règle officielle Ankama",
+ "infos": {
+  "joueurs": "2 à 5",
+  "duree": "",
+  "age": ""
+ },
+ "intro": "Chacun remplit son zoo de dinosaures en se passant les figurines de main en main. Chaque Enclos a sa règle de placement et sa façon de rapporter des points.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Chacun prend un plateau Zoo, tous sur la même face. Pour les premières parties, jouez la face été.",
+    "Mettez dans le sac : les 60 dinosaures à 5 joueurs, 48 à 4 joueurs (2 de chaque espèce restent dans la boîte), 36 à 3 joueurs (4 de chaque espèce restent dans la boîte).",
+    "Le plus jeune prend le dé de contrainte."
+   ]
+  },
+  {
+   "titre": "Déroulement",
+   "etapes": [
+    "La partie dure 2 manches de 6 tours. Au début de chaque manche, chacun pioche 6 dinosaures en secret.",
+    "Le joueur qui a le dé le lance. Puis chacun choisit un dinosaure, tout le monde les révèle en même temps et les place dans son Zoo. Tous, sauf celui qui a lancé le dé, respectent la contrainte.",
+    "On peut toujours placer son dinosaure dans la Rivière à la place.",
+    "Chacun passe le reste de sa main à gauche, le dé aussi, et on recommence jusqu'à 6 dinosaures placés. Puis la deuxième manche se joue pareil."
+   ]
+  },
+  {
+   "titre": "Le dé de contrainte",
+   "liste": [
+    "Forêt ou Plaine : dans un Enclos de cette zone.",
+    "Côté toilettes ou côté cafétéria : à droite ou à gauche de la Rivière.",
+    "Enclos vide : dans un de tes Enclos vides.",
+    "Attention au T. rex : dans un Enclos sans T. rex."
+   ]
+  },
+  {
+   "titre": "Les Enclos (face été)",
+   "liste": [
+    "Forêt des Similaires : une seule espèce, de gauche à droite. 2, 4, 8, 12, 18 ou 24 points pour 1 à 6 dinosaures.",
+    "Plaine des Différences : que des espèces différentes, de gauche à droite. 1, 3, 6, 10, 15 ou 21 points pour 1 à 6 dinosaures.",
+    "Prairie des Amoureux : n'importe quels dinosaures. 5 points par couple de même espèce.",
+    "Trio des bois : jusqu'à 3 dinosaures. 7 points s'il y en a exactement 3.",
+    "Roi de la Jungle : un seul dinosaure. 7 points si aucun Zoo adverse n'a plus de dinosaures de cette espèce que le tien.",
+    "Île du Solitaire : un seul dinosaure. 7 points s'il est le seul de son espèce dans ton Zoo.",
+    "Rivière : 1 point par dinosaure. Ce n'est pas un Enclos.",
+    "T. rex : chaque Enclos avec au moins un T. rex rapporte 1 point de plus."
+   ]
+  },
+  {
+   "titre": "Les Enclos (face hiver)",
+   "liste": [
+    "Bois Bien Ordonné : deux espèces en alternance, de gauche à droite. Points selon le nombre de dinosaures, indiqués sur le plateau.",
+    "Pont des Amoureux : deux sous-Enclos de part et d'autre de la Rivière. 6 points par couple de même espèce avec un membre de chaque côté.",
+    "Pyramide : jusqu'à 6 dinosaures, 3 en bas, 2 au milieu, 1 en haut, sans deux dinosaures de même espèce côte à côte. Points selon le nombre et la position, indiqués sur le plateau.",
+    "Point de vue : un seul dinosaure. 2 points par dinosaure de cette espèce dans le Zoo de ton voisin de droite.",
+    "Zone de quarantaine : un seul dinosaure, que tu déplaces en fin de partie dans un autre Enclos ou dans la Rivière avant de compter.",
+    "La Rivière et le bonus du T. rex fonctionnent comme en été."
+   ]
+  },
+  {
+   "titre": "À 2 joueurs",
+   "liste": [
+    "2 dinosaures de chaque espèce restent dans la boîte. On joue 4 manches : chacun pioche 6 dinosaures mais n'en place que 3. À chaque tour, on place un dinosaure, on en remet un dans la boîte, puis on échange les mains. La contrainte ne s'applique qu'à celui qui n'a pas lancé le dé."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "liste": [
+    "Après la dernière manche, chacun a 12 dinosaures. Le plus de points gagne.",
+    "En cas d'égalité, celui qui a le moins de T. rex gagne. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Choisis la face des plateaux, puis tape pour chacun ce qu'il y a dans ses Enclos : Clutch applique les barèmes. En hiver, tape directement les points du Bois Bien Ordonné et de la Pyramide lus sur le plateau. Indique aussi le nombre total de T. rex pour départager une égalité."
+   ]
+  }
+ ]
+}

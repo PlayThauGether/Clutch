@@ -1,0 +1,57 @@
+{
+ "id": "cascadia",
+ "maj": "2026-12-15",
+ "source": "Règle officielle Lucky Duck Games",
+ "infos": {
+  "joueurs": "1 à 4",
+  "duree": "",
+  "age": "10 ans et +"
+ },
+ "intro": "Chacun construit son coin de nature du nord-ouest de l'Amérique avec des tuiles Habitat et des jetons Faune. On marque des points avec les animaux, selon les cartes Décompte tirées pour la partie, et avec les plus grands ensembles de chaque habitat.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Mettez les 100 jetons Faune dans le sac.",
+    "Prenez au hasard 43 tuiles Habitat à 2 joueurs, 63 à 3 joueurs, 83 à 4 joueurs (20 par joueur + 3), face cachée.",
+    "Tirez au hasard une carte Décompte de la faune pour chacune des 5 espèces et posez-les au centre. Pour une première partie, prenez les cartes A.",
+    "Chacun prend une tuile Habitat de départ au hasard.",
+    "Révélez 4 tuiles Habitat et associez à chacune un jeton Faune tiré du sac : cela forme 4 lots. Formez une réserve de jetons Nature.",
+    "Celui qui a vu le plus récemment un des animaux du jeu commence."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "etapes": [
+    "Surpopulation : si les 4 jetons Faune proposés sont de la même espèce, on les remplace tous automatiquement (cela peut se répéter). S'il y en a 3 identiques, tu peux les remplacer, une seule fois par tour.",
+    "Prends un lot (une tuile et le jeton qui va avec). En dépensant un jeton Nature, tu peux à la place prendre n'importe quelle tuile avec n'importe quel jeton, ou remplacer autant de jetons Faune que tu veux.",
+    "Pose la tuile à côté d'au moins une de tes tuiles. Les habitats n'ont pas besoin de correspondre, mais ça rapporte des points.",
+    "Pose le jeton Faune sur une de tes tuiles libres qui montre ce symbole, ou remets-le dans le sac. Sur une tuile Habitat idéal (un seul symbole), tu gagnes un jeton Nature.",
+    "Complète les lots avec une nouvelle tuile et un nouveau jeton."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "liste": [
+    "La partie s'arrête quand il n'y a plus de tuile pour compléter les lots, après 20 tours chacun."
+   ]
+  },
+  {
+   "titre": "Décompte",
+   "liste": [
+    "Faune : chaque espèce marque selon sa carte Décompte (groupes d'ours, lignes de wapitis, bancs de saumons, buses isolées, voisins des renards...).",
+    "Habitats : 1 point par tuile du plus grand ensemble de chaque type (montagne, forêt, prairie, marais, rivière).",
+    "Bonus de majorité, pour chaque type d'habitat. À 2 joueurs : 2 points pour le plus grand ensemble, 1 point chacun en cas d'égalité, rien pour le deuxième.",
+    "À 3 ou 4 joueurs : 3 points pour le plus grand ensemble et 1 point pour le deuxième. À égalité au premier rang, 2 points chacun à deux, 1 point chacun à trois ou quatre, et pas de deuxième. À égalité au deuxième rang, personne ne marque.",
+    "1 point par jeton Nature restant.",
+    "Le plus de points gagne. En cas d'égalité, celui qui a le plus de jetons Nature gagne. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape pour chacun les points de chaque espèce (lus sur les cartes Décompte), la taille de son plus grand ensemble pour chaque habitat et ses jetons Nature. Clutch compare les habitats entre les joueurs et calcule seul les bonus de majorité. Clutch compte les parties de 2 à 4 joueurs."
+   ]
+  }
+ ]
+}

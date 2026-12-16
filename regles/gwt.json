@@ -1,0 +1,67 @@
+{
+ "id": "gwt",
+ "maj": "2026-12-16",
+ "source": "Règle officielle eggertspiele (1re édition, VF)",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "",
+  "age": "12 ans et +"
+ },
+ "intro": "Éleveurs texans du 19e siècle, vous menez votre troupeau le long d'un parcours jusqu'à Kansas City, d'où vous l'expédiez en train vers d'autres villes. En chemin, vous construisez des bâtiments, recrutez des travailleurs, achetez du bétail et développez les gares. Tous les points de victoire se comptent à la fin, sur le bloc de score.",
+ "sections": [
+  {
+   "titre": "Ton tour",
+   "etapes": [
+    "Déplacer ton éleveur vers un autre lieu du parcours, toujours vers Kansas City. Chaque lieu traversé (bâtiment, Danger ou Tipi) compte pour un déplacement ; les cases vides ne comptent pas. Ta limite est de 3 ou 4 en début de partie et peut augmenter. En passant sur une main verte ou noire, tu paies une taxe.",
+    "Faire l'action du lieu : sur un bâtiment neutre ou un des tiens, chacune de ses actions Lieu une fois, ou à la place une action de soutien simple ; sur un bâtiment adverse, un Danger ou un Tipi, seulement une action de soutien simple.",
+    "Compléter ta main jusqu'à ta limite (4 cartes au départ, 6 au plus)."
+   ]
+  },
+  {
+   "titre": "Kansas City",
+   "texte": [
+    "En arrivant à Kansas City, tu fais les 5 phases dans l'ordre :"
+   ],
+   "etapes": [
+    "Prévision 1, 2 et 3 : choisis à chaque fois une tuile (Travailleur, Danger ou Tipi) et place-la sur le plateau.",
+    "Revenu : révèle ta main et additionne la valeur d'élevage de chaque race différente (une seule fois par race), plus les certificats que tu choisis d'utiliser. Prends autant de dollars, puis défausse toute ta main.",
+    "Livraison : place un disque de ton plateau sur une ville et paie les éventuels frais de transport. Ton éleveur repart ensuite du début du parcours."
+   ],
+   "apres": [
+    "Plus ta main contient de races différentes à forte valeur d'élevage, plus tu gagnes d'argent."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "liste": [
+    "Elle est déclenchée quand un joueur place une tuile Travailleur sur la dernière case du marché de l'emploi pendant la phase 2 ou 3 de Kansas City. Il prend le jeton Marché de l'emploi et termine son tour : c'est son dernier.",
+    "Chaque autre joueur joue encore un dernier tour, puis on passe au décompte."
+   ]
+  },
+  {
+   "titre": "Décompte (11 catégories)",
+   "etapes": [
+    "1 point par tranche complète de 5 $.",
+    "Les points des tuiles Bâtiment que tu as placées.",
+    "Les points débloqués sur les villes, négatifs compris (Kansas City retire 6 points). Ceux des flèches vertes ne comptent que si tu as un disque dans les deux villes voisines.",
+    "Les points à côté de chaque gare où tu as un disque.",
+    "La somme des points de tes tuiles Danger.",
+    "Les points visibles sur toutes tes cartes Bétail (main, pioche et défausse).",
+    "Les cartes Objectif : tu choisis de garder ou non celles encore dans ton troupeau, puis chaque carte de ta zone rapporte ses points si toutes ses conditions sont remplies, sinon elle retire ses points négatifs.",
+    "Les tuiles Chef de gare : 1 point par travailleur (imprimés compris), ou 3 points par paire de cartes Objectif, par paire de tuiles Danger, par paire Tipi vert et Tipi bleu, ou par paire de certificats, selon la tuile.",
+    "4 points par travailleur placé dans la 5e ou la 6e colonne de ton plateau.",
+    "3 points si tu as enlevé ton disque de l'emplacement concerné de ton plateau.",
+    "2 points pour le joueur qui a le jeton Marché de l'emploi."
+   ],
+   "apres": [
+    "Le plus de points gagne. En cas d'égalité, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape les points de chaque catégorie (Villes et Objectifs peuvent être négatifs) et ton argent en dollars. Pour les Chefs de gare, coche les tuiles que tu possèdes et donne les nombres demandés : Clutch calcule les bonus. Le jeton Marché de l'emploi ne peut aller qu'à un seul joueur."
+   ]
+  }
+ ]
+}

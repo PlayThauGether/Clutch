@@ -1,0 +1,56 @@
+{
+ "id": "fliptoons",
+ "maj": "2026-12-16",
+ "source": "Règle officielle Sylex (VF 1.00)",
+ "infos": {
+  "joueurs": "1 à 4",
+  "duree": "",
+  "age": ""
+ },
+ "intro": "Vous êtes des agents artistiques qui montent le casting d'une série animée. Chaque manche, vous révélez votre deck de Toons dans une grille et vous gagnez de la gloire, que vous dépensez pour recruter de nouveaux Toons ou renvoyer les moins bons. Dès qu'un joueur fait 30 de gloire, on passe à la Révélation finale.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Chacun prend une carte Référence, une carte Gloire et un deck de 6 cartes de départ : 2 Chenilles, 1 Mouffette, 1 Libellule, 1 Abeille et 1 Escargot. Gardez une place pour vos cartes renvoyées.",
+    "Posez les 5 cartes Prix face visible au centre, de la moins chère à la plus chère : 3, 4, 7, 10 et 15.",
+    "Mélangez les cartes Toon en un paquet face cachée. Révélez-en 5 et rangez-les par rang sous les cartes Prix, du plus bas à gauche au plus haut à droite : c'est le marché.",
+    "Posez la carte Choix de la Critique près du paquet et donnez la carte Premier Joueur au dernier à avoir regardé un dessin animé."
+   ]
+  },
+  {
+   "titre": "Une manche",
+   "etapes": [
+    "Révélation (tous en même temps) : mélange ton deck et révèle les cartes une par une dans une grille de 3 x 2, de gauche à droite, ligne du haut puis ligne du bas. Lis chaque carte avant la suivante : certaines agissent dès qu'on les pose.",
+    "Gloire (tous en même temps) : compte la gloire de chaque Toon de ta grille et indique ton total avec ta carte Référence. Il ne change plus avant d'être dépensé.",
+    "Marché (chacun son tour, à partir du premier joueur) : fais jusqu'à 2 actions. Recruter un Toon du marché, au prix de la carte Prix au-dessus, et le poser sur ton deck. Ou renvoyer un Toon visible de ta grille pour 5 de gloire : il sort définitivement de ton deck. Après chaque joueur, on complète le marché à 5 cartes et on le range par rang.",
+    "Nettoyage : chacun reprend sa grille sur son deck. La gloire non dépensée est perdue. La carte Premier Joueur passe au joueur suivant."
+   ]
+  },
+  {
+   "titre": "Précisions",
+   "liste": [
+    "On ne peut pas renvoyer un Toon si on a moins de 4 cartes en tout (deck et grille).",
+    "Les capacités ne touchent que ta grille, sauf mention contraire. Plusieurs capacités en même temps se résolvent de gauche à droite, en commençant par la ligne du haut.",
+    "Une carte face cachée n'a ni nom, ni rang, ni capacité, ni gloire.",
+    "Cartes adjacentes : elles partagent un côté, jamais en diagonale. Les cartes d'une même pile ne sont pas adjacentes entre elles, mais toutes sont adjacentes aux cases voisines.",
+    "À 2 joueurs, après le Marché du second joueur, on défausse les cartes aux deux bouts du marché, puis on le complète."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "liste": [
+    "Si au moins un joueur fait 30 de gloire ou plus pendant la phase Gloire, celui qui a le plus de gloire prend le Choix de la Critique : +3 pour la Révélation finale. Si plusieurs joueurs à 30 ou plus sont à égalité en tête, la carte retourne dans la boîte.",
+    "La manche se termine normalement, puis on fait la Révélation finale : tout le monde refait les phases Révélation et Gloire une dernière fois. Le joueur qui a le Choix de la Critique ajoute 3.",
+    "Le plus de gloire gagne. En cas d'égalité, les ex æquo récupèrent leurs cartes et refont Révélation et Gloire, jusqu'à ce qu'un vainqueur sorte.",
+    "Si le paquet Toon et le marché sont tous les deux épuisés, on termine la manche et on passe à la Révélation finale."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "À chaque manche, tape la gloire de chacun : Clutch montre qui est premier joueur et garde l'historique (la gloire ne s'additionne pas). Dès que quelqu'un fait 30 ou plus, Clutch annonce la Révélation finale et donne le Choix de la Critique. Tape ensuite la gloire de la Révélation finale : en cas d'égalité, Clutch lance un départage entre les seuls ex æquo. Clutch compte les parties de 2 à 4 joueurs."
+   ]
+  }
+ ]
+}

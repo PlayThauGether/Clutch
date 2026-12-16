@@ -1,0 +1,56 @@
+{
+ "id": "wyrmspan",
+ "maj": "2026-12-16",
+ "source": "Règle officielle Stonemaier Games (VF)",
+ "infos": {
+  "joueurs": "1 à 5",
+  "duree": "90 min",
+  "age": "14 ans et +"
+ },
+ "intro": "Vous excavez des cavernes et attirez des dragons pour les faire vivre dans votre sanctuaire. On gagne des points avec les dragons, les œufs, les ressources stockées, les cartes glissées, les objectifs de manche et la Guilde Draconique.",
+ "sections": [
+  {
+   "titre": "Déroulement",
+   "liste": [
+    "La partie dure 4 manches. Chacun joue à son tour jusqu'à ce qu'il décide de passer ; la manche s'arrête quand tout le monde a passé.",
+    "Au début de chaque manche, chacun gagne 6 pièces et 1 œuf, et le jeton Premier joueur passe au joueur suivant dans le sens horaire.",
+    "À la fin de chaque tour, on ne garde pas plus de 9 pièces, 9 cartes et 9 ressources."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "texte": [
+    "Choisis une action de ton plateau, places-y ton aventurier, paie son coût en pièce et en œufs, puis fais-la :"
+   ],
+   "liste": [
+    "Excaver : joue une carte Caverne de ta main sur l'espace vide le plus à gauche d'une de tes 3 cavernes.",
+    "Attirer : joue un dragon de ta main sur l'espace excavé le plus à gauche d'une caverne, en payant aussi son coût en ressources.",
+    "Explorer : avance ton aventurier dans une caverne et active les capacités devant lesquelles il passe."
+   ]
+  },
+  {
+   "titre": "Fin de manche",
+   "liste": [
+    "Les pièces et œufs posés sur les actions sont défaussés, puis les capacités « Une fois par manche » s'activent.",
+    "On établit le classement de l'objectif de la manche. Les ex æquo prennent la même place, et le joueur suivant prend la place d'après. Un joueur qui n'a rien pour cet objectif va sur « autres » (0 point)."
+   ]
+  },
+  {
+   "titre": "Décompte final",
+   "liste": [
+    "Les points de tes marqueurs sur la Guilde Draconique.",
+    "Les points imprimés sur tes dragons visibles, et leurs capacités Fin de partie.",
+    "1 point par œuf, par ressource stockée et par carte glissée, sauf indication contraire.",
+    "Les points de tes objectifs de manche.",
+    "1 point par pièce restante, et 1 point par groupe de 4 éléments en ta possession (ressources, cartes Dragon et cartes Caverne), arrondi à l'inférieur.",
+    "Le plus de points gagne. En cas d'égalité, celui qui a le plus de dragons visibles sur son plateau (sans les cartes glissées) gagne. Sinon, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape les points lus (Guilde, dragons, capacités Fin de partie, objectifs), puis tes œufs, ressources stockées, cartes glissées et pièces. Indique tes éléments restants : Clutch fait les groupes de 4. Le nombre de dragons visibles sert à départager une égalité. Clutch compte les parties de 2 à 5 joueurs."
+   ]
+  }
+ ]
+}

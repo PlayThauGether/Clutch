@@ -1,0 +1,84 @@
+{
+ "id": "scythe",
+ "maj": "2026-12-16",
+ "source": "Règle officielle Stonemaier Games (VF Matagot)",
+ "infos": {
+  "joueurs": "1 à 5",
+  "duree": "115 min",
+  "age": ""
+ },
+ "intro": "Chaque joueur dirige une faction de l'Europe de l'Est des années 1920. On explore, on produit, on construit, on déploie des mechas et on se bat pour devenir la faction la plus riche. La partie s'arrête dès qu'un joueur place sa 6e étoile, et c'est la fortune en pièces qui décide du vainqueur.",
+ "sections": [
+  {
+   "titre": "Ton tour",
+   "etapes": [
+    "Place ton pion Action sur une section de ton plateau Joueur différente de celle du tour précédent.",
+    "Fais l'action du haut de cette section, une fois (facultatif).",
+    "Fais l'action du bas de cette section, une fois (facultatif). Tu peux utiliser ce que l'action du haut vient de te rapporter pour payer celle du bas."
+   ],
+   "apres": [
+    "Il n'y a ni manche ni phase : on joue chacun son tour jusqu'à la fin de la partie."
+   ]
+  },
+  {
+   "titre": "Les étoiles",
+   "texte": [
+    "On place une étoile sur la Piste des Triomphes chaque fois qu'on remplit une de ces conditions (une seule fois chacune) :"
+   ],
+   "liste": [
+    "Achever ses 6 améliorations.",
+    "Déployer ses 4 mechas.",
+    "Construire ses 4 bâtiments.",
+    "Enrôler ses 4 recrues.",
+    "Placer ses 8 ouvriers sur le plateau.",
+    "Révéler une carte Objectif accomplie.",
+    "Remporter un combat (2 fois au plus).",
+    "Avoir 18 de Popularité.",
+    "Avoir 16 de Puissance."
+   ],
+   "apres": [
+    "Une étoile posée ne se perd jamais. La Saxonie n'a pas de limite d'étoiles pour les objectifs et les combats."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "liste": [
+    "La partie s'arrête immédiatement quand un joueur place sa 6e étoile, même s'il lui restait des choses à faire pendant ce tour."
+   ]
+  },
+  {
+   "titre": "Décompte",
+   "texte": [
+    "Chacun additionne ses pièces en main et les pièces de fin de partie. Ce que rapporte chaque catégorie dépend de sa Popularité :"
+   ],
+   "liste": [
+    "Popularité de 0 à 6 : 3 pièces par étoile, 2 par territoire, 1 par lot de 2 ressources.",
+    "Popularité de 7 à 12 : 4 par étoile, 3 par territoire, 2 par lot de 2 ressources.",
+    "Popularité de 13 à 18 : 5 par étoile, 4 par territoire, 3 par lot de 2 ressources.",
+    "Territoires : ceux où tu as ton personnage, un ouvrier, un mecha ou un bâtiment non occupé par une unité adverse, lacs compris. Les bases de départ ne comptent pas. L'Usine compte pour 3 territoires.",
+    "Ressources : celles qui se trouvent sur tes territoires contrôlés. Les ouvriers ne sont pas des ressources. Exemple : 13 ressources avec 10 de Popularité rapportent 12 pièces.",
+    "Tuile bonus Bâtiment : les pièces du bonus que tu as atteint, même si tu ne contrôles plus ces bâtiments."
+   ]
+  },
+  {
+   "titre": "Égalité",
+   "texte": [
+    "Le plus de pièces gagne. En cas d'égalité, on départage dans cet ordre :"
+   ],
+   "etapes": [
+    "Nombre d'ouvriers, mechas et bâtiments.",
+    "Puissance.",
+    "Popularité.",
+    "Nombre de ressources contrôlées.",
+    "Nombre de territoires contrôlés.",
+    "Nombre d'étoiles placées."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Tape tes pièces en main, ta Popularité, tes étoiles, tes territoires (sans l'Usine, que tu coches à part), ton nombre de ressources et le bonus Bâtiment. Clutch applique la bonne tranche de Popularité, fait les lots de 2 ressources et départage une égalité dans l'ordre de la règle. Clutch compte les parties de 2 à 5 joueurs."
+   ]
+  }
+ ]
+}

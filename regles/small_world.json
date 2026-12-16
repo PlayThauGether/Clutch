@@ -1,6 +1,6 @@
 {
  "id": "small_world",
- "maj": "2026-12-14",
+ "maj": "2026-12-16",
  "source": "Règle officielle Days of Wonder",
  "infos": {
   "joueurs": "2 à 5",
@@ -44,14 +44,16 @@
   {
    "titre": "Fin de partie",
    "texte": [
-    "Quand le compte-tours atteint la dernière case, c'est le dernier tour. Ensuite, chacun révèle ses jetons de victoire, et le plus riche gagne."
+    "Quand le compte-tours atteint la dernière case, c'est le dernier tour. Ensuite, chacun révèle ses jetons de victoire, et le plus riche gagne.",
+    "En cas d'égalité, celui qui a le plus de pions de Peuple sur le plateau (peuple actif et peuple en déclin) gagne."
    ]
   },
   {
    "titre": "Avec Clutch",
    "texte": [
     "Clutch suit le nombre de tours selon le nombre de joueurs et compte déjà les 5 jetons de départ de chacun.",
-    "À la fin de chaque tour, chaque joueur tape à son tour, en secret, ce qu'il a gagné : les jetons reçus, moins ceux payés pour sauter des combinaisons. Le bouton − permet un total négatif. Les scores restent cachés jusqu'aux résultats."
+    "À la fin de chaque tour, chaque joueur tape à son tour, en secret, ce qu'il a gagné : les jetons reçus, moins ceux payés pour sauter des combinaisons. Le bouton − permet un total négatif. Les scores restent cachés jusqu'aux résultats.",
+    "En cas d'égalité en tête, Clutch demande le nombre de pions de Peuple de chaque joueur à égalité et désigne le vainqueur."
    ]
   }
  ]

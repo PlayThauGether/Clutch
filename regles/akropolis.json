@@ -1,0 +1,63 @@
+{
+ "id": "akropolis",
+ "maj": "2026-12-15",
+ "source": "Règle officielle Gigamic",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "25 min",
+  "age": "8 ans et +"
+ },
+ "intro": "Chacun bâtit une cité grecque en hauteur avec des tuiles de trois hexagones. Les Quartiers rapportent des points s'ils sont bien placés, multipliés par les étoiles des Places de leur couleur.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Prenez les tuiles Cité du nombre de joueurs (voir au dos des tuiles) et formez 11 piles face cachée : 3 tuiles par pile à 2 joueurs, 4 à 3 joueurs, 5 à 4 joueurs.",
+    "Posez les tuiles restantes face visible en ligne : c'est le Chantier. En début de manche, il compte toujours 2 tuiles de plus que le nombre de joueurs.",
+    "Chacun prend une tuile de départ.",
+    "Le dernier à avoir gravi une colline prend le pion Architecte en Chef. Dans le sens horaire, les joueurs prennent 1, 2, 3 et 4 Pierres."
+   ]
+  },
+  {
+   "titre": "Ton tour",
+   "etapes": [
+    "Prends une tuile du Chantier : la première est gratuite, chaque tuile suivante coûte 1 Pierre de plus. Sans Pierre, tu prends la première.",
+    "Ajoute-la à ta cité. Au 1er niveau, elle touche une autre tuile par au moins un bord. Plus haut, elle repose entièrement sur des tuiles (pas de vide dessous) et chevauche au moins 2 tuiles différentes.",
+    "Chaque Carrière que tu recouvres te rapporte 1 Pierre."
+   ]
+  },
+  {
+   "titre": "Approvisionner le Chantier",
+   "liste": [
+    "Quand il ne reste qu'une tuile dans le Chantier, elle passe en première position et on retourne une nouvelle pile à côté. L'Architecte en Chef passe au joueur de gauche."
+   ]
+  },
+  {
+   "titre": "Les Quartiers",
+   "liste": [
+    "Un Quartier rapporte des points seulement s'il respecte sa condition et s'il y a au moins une Place de sa couleur dans la cité.",
+    "Habitations : seules celles du plus grand groupe d'Habitations comptent.",
+    "Marchés : aucun autre Marché à côté.",
+    "Casernes : en bordure de la cité.",
+    "Temples : complètement entourés.",
+    "Jardins : aucune contrainte.",
+    "Valeur d'un Quartier : 1 au 1er niveau, 2 au 2e niveau, 3 au 3e, et ainsi de suite. Une Place posée en hauteur ne rapporte pas plus."
+   ]
+  },
+  {
+   "titre": "Fin de partie et décompte",
+   "liste": [
+    "La partie s'arrête quand il ne reste qu'une tuile dans le Chantier et qu'il n'y a plus de pile. La dernière tuile n'est pas jouée.",
+    "Pour chaque type de Quartier : valeur des Quartiers bien placés × étoiles des Places de cette couleur. Exemple : 5 Habitations au 1er niveau et 2 au 2e valent 9, avec 3 étoiles cela fait 27 points.",
+    "Chaque Pierre rapporte 1 point.",
+    "Le plus de points gagne. En cas d'égalité, celui qui a le plus de Pierres gagne."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "Pour chaque type de Quartier, tape la valeur de tes Quartiers bien placés et le nombre d'étoiles de tes Places de cette couleur. Ajoute tes Pierres : Clutch fait les multiplications et départage une égalité aux Pierres."
+   ]
+  }
+ ]
+}

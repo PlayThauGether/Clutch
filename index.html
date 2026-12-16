@@ -1861,6 +1861,24 @@ const GAMES_DEF = {
     img:'', img_banner:'' },
   courtisans:    { id:'courtisans', reveal:true, rules:'', name:'Courtisans', emoji:'', desc:'Décompte final · familles et missions', maxPlayers: 5,
     img:'', img_banner:'' },
+  fliptoons:     { id:'fliptoons', reveal:false, rules:'', name:'FlipToons', emoji:'', desc:'Premier à 30 de gloire · 2 à 4 joueurs', maxPlayers: 4,
+    img:'', img_banner:'' },
+  scythe:        { id:'scythe', reveal:true, rules:'', name:'Scythe', emoji:'', desc:'Fortune finale selon la Popularité · 2 à 5 joueurs', maxPlayers: 5,
+    img:'', img_banner:'' },
+  gwt:           { id:'gwt', reveal:true, rules:'', name:'Great Western Trail', emoji:'', desc:'Les 11 catégories du bloc de score · 2 à 4 joueurs', maxPlayers: 4,
+    img:'', img_banner:'' },
+  everdell:      { id:'everdell', reveal:true, rules:'', name:'Everdell', emoji:'', desc:'Cartes, Événements et Voyage · 2 à 4 joueurs', maxPlayers: 4,
+    img:'', img_banner:'' },
+  wyrmspan:      { id:'wyrmspan', reveal:true, rules:'', name:'Wyrmspan', emoji:'', desc:'Dragons, œufs et Guilde · 2 à 5 joueurs', maxPlayers: 5,
+    img:'', img_banner:'' },
+  cascadia:      { id:'cascadia', reveal:true, rules:'', name:'Cascadia', emoji:'', desc:'Faune, habitats et majorités · 2 à 4 joueurs', maxPlayers: 4,
+    img:'', img_banner:'' },
+  akropolis:     { id:'akropolis', reveal:true, rules:'', name:'Akropolis', emoji:'', desc:'Quartiers × étoiles · 2 à 4 joueurs', maxPlayers: 4,
+    img:'', img_banner:'' },
+  draftosaurus:  { id:'draftosaurus', reveal:true, rules:'', name:'Draftosaurus', emoji:'', desc:'Enclos été ou hiver · 2 à 5 joueurs', maxPlayers: 5,
+    img:'', img_banner:'' },
+  greylune:      { id:'greylune', reveal:true, rules:'https://medias.sorryweare.fr/wp-content/uploads/2026/10/REGLES-GREYLUNE-236X236-FR-LIGHT.pdf', name:'Greylune', emoji:'', desc:'Décompte final · 2 à 4 joueurs', maxPlayers: 4,
+    img:'', img_banner:'' },
   sw_duel:       { id:'sw_duel', reveal:true, rules:'', name:'7 Wonders Duel', emoji:'', desc:'Suprématie ou décompte · 2 joueurs', maxPlayers: 2,
     img:'', img_banner:'' },
   sda_duel:      { id:'sda_duel', reveal:false, rules:'', name:'Le Seigneur des Anneaux : Duel pour la Terre du Milieu', emoji:'', desc:'Communauté contre Sauron · 2 joueurs', maxPlayers: 2,
@@ -2115,6 +2133,18 @@ function finishOnboarding() {
 // À chaque mise en ligne : ajouter une entrée EN HAUT de la liste, avec un numéro plus grand.
 // Les joueurs qui ont déjà l'app la voient à la prochaine ouverture ; les nouveaux, non.
 const CHANGELOG = [
+  { v: '1.4', date: '15 décembre 2026', items: [
+    'Nouveau jeu : Greylune. Tapez les PV de la piste, des Quêtes Héroïques, des Compagnons et des Objets, réglez Force et Magie : Clutch ajoute le bonus de compétences.',
+    'Nouveau jeu : Cascadia. Tapez les points de la faune et la taille de vos plus grands habitats : Clutch calcule les bonus de majorité entre les joueurs.',
+    'Nouveau jeu : Akropolis. Pour chaque type de Quartier, tapez la valeur et les étoiles : Clutch fait les multiplications.',
+    'Nouveau jeu : Draftosaurus, face été ou hiver. Tapez ce qu\'il y a dans chaque Enclos : Clutch applique le barème.',
+    'Nouveau jeu : FlipToons. Tapez la gloire de chaque manche : Clutch annonce la Révélation finale, donne le Choix de la Critique et organise le départage.',
+    'Nouveau jeu : Scythe. Clutch applique la grille de Popularité aux étoiles, territoires et ressources, et départage dans l\'ordre de la règle.',
+    'Nouveau jeu : Great Western Trail. Les 11 catégories du bloc de score, avec le calcul des bonus des Chefs de gare.',
+    'Nouveaux jeux : Everdell et Wyrmspan, avec leurs départages officiels.',
+    'Small World : en cas d\'égalité en tête, Clutch applique le départage officiel (le plus de pions de Peuple sur le plateau).',
+    'Tournois : l\'écran TV est mieux protégé contre les données piégées.'
+  ] },
   { v: '1.3', date: '14 décembre 2026', items: [
     'Nouveau jeu : 7 Wonders Duel. Suprématie militaire, scientifique ou décompte : Clutch calcule le trésor et les jetons Progrès, et départage aux bâtiments bleus.',
     'Nouveau jeu : Le Seigneur des Anneaux, Duel pour la Terre du Milieu. Pas de points : Clutch note le camp de chacun et la façon de gagner, et les stats comptent les victoires de la Communauté et de Sauron.',
@@ -2943,6 +2973,9 @@ function startGame() {
   if (g.id === 'batisseurs')    initBatisseurs();
   if (g.id === 'courtisans')    initCourtisans();
   if (g.id === 'sw_duel')       initSwDuel();
+  if (g.id === 'greylune')      initGreylune();
+  if (FS_DEFS[g.id])            initFs(g.id);
+  if (g.id === 'fliptoons')     initFlipToons();
   if (g.id === 'sda_duel')      initSdaDuel();
   showView('game');
   renderCurrentManche();
@@ -5401,6 +5434,9 @@ function renderCurrentManche() {
   if (session.gameId === 'batisseurs')    renderBatisseurs();
   if (session.gameId === 'courtisans')    renderCourtisans();
   if (session.gameId === 'sw_duel')       renderSwDuel();
+  if (session.gameId === 'greylune')      renderGreylune();
+  if (FS_DEFS[session.gameId])            renderFs(session.gameId);
+  if (session.gameId === 'fliptoons')     renderFlipToons();
   if (session.gameId === 'sda_duel')      renderSdaDuel();
   saveCurrentSession();
 }
@@ -5523,6 +5559,8 @@ function finishGame(gameId) {
   if (gameId === 'courtisans' && courtMissionMissing(session).length) { toast('Missions à compléter : ' + courtMissionMissing(session).map(p => p.name).join(', ')); renderCourtisans(); return; }
   if (gameId === 'sw_duel' && duelMissing(session)) { toast(duelMissing(session)); renderSwDuel(); return; }
   if (gameId === 'sda_duel' && sdaMissing(session)) { toast(sdaMissing(session)); renderSdaDuel(); return; }
+  if (gameId === 'fliptoons' && ftMissing(session)) { toast(ftMissing(session)); renderFlipToons(); return; }
+  if (gameId === 'small_world' && swTieMissing(session)) { swAskTie(); return; }
   let results = [];
   const { players, data } = session;
 
@@ -5536,6 +5574,9 @@ function finishGame(gameId) {
   if (gameId === 'batisseurs') results = batisseursResults();
   if (gameId === 'courtisans') results = courtisansResults();
   if (gameId === 'sw_duel')    results = swDuelResults();
+  if (gameId === 'greylune')   results = greyluneResults();
+  if (FS_DEFS[gameId])         results = fsResults(gameId);
+  if (gameId === 'fliptoons')  results = fliptoonsResults();
   if (gameId === 'sda_duel')   results = sdaDuelResults();
 
   if (gameId === 'flip7') {
@@ -5798,8 +5839,11 @@ function finishGame(gameId) {
   if (gameId === 'small_world') {
     data.totals = Object.fromEntries(players.map(p => [p.id, 0]));
     data.manches.forEach(m => { players.forEach(p => { data.totals[p.id] += (m.scores[p.id] || 0); }); });
-    results = players.map(p => ({ ...p, total: (data.totals[p.id] || 0) + swStart(session) }))
-      .sort((a, b) => b.total - a.total);
+    const tiedTop = swTopTied(session).map(p => p.id);
+    results = players.map(p => {
+      const total = (data.totals[p.id] || 0) + swStart(session);
+      return { ...p, total, _pions: tiedTop.includes(p.id) ? (swPions(session, p.id) || 0) : 0 };
+    }).sort((a, b) => b.total - a.total || b._pions - a._pions);
   }
 
   // ── SUSHI GO ──────────────────────────────────────────────
@@ -5986,6 +6030,43 @@ function addAzulManche() { pushNewAzulManche(); mancheIdx = session.data.manches
 // sauter des combinaisons), qui peut donc être négatif. Les anciennes parties n'ont pas les 5 jetons de départ.
 function swStart(s) { return s && s.data && s.data.start ? 5 : 0; }
 function swTours(n) { return n <= 3 ? 10 : n === 4 ? 9 : 8; }
+// Égalité en tête : le plus de pions de Peuple sur le plateau (actifs + en déclin) gagne (règle officielle)
+function swTotals(s) {
+  const t = {}; s.players.forEach(p => { t[p.id] = swStart(s); });
+  (s.data.manches || []).forEach(m => s.players.forEach(p => { t[p.id] += (m && m.scores && parseInt(m.scores[p.id])) || 0; }));
+  return t;
+}
+function swTopTied(s) {
+  const t = swTotals(s), top = Math.max(...s.players.map(p => t[p.id]));
+  const tied = s.players.filter(p => t[p.id] === top);
+  return tied.length > 1 ? tied : [];
+}
+function swPions(s, pid) { const v = s.data.pions && s.data.pions[pid]; return Number.isInteger(v) && v >= 0 ? v : null; }
+function swTieMissing(s) { return swTopTied(s).some(p => swPions(s, p.id) === null); }
+function swAskTie() {
+  const tied = swTopTied(session);
+  appModal(`<div class="modal-title">Égalité en tête</div>
+    <p style="font-size:13px;color:var(--text-2);line-height:1.5;margin:0 0 14px">${tied.map(p => esc(p.name)).join(', ')} ont autant de jetons de victoire. Selon la règle, gagne celui qui a le plus de pions de Peuple sur le plateau (peuple actif et peuple en déclin).</p>
+    ${tied.map(p => `<label style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+      <span style="flex:1;font-weight:600;color:var(--text)">${esc(p.name)}</span>
+      <input type="text" inputmode="numeric" class="field" data-sw-pions="${esc(p.id)}" value="${swPions(session, p.id) ?? ''}" style="width:90px;text-align:center" placeholder="Pions">
+    </label>`).join('')}
+    <div class="modal-actions"><button class="btn btn-glass btn-sm" onclick="closeAppModal()">Annuler</button>
+    <button class="btn btn-primary btn-sm" onclick="swSaveTie()">Voir les résultats</button></div>`);
+}
+function swSaveTie() {
+  const vals = {};
+  let bad = false;
+  document.querySelectorAll('[data-sw-pions]').forEach(i => {
+    const n = parseInt(String(i.value).trim(), 10);
+    if (!/^\d{1,3}$/.test(String(i.value).trim()) || !isFinite(n)) bad = true; else vals[i.dataset.swPions] = n;
+  });
+  if (bad) { toast('Indique le nombre de pions de chaque joueur'); return; }
+  session.data.pions = Object.assign({}, session.data.pions || {}, vals);
+  saveCurrentSession();
+  closeAppModal();
+  finishGame('small_world');
+}
 function initSmallWorld() {
   if (session.data.manches) return; // restauration
   session.data = {
@@ -9541,6 +9622,703 @@ function duelDetailHTML(rows) {
 
 
 // ============================================================
+//  GREYLUNE (règle Sorry We Are French)
+// ============================================================
+// Fin après la 5e année. Aux PV de la piste de score, on ajoute les PV des Quêtes Héroïques,
+// des Compagnons et des Objets, plus 5 PV avec 5 Force et 5 Magie, ou 2 PV avec au moins 3 Force et 3 Magie.
+// Égalité : victoire partagée.
+const GREY_FIELDS = [
+  { id: 'piste',      label: 'Piste de score',    hint: 'PV marqués pendant la partie' },
+  { id: 'quetes',     label: 'Quêtes Héroïques',  hint: 'PV de vos marqueurs Quête' },
+  { id: 'compagnons', label: 'Compagnons',        hint: 'PV de fin de partie de vos Compagnons' },
+  { id: 'objets',     label: 'Objets',            hint: 'PV de fin de partie de vos Objets' }
+];
+function initGreylune() {
+  if (session.data.grey) return; // restauration
+  session.data = { grey: {} };
+  session.players.forEach(p => { session.data.grey[p.id] = { force: 0, magie: 0 }; });
+}
+function greyNum(v, max) { const n = parseInt(v, 10); return isFinite(n) && n >= 0 ? Math.min(n, max) : 0; }
+function greyComp(f, m) { return f >= 5 && m >= 5 ? 5 : (f >= 3 && m >= 3 ? 2 : 0); }
+function greyScore(s, pid) {
+  const G = (s.data && s.data.grey && typeof s.data.grey === 'object') ? s.data.grey : {};
+  const d = (G[pid] && typeof G[pid] === 'object') ? G[pid] : {};
+  const x = { force: greyNum(d.force, 5), magie: greyNum(d.magie, 5) };
+  GREY_FIELDS.forEach(f => { x[f.id] = greyNum(d[f.id], 999); });
+  x.comp = greyComp(x.force, x.magie);
+  x.total = x.piste + x.quetes + x.compagnons + x.objets + x.comp;
+  return x;
+}
+function renderGreylune() {
+  const { players } = session;
+  if (!session.data.grey) initGreylune();
+  const G = session.data.grey;
+  players.forEach(p => { if (!G[p.id]) G[p.id] = { force: 0, magie: 0 }; });
+  const step = (pid, k, label) => {
+    const v = greyNum(G[pid][k], 5);
+    return `<div class="agr-row" style="align-items:center">
+      <div class="agr-label"><div class="agr-label-text">${label}</div><div class="agr-label-hint">Position du marqueur (0 à 5)</div></div>
+      <div style="display:flex;align-items:center;gap:6px">
+        <button class="btn-circle" onclick="greyStep('${pid}','${k}',-1)">−</button>
+        <div id="grey-${k}-${pid}" style="width:34px;text-align:center;font-size:18px;font-weight:800">${v}</div>
+        <button class="btn-circle" onclick="greyStep('${pid}','${k}',1)">+</button>
+      </div>
+    </div>`;
+  };
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('greylune', 'Décompte final après la 5e année', '')}
+      ${players.map(p => {
+        const d = G[p.id];
+        return `<div class="player-card-a">
+          <div class="pca-header"><span class="pca-name">${esc(p.name)}</span></div>
+          <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+            ${GREY_FIELDS.map(f => `<label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)">${f.label}
+              <input type="text" inputmode="numeric" class="score-input" id="grey-${f.id}-${p.id}" placeholder="0" value="${d[f.id] !== undefined && d[f.id] !== '' ? esc(greyNum(d[f.id], 999)) : ''}"
+                oninput="greyInput('${p.id}','${f.id}',this.value)">
+              <span style="font-size:10.5px;color:var(--text-3)">${f.hint}</span>
+            </label>`).join('')}
+          </div>
+          <div style="margin-top:10px">${step(p.id, 'force', 'Force')}${step(p.id, 'magie', 'Magie')}</div>
+          <div style="font-size:10.5px;color:var(--text-3);margin-top:4px">Clutch ajoute 2 PV avec au moins 3 Force et 3 Magie, ou 5 PV avec 5 et 5.</div>
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        <button class="btn btn-primary btn-full" onclick="finishGame('greylune')">Voir les résultats</button>
+      </div>
+    </div>`;
+}
+function greyInput(pid, field, val) {
+  if (!GREY_FIELDS.some(f => f.id === field)) return;
+  const d = session.data.grey[pid] || (session.data.grey[pid] = { force: 0, magie: 0 });
+  const t = String(val).replace(/[^\d]/g, '').slice(0, 3);
+  if (t === '') delete d[field]; else d[field] = parseInt(t, 10);
+  const inp = document.getElementById('grey-' + field + '-' + pid);
+  if (inp && inp.value !== t) inp.value = t;
+  saveCurrentSessionDebounced();
+}
+function greyStep(pid, k, delta) {
+  if (k !== 'force' && k !== 'magie') return;
+  if (!session.players.some(p => p.id === pid)) return;
+  const d = session.data.grey[pid] || (session.data.grey[pid] = { force: 0, magie: 0 });
+  d[k] = Math.max(0, Math.min(5, greyNum(d[k], 5) + delta));
+  const el = document.getElementById('grey-' + k + '-' + pid);
+  if (el) el.textContent = d[k];
+  saveCurrentSessionDebounced();
+}
+function greyluneResults() {
+  return session.players.map(p => ({ ...p, total: greyScore(session, p.id).total }))
+    .sort((a, b) => b.total - a.total);
+}
+function greyRows(s, pid) {
+  const x = greyScore(s, pid);
+  return [
+    { label: 'Piste de score', pts: x.piste },
+    { label: 'Quêtes Héroïques', pts: x.quetes },
+    { label: 'Compagnons', pts: x.compagnons },
+    { label: 'Objets', pts: x.objets },
+    { label: `Force ${x.force} et Magie ${x.magie}`, pts: x.comp }
+  ];
+}
+
+
+// ============================================================
+//  JEUX À DÉCOMPTE FINAL « FORMULAIRE » : CASCADIA, AKROPOLIS, DRAFTOSAURUS
+// ============================================================
+// Un même moteur : chaque joueur remplit des nombres (ou des oui/non), Clutch calcule les points.
+// Données : session.data.fs[pid][champ], options de partie dans session.data.fsopt.
+function fsNum(v, max) { const n = parseInt(v, 10); return isFinite(n) && n >= 0 ? Math.min(n, max) : 0; }
+function fsData(s) { return (s.data && s.data.fs && typeof s.data.fs === 'object') ? s.data.fs : {}; }
+function fsP(s, pid) { const d = fsData(s)[pid]; return (d && typeof d === 'object') ? d : {}; }
+function fsOpt(s, k) { const o = (s.data && s.data.fsopt && typeof s.data.fsopt === 'object') ? s.data.fsopt : {}; return o[k]; }
+function fsV(s, pid, k, max) { return fsNum(fsP(s, pid)[k], max); }
+function fsOn(s, pid, k) { return fsP(s, pid)[k] === true; }
+function fsS(s, pid, k, max) { const n = parseInt(fsP(s, pid)[k], 10); return isFinite(n) ? Math.max(-max, Math.min(n, max)) : 0; } // valeur qui peut être négative
+
+// ---------- Cascadia (Lucky Duck Games) ----------
+// Faune : points de chaque carte Décompte. Habitats : 1 pt par tuile du plus grand ensemble de chaque type.
+// Bonus de majorité par habitat : à 2 joueurs, 2 pts au plus grand (1 chacun à égalité) ; à 3-4 joueurs,
+// 3 pts au plus grand et 1 au deuxième ; à égalité au premier rang, 2 pts chacun à deux, 1 pt chacun à trois
+// ou quatre, et pas de deuxième ; à égalité au deuxième rang, personne. 1 pt par jeton Nature.
+// Égalité : le plus de jetons Nature, sinon partagée.
+const CASC_FAUNE = [['ours', 'Ours'], ['wapiti', 'Wapitis'], ['saumon', 'Saumons'], ['buse', 'Buses'], ['renard', 'Renards']];
+const CASC_HAB = [['montagne', 'Montagnes'], ['foret', 'Forêts'], ['prairie', 'Prairies'], ['marais', 'Marais'], ['riviere', 'Rivières']];
+function cascBonus(s, hab, pid) {
+  const ps = s.players || [];
+  const size = id => fsV(s, id, 'h_' + hab, 99);
+  const me = size(pid), max = Math.max(...ps.map(p => size(p.id)));
+  if (!me || max <= 0) return 0;
+  const firsts = ps.filter(p => size(p.id) === max).length;
+  if (ps.length <= 2) return me === max ? (firsts === 1 ? 2 : 1) : 0;
+  if (me === max) return firsts === 1 ? 3 : firsts === 2 ? 2 : 1;
+  if (firsts > 1) return 0; // égalité au premier rang : pas de deuxième
+  const rest = ps.map(p => size(p.id)).filter(v => v < max);
+  const second = Math.max(0, ...rest);
+  if (!second || me !== second) return 0;
+  return rest.filter(v => v === second).length === 1 ? 1 : 0;
+}
+function cascRows(s, pid) {
+  const rows = CASC_FAUNE.map(([k, l]) => ({ label: l, pts: fsV(s, pid, 'f_' + k, 199) }));
+  CASC_HAB.forEach(([k, l]) => {
+    const n = fsV(s, pid, 'h_' + k, 99), b = cascBonus(s, k, pid);
+    rows.push({ label: `${l} (${n} tuile${n > 1 ? 's' : ''})`, pts: n });
+    if (b) rows.push({ label: `Bonus de majorité ${l.toLowerCase()}`, pts: b });
+  });
+  rows.push({ label: 'Jetons Nature', pts: fsV(s, pid, 'nature', 25) });
+  return rows;
+}
+
+// ---------- Akropolis (Gigamic) ----------
+// Pour chaque type de Quartier : valeur des Quartiers bien placés (1er niveau = 1, 2e = 2...) × étoiles des Places.
+// + 1 pt par Pierre. Égalité : le plus de Pierres.
+const AKRO_TYPES = [['hab', 'Habitations', 'Seul le plus grand groupe compte'], ['marche', 'Marchés', 'Pas à côté d\'un autre Marché'], ['caserne', 'Casernes', 'En bordure de la cité'], ['temple', 'Temples', 'Complètement entourés'], ['jardin', 'Jardins', 'Aucune contrainte']];
+function akroRows(s, pid) {
+  const rows = AKRO_TYPES.map(([k, l]) => {
+    const v = fsV(s, pid, k + '_v', 199), e = fsV(s, pid, k + '_e', 99);
+    return { label: `${l} : valeur ${v} × ${e} étoile${e > 1 ? 's' : ''}`, pts: v * e };
+  });
+  rows.push({ label: 'Pierres', pts: fsV(s, pid, 'pierres', 40) });
+  return rows;
+}
+
+// ---------- Draftosaurus (Ankama) ----------
+// Face été : Forêt des Similaires (2/4/8/12/18/24), Plaine des Différences (1/3/6/10/15/21), Prairie des Amoureux
+// (5 par couple), Trio des bois (7 avec exactement 3), Roi de la Jungle (7), Île du Solitaire (7).
+// Face hiver : Bois Bien Ordonné et Pyramide (points lus sur le plateau), Pont des Amoureux (6 par couple),
+// Point de vue (2 par dinosaure de l'espèce chez le voisin de droite). Les deux faces : Rivière 1 par dinosaure,
+// +1 par Enclos avec au moins un T. rex. Égalité : le moins de T. rex, sinon partagée.
+const DRAFT_SIMIL = [0, 2, 4, 8, 12, 18, 24];
+const DRAFT_DIFF = [0, 1, 3, 6, 10, 15, 21];
+function draftFace(s) { return fsOpt(s, 'face') === 'hiver' ? 'hiver' : 'ete'; }
+function draftRows(s, pid) {
+  const v = (k, m) => fsV(s, pid, k, m);
+  let rows;
+  if (draftFace(s) === 'hiver') {
+    rows = [
+      { label: 'Bois Bien Ordonné', pts: v('bois', 99) },
+      { label: `Pont des Amoureux (${v('pont', 6)} couple${v('pont', 6) > 1 ? 's' : ''})`, pts: 6 * v('pont', 6) },
+      { label: 'Pyramide', pts: v('pyramide', 99) },
+      { label: `Point de vue (${v('vue', 12)} dinosaure${v('vue', 12) > 1 ? 's' : ''} chez le voisin)`, pts: 2 * v('vue', 12) }
+    ];
+  } else {
+    const f = v('foret', 6), p = v('plaine', 6), t = v('trio', 3);
+    rows = [
+      { label: `Forêt des Similaires (${f} dinosaure${f > 1 ? 's' : ''})`, pts: DRAFT_SIMIL[f] },
+      { label: `Plaine des Différences (${p} dinosaure${p > 1 ? 's' : ''})`, pts: DRAFT_DIFF[p] },
+      { label: `Prairie des Amoureux (${v('prairie', 6)} couple${v('prairie', 6) > 1 ? 's' : ''})`, pts: 5 * v('prairie', 6) },
+      { label: `Trio des bois (${t} dinosaure${t > 1 ? 's' : ''})`, pts: t === 3 ? 7 : 0 },
+      { label: 'Roi de la Jungle', pts: fsOn(s, pid, 'roi') ? 7 : 0 },
+      { label: 'Île du Solitaire', pts: fsOn(s, pid, 'ile') ? 7 : 0 }
+    ];
+  }
+  rows.push({ label: `Rivière (${v('riviere', 12)} dinosaure${v('riviere', 12) > 1 ? 's' : ''})`, pts: v('riviere', 12) });
+  rows.push({ label: 'Enclos avec un T. rex', pts: v('trex_enclos', 7) });
+  return rows;
+}
+
+// ---------- Scythe (Stonemaier / Matagot) ----------
+// Pièces en main + selon la Popularité (0-6 / 7-12 / 13-18) : 3/4/5 par étoile, 2/3/4 par territoire,
+// 1/2/3 par lot de 2 ressources. L'Usine compte pour 3 territoires. + bonus de la tuile Bâtiment.
+// Égalité : ouvriers+mechas+bâtiments, puis Puissance, Popularité, ressources, territoires, étoiles.
+function scytheTier(pop) { return pop >= 13 ? [5, 4, 3] : pop >= 7 ? [4, 3, 2] : [3, 2, 1]; }
+function scytheTerr(s, pid) { return fsV(s, pid, 'terr', 99) + (fsOn(s, pid, 'usine') ? 3 : 0); }
+function scytheRows(s, pid) {
+  const pop = fsV(s, pid, 'pop', 18), [pe, pt, pr] = scytheTier(pop);
+  const et = fsV(s, pid, 'etoiles', 6), te = scytheTerr(s, pid), res = fsV(s, pid, 'res', 199), lots = Math.floor(res / 2);
+  return [
+    { label: 'Pièces en main', pts: fsV(s, pid, 'pieces', 999) },
+    { label: `Étoiles : ${et} × ${pe} (Popularité ${pop})`, pts: et * pe },
+    { label: `Territoires : ${te} × ${pt}${fsOn(s, pid, 'usine') ? ' (Usine comprise)' : ''}`, pts: te * pt },
+    { label: `Ressources : ${lots} lot${lots > 1 ? 's' : ''} de 2 × ${pr}`, pts: lots * pr },
+    { label: 'Tuile bonus Bâtiment', pts: fsV(s, pid, 'bonus', 99) }
+  ];
+}
+
+// ---------- Great Western Trail (eggertspiele / Plan B, 1re édition) ----------
+// 11 catégories du bloc de score. Chefs de gare : 1 pt par travailleur (imprimés compris), 3 par paire
+// de cartes Objectif, 3 par paire de tuiles Danger, 3 par paire Tipi vert + Tipi bleu, 3 par paire de certificats.
+// Égalité : victoire partagée.
+const GWT_CHEFS = [
+  ['cg_trav', 'Chef de gare Travailleurs', '1 pt par travailleur'],
+  ['cg_obj', 'Chef de gare Objectifs', '3 pts par paire de cartes Objectif'],
+  ['cg_danger', 'Chef de gare Dangers', '3 pts par paire de tuiles Danger'],
+  ['cg_tipi', 'Chef de gare Tipis', '3 pts par paire Tipi vert + Tipi bleu'],
+  ['cg_certif', 'Chef de gare Certificats', '3 pts par paire de certificats']
+];
+function gwtChefs(s, pid) {
+  const v = (k, m) => fsV(s, pid, k, m), on = k => fsOn(s, pid, k);
+  return [
+    on('cg_trav') ? v('n_trav', 30) : 0,
+    on('cg_obj') ? 3 * Math.floor(v('n_obj', 30) / 2) : 0,
+    on('cg_danger') ? 3 * Math.floor(v('n_danger', 18) / 2) : 0,
+    on('cg_tipi') ? 3 * Math.min(v('n_tipi_v', 11), v('n_tipi_b', 11)) : 0,
+    on('cg_certif') ? 3 * Math.floor(v('n_certif', 20) / 2) : 0
+  ];
+}
+function gwtRows(s, pid) {
+  const v = (k, m) => fsV(s, pid, k, m), dol = v('dollars', 999), w = v('trav56', 6);
+  const ch = gwtChefs(s, pid), chT = ch.reduce((a, b) => a + b, 0);
+  return [
+    { label: `Argent (${dol} $)`, pts: Math.floor(dol / 5) },
+    { label: 'Tuiles Bâtiment', pts: v('batiments', 199) },
+    { label: 'Villes', pts: fsS(s, pid, 'villes', 199) },
+    { label: 'Gares', pts: v('gares', 199) },
+    { label: 'Tuiles Danger', pts: v('dangers', 99) },
+    { label: 'Cartes Bétail', pts: v('betail', 199) },
+    { label: 'Cartes Objectif', pts: fsS(s, pid, 'objectifs', 199) },
+    { label: 'Tuiles Chef de gare', pts: chT },
+    { label: `Travailleurs en 5e et 6e colonnes (${w})`, pts: 4 * w },
+    { label: 'Emplacement à 3 points libéré', pts: fsOn(s, pid, 'disque3') ? 3 : 0 },
+    { label: 'Jeton Marché de l\'emploi', pts: fsOn(s, pid, 'marche') ? 2 : 0 }
+  ];
+}
+
+// ---------- Everdell (Starling Games / Matagot) ----------
+// Cartes + jetons Points + Prospérité + Voyage + Événements. Égalité : le plus d'Événements, puis le plus
+// de ressources restantes, sinon partagée.
+function everRows(s, pid) {
+  return [
+    { label: 'Points de base des cartes', pts: fsV(s, pid, 'cartes', 199) },
+    { label: 'Jetons Points', pts: fsV(s, pid, 'jetons', 199) },
+    { label: 'Bonus de Prospérité', pts: fsV(s, pid, 'prosperite', 199) },
+    { label: 'Voyage', pts: fsV(s, pid, 'voyage', 99) },
+    { label: 'Événements', pts: fsV(s, pid, 'evenements', 199) }
+  ];
+}
+
+// ---------- Wyrmspan (Stonemaier / Matagot) ----------
+// Guilde, PV des dragons, capacités Fin de partie, 1 par œuf / ressource stockée / carte glissée,
+// objectifs, 1 par pièce, 1 par groupe de 4 éléments (ressources, cartes Dragon, cartes Caverne).
+// Égalité : le plus de dragons visibles, sinon partagée.
+function wyrmRows(s, pid) {
+  const v = (k, m) => fsV(s, pid, k, m), el = v('elements', 99), g = Math.floor(el / 4);
+  return [
+    { label: 'Guilde Draconique', pts: v('guilde', 99) },
+    { label: 'PV imprimés des dragons', pts: v('dragons', 199) },
+    { label: 'Capacités Fin de partie', pts: v('findepartie', 199) },
+    { label: `Œufs (${v('oeufs', 199)})`, pts: v('oeufs', 199) },
+    { label: `Ressources stockées (${v('stock', 199)})`, pts: v('stock', 199) },
+    { label: `Cartes glissées (${v('glisses', 199)})`, pts: v('glisses', 199) },
+    { label: 'Objectifs de manche', pts: v('objectifs', 99) },
+    { label: `Pièces restantes (${v('pieces', 99)})`, pts: v('pieces', 99) },
+    { label: `Éléments en réserve : ${el}, soit ${g} groupe${g > 1 ? 's' : ''} de 4`, pts: g }
+  ];
+}
+
+// ---------- Description des formulaires ----------
+const FS_DEFS = {
+  scythe: {
+    sub: 'Fortune finale selon la Popularité',
+    intro: 'Clutch applique la grille de la Piste de Popularité : de 0 à 6, 3 pièces par étoile, 2 par territoire et 1 par lot de 2 ressources ; de 7 à 12, 4, 3 et 2 ; de 13 à 18, 5, 4 et 3.',
+    groups: () => [
+      { titre: 'Fortune', fields: [
+        { id: 'pieces', label: 'Pièces en main', hint: 'Avant le décompte final', max: 999 },
+        { id: 'pop', label: 'Popularité', hint: 'De 0 à 18', max: 18 },
+        { id: 'etoiles', label: 'Étoiles placées', hint: 'De 0 à 6', max: 6 },
+        { id: 'bonus', label: 'Bonus Bâtiment', hint: 'Pièces lues sur la tuile bonus', max: 99 }] },
+      { titre: 'Territoires et ressources', fields: [
+        { id: 'terr', label: 'Territoires contrôlés', hint: 'Lacs compris, sans l\'Usine ni les bases', max: 99 },
+        { id: 'usine', label: 'Usine contrôlée', hint: 'Compte pour 3 territoires', type: 'toggle', yes: 'Oui' },
+        { id: 'res', label: 'Ressources contrôlées', hint: 'Nombre de pions (Clutch fait les lots de 2)', max: 199 }] },
+      { titre: 'Pour départager une égalité', fields: [
+        { id: 'unites', label: 'Ouvriers, mechas et bâtiments', hint: 'Nombre total sur le plateau', max: 99 },
+        { id: 'puissance', label: 'Puissance', hint: 'De 0 à 16', max: 16 }] }
+    ],
+    rows: scytheRows,
+    extra: (s, pid) => ({ _unites: fsV(s, pid, 'unites', 99), _puissance: fsV(s, pid, 'puissance', 16), _pop: fsV(s, pid, 'pop', 18), _res: fsV(s, pid, 'res', 199), _terr: scytheTerr(s, pid), _etoiles: fsV(s, pid, 'etoiles', 6) }),
+    sort: (a, b) => b._unites - a._unites || b._puissance - a._puissance || b._pop - a._pop || b._res - a._res || b._terr - a._terr || b._etoiles - a._etoiles
+  },
+  gwt: {
+    sub: 'Les 11 catégories du bloc de score',
+    groups: () => [
+      { titre: 'Points lus en fin de partie', fields: [
+        { id: 'dollars', label: 'Argent', hint: 'En dollars : 1 pt par tranche de 5 $', max: 999 },
+        { id: 'batiments', label: 'Tuiles Bâtiment', hint: 'PV des bâtiments placés', max: 199 },
+        { id: 'villes', label: 'Villes', hint: 'PV débloqués, peut être négatif (Kansas City)', max: 199, neg: true },
+        { id: 'gares', label: 'Gares', hint: 'PV à côté de chaque gare développée', max: 199 },
+        { id: 'dangers', label: 'Tuiles Danger', hint: 'Somme des PV des tuiles', max: 99 },
+        { id: 'betail', label: 'Cartes Bétail', hint: 'Main, pioche et défausse', max: 199 },
+        { id: 'objectifs', label: 'Cartes Objectif', hint: 'Réussies moins ratées, peut être négatif', max: 199, neg: true },
+        { id: 'trav56', label: 'Travailleurs en 5e et 6e colonnes', hint: '4 pts chacun', max: 6 }] },
+      { titre: 'Bonus', fields: [
+        { id: 'disque3', label: 'Emplacement à 3 points libéré', hint: 'Disque enlevé de cet emplacement : 3 pts', type: 'toggle', yes: 'Oui' },
+        { id: 'marche', label: 'Jeton Marché de l\'emploi', hint: 'Celui qui a déclenché la fin : 2 pts', type: 'toggle', yes: 'Oui', exclusive: true }] },
+      { titre: 'Tuiles Chef de gare', hint: 'Indique les tuiles que tu possèdes, puis les nombres demandés : Clutch calcule les bonus.', fields: GWT_CHEFS.map(([k, l, h]) => ({ id: k, label: l, hint: h, type: 'toggle', yes: 'Oui' })) },
+      { titre: 'Nombres pour les Chefs de gare', hint: 'Seulement pour les tuiles que tu possèdes', fields: [
+        { id: 'n_trav', label: 'Travailleurs', hint: 'Sur ton plateau, imprimés compris', max: 30 },
+        { id: 'n_obj', label: 'Cartes Objectif', hint: 'Dans ta zone, réussies ou non', max: 30 },
+        { id: 'n_danger', label: 'Tuiles Danger', hint: 'Tous types confondus', max: 18 },
+        { id: 'n_tipi_v', label: 'Tipis verts', max: 11 },
+        { id: 'n_tipi_b', label: 'Tipis bleus', max: 11 },
+        { id: 'n_certif', label: 'Certificats', hint: 'Permanents et temporaires', max: 20 }] }
+    ],
+    rows: gwtRows,
+    extra: () => ({}),
+    sort: () => 0
+  },
+  everdell: {
+    sub: 'Cartes, jetons, Prospérité, Voyage et Événements',
+    groups: () => [
+      { titre: 'Points', fields: [
+        { id: 'cartes', label: 'Points de base des cartes', hint: 'Valeur imprimée de chaque carte de ta cité', max: 199 },
+        { id: 'jetons', label: 'Jetons Points', max: 199 },
+        { id: 'prosperite', label: 'Bonus de Prospérité', hint: 'Cartes Prospérité violettes', max: 199 },
+        { id: 'voyage', label: 'Voyage', hint: 'Points de tes ouvriers en Voyage', max: 99 },
+        { id: 'evenements', label: 'Événements', hint: 'Points des Événements réalisés', max: 199 }] },
+      { titre: 'Pour départager une égalité', fields: [
+        { id: 'nb_ev', label: 'Événements réalisés', hint: 'Nombre', max: 20 },
+        { id: 'ressources', label: 'Ressources restantes', hint: 'Nombre', max: 199 }] }
+    ],
+    rows: everRows,
+    extra: (s, pid) => ({ _ev: fsV(s, pid, 'nb_ev', 20), _ressources: fsV(s, pid, 'ressources', 199) }),
+    sort: (a, b) => b._ev - a._ev || b._ressources - a._ressources
+  },
+  wyrmspan: {
+    sub: 'Décompte final en 9 catégories',
+    groups: () => [
+      { titre: 'Points lus', fields: [
+        { id: 'guilde', label: 'Guilde Draconique', hint: 'PV de tes marqueurs sur la Guilde', max: 99 },
+        { id: 'dragons', label: 'PV des dragons', hint: 'Valeurs imprimées des dragons visibles', max: 199 },
+        { id: 'findepartie', label: 'Capacités Fin de partie', hint: 'Des dragons visibles', max: 199 },
+        { id: 'objectifs', label: 'Objectifs de manche', hint: 'PV de tes marqueurs sur le plateau Objectifs', max: 99 }] },
+      { titre: 'Nombres (1 PV chacun, sauf indication contraire)', fields: [
+        { id: 'oeufs', label: 'Œufs', max: 199 },
+        { id: 'stock', label: 'Ressources stockées', hint: 'Sur tes dragons', max: 199 },
+        { id: 'glisses', label: 'Cartes glissées', max: 199 },
+        { id: 'pieces', label: 'Pièces restantes', max: 99 }] },
+      { titre: 'Éléments restants', fields: [
+        { id: 'elements', label: 'Éléments en ta possession', hint: 'Ressources, cartes Dragon et Caverne : 1 PV par groupe de 4', max: 99 }] },
+      { titre: 'Pour départager une égalité', fields: [
+        { id: 'nb_dragons', label: 'Dragons visibles', hint: 'Sur ton plateau, sans les cartes glissées', max: 30 }] }
+    ],
+    rows: wyrmRows,
+    extra: (s, pid) => ({ _dragons: fsV(s, pid, 'nb_dragons', 30) }),
+    sort: (a, b) => b._dragons - a._dragons
+  },
+  cascadia: {
+    sub: 'Décompte final · bonus de majorité calculés',
+    groups: () => [
+      { titre: 'Faune', hint: 'Points de chaque carte Décompte de la faune', fields: CASC_FAUNE.map(([k, l]) => ({ id: 'f_' + k, label: l, max: 199 })) },
+      { titre: 'Habitats', hint: 'Nombre de tuiles du plus grand ensemble de chaque type. Clutch calcule les bonus de majorité.', fields: CASC_HAB.map(([k, l]) => ({ id: 'h_' + k, label: l, max: 99 })) },
+      { titre: 'Jetons Nature', fields: [{ id: 'nature', label: 'Jetons Nature restants', max: 25 }] }
+    ],
+    rows: cascRows,
+    extra: (s, pid) => ({ _nature: fsV(s, pid, 'nature', 25) }),
+    sort: (a, b) => b._nature - a._nature
+  },
+  akropolis: {
+    sub: 'Valeur des Quartiers × étoiles des Places',
+    intro: 'Valeur : 1 par Quartier bien placé au 1er niveau, 2 au 2e niveau, et ainsi de suite. Étoiles : celles des Places de la même couleur, y compris la Place Habitations de la tuile de départ. Clutch multiplie les deux.',
+    groups: () => [
+      ...AKRO_TYPES.map(([k, l, h]) => ({ titre: l, hint: h, fields: [
+        { id: k + '_v', label: 'Valeur', max: 199 },
+        { id: k + '_e', label: 'Étoiles', max: 99 }] })),
+      { titre: 'Pierres', fields: [{ id: 'pierres', label: 'Pierres restantes', max: 40 }] }
+    ],
+    rows: akroRows,
+    extra: (s, pid) => ({ _pierres: fsV(s, pid, 'pierres', 40) }),
+    sort: (a, b) => b._pierres - a._pierres
+  },
+  draftosaurus: {
+    sub: 'Décompte des Enclos en fin de partie',
+    opts: [{ id: 'face', label: 'Face des plateaux', choices: [['ete', 'Été'], ['hiver', 'Hiver']] }],
+    groups: (s) => {
+      const commun = [
+        { id: 'riviere', label: 'Rivière', hint: 'Dinosaures dans la Rivière', max: 12 },
+        { id: 'trex_enclos', label: 'Enclos avec un T. rex', hint: 'Enclos qui en ont au moins un', max: 7 },
+        { id: 'trex', label: 'T. rex en tout', hint: 'Pour départager une égalité', max: 12 }
+      ];
+      if (draftFace(s) === 'hiver') return [
+        { titre: 'Enclos', hint: 'Bois Bien Ordonné et Pyramide : les points indiqués sur le plateau', fields: [
+          { id: 'bois', label: 'Bois Bien Ordonné', hint: 'Points lus sur le plateau', max: 99 },
+          { id: 'pont', label: 'Pont des Amoureux', hint: 'Couples (un membre de chaque côté)', max: 6 },
+          { id: 'pyramide', label: 'Pyramide', hint: 'Points lus sur le plateau', max: 99 },
+          { id: 'vue', label: 'Point de vue', hint: 'Dinosaures de cette espèce chez le voisin de droite', max: 12 }] },
+        { titre: 'Rivière et T. rex', fields: commun }
+      ];
+      return [
+        { titre: 'Enclos', fields: [
+          { id: 'foret', label: 'Forêt des Similaires', hint: 'Nombre de dinosaures', max: 6 },
+          { id: 'plaine', label: 'Plaine des Différences', hint: 'Nombre de dinosaures', max: 6 },
+          { id: 'prairie', label: 'Prairie des Amoureux', hint: 'Couples de même espèce', max: 6 },
+          { id: 'trio', label: 'Trio des bois', hint: 'Nombre de dinosaures (0 à 3)', max: 3 }] },
+        { titre: 'Enclos à un seul dinosaure', fields: [
+          { id: 'roi', label: 'Roi de la Jungle', hint: '7 points si aucun Zoo adverse n\'a plus de dinosaures de cette espèce que le tien', type: 'toggle' },
+          { id: 'ile', label: 'Île du Solitaire', hint: '7 points s\'il est le seul de son espèce dans ton Zoo', type: 'toggle' }] },
+        { titre: 'Rivière et T. rex', fields: commun }
+      ];
+    },
+    rows: draftRows,
+    extra: (s, pid) => ({ _trex: fsV(s, pid, 'trex', 12), _face: draftFace(s) }),
+    sort: (a, b) => a._trex - b._trex
+  }
+};
+function fsTotal(s, gid, pid) { return FS_DEFS[gid].rows(s, pid).reduce((t, r) => t + (r.pts || 0), 0); }
+function initFs(gid) {
+  if (session.data.fs) return; // restauration
+  session.data = { fs: {}, fsopt: {} };
+  session.players.forEach(p => { session.data.fs[p.id] = {}; });
+}
+function renderFs(gid) {
+  const def = FS_DEFS[gid]; if (!def) return;
+  const { players } = session;
+  if (!session.data.fs) initFs(gid);
+  if (!session.data.fsopt) session.data.fsopt = {};
+  players.forEach(p => { if (!session.data.fs[p.id]) session.data.fs[p.id] = {}; });
+  const seg = (on, onclick, txt) => `<button type="button" class="tn-seg${on ? ' on' : ''}" style="min-width:0" onclick="${onclick}">${txt}</button>`;
+  const groups = def.groups(session);
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML(gid, def.sub, '')}
+      ${def.intro ? `<div style="font-size:12px;color:var(--text-2);margin:0 2px 12px;line-height:1.45">${def.intro}</div>` : ''}
+      ${(def.opts || []).map(o => `<div class="card" style="margin-bottom:10px;padding:10px 12px">
+        <div style="font-size:13px;font-weight:600;margin-bottom:8px">${o.label}</div>
+        <div class="tn-segs">${o.choices.map(([v, l], i) => seg((fsOpt(session, o.id) || o.choices[0][0]) === v, `fsSetOpt('${gid}','${o.id}','${v}')`, l)).join('')}</div>
+      </div>`).join('')}
+      ${players.map(p => {
+        const d = session.data.fs[p.id];
+        return `<div class="player-card-a">
+          <div class="pca-header"><span class="pca-name">${esc(p.name)}</span></div>
+          ${groups.map(g => `
+            <div style="font-size:12px;font-weight:700;letter-spacing:.04em;margin:10px 0 2px">${g.titre}</div>
+            ${g.hint ? `<div style="font-size:10.5px;color:var(--text-3);margin-bottom:6px">${g.hint}</div>` : ''}
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px">
+              ${g.fields.map(f => f.type === 'toggle' ? `
+                <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)">${f.label}
+                  <div class="tn-segs">${seg(d[f.id] !== true, `fsToggle('${gid}','${p.id}','${f.id}',false)`, 'Non')}${seg(d[f.id] === true, `fsToggle('${gid}','${p.id}','${f.id}',true)`, f.yes || 'Oui')}</div>
+                  ${f.hint ? `<span style="font-size:10.5px;color:var(--text-3)">${f.hint}</span>` : ''}
+                </div>` : `
+                <label style="display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--text-2)">${f.label}
+                  <input type="text" class="score-input" id="fs-${f.id}-${p.id}" placeholder="0" value="${d[f.id] !== undefined && d[f.id] !== '' && d[f.id] !== true ? esc(f.neg ? fsS(session, p.id, f.id, f.max) : fsNum(d[f.id], f.max)) : ''}"
+                    ${f.neg ? '' : 'inputmode="numeric"'} oninput="fsInput('${gid}','${p.id}','${f.id}',this.value)">
+                  ${f.hint ? `<span style="font-size:10.5px;color:var(--text-3)">${f.hint}</span>` : ''}
+                </label>`).join('')}
+            </div>`).join('')}
+        </div>`;
+      }).join('')}
+      <div class="manche-footer">
+        <button class="btn btn-primary btn-full" onclick="finishGame('${gid}')">Voir les résultats</button>
+      </div>
+    </div>`;
+}
+function fsField(gid, k) {
+  for (const g of FS_DEFS[gid].groups(session)) for (const f of g.fields) if (f.id === k) return f;
+  return null;
+}
+function fsInput(gid, pid, k, val) {
+  const f = FS_DEFS[gid] && fsField(gid, k); if (!f || f.type === 'toggle') return;
+  if (!session.players.some(p => p.id === pid)) return;
+  const d = session.data.fs[pid] || (session.data.fs[pid] = {});
+  const neg = f.neg && /^\s*[-−]/.test(String(val));
+  let t = String(val).replace(/[^\d]/g, '').slice(0, 3);
+  if (t !== '' && parseInt(t, 10) > f.max) t = String(f.max);
+  if (neg) t = '-' + t;
+  if (t === '' || t === '-') delete d[k]; else d[k] = parseInt(t, 10);
+  const inp = document.getElementById('fs-' + k + '-' + pid);
+  if (inp && inp.value !== t) inp.value = t;
+  saveCurrentSessionDebounced();
+}
+function fsToggle(gid, pid, k, on) {
+  const f = FS_DEFS[gid] && fsField(gid, k); if (!f || f.type !== 'toggle') return;
+  if (!session.players.some(p => p.id === pid)) return;
+  const d = session.data.fs[pid] || (session.data.fs[pid] = {});
+  if (on) d[k] = true; else delete d[k];
+  if (on && f.exclusive) session.players.forEach(p => { if (p.id !== pid && session.data.fs[p.id]) delete session.data.fs[p.id][k]; }); // un seul joueur peut l'avoir
+  saveCurrentSessionDebounced(); renderFs(gid);
+}
+function fsSetOpt(gid, k, v) {
+  const o = (FS_DEFS[gid].opts || []).find(x => x.id === k);
+  if (!o || !o.choices.some(c => c[0] === v)) return;
+  if (!session.data.fsopt) session.data.fsopt = {};
+  session.data.fsopt[k] = v;
+  saveCurrentSessionDebounced(); renderFs(gid);
+}
+function fsResults(gid) {
+  const def = FS_DEFS[gid];
+  return session.players.map(p => ({ ...p, total: fsTotal(session, gid, p.id), ...def.extra(session, p.id) }))
+    .sort((a, b) => b.total - a.total || def.sort(a, b));
+}
+
+
+// ============================================================
+//  FLIPTOONS (Sylex)
+// ============================================================
+// Chaque manche, chacun tape la gloire de sa grille (elle se dépense, elle ne s'additionne pas).
+// Dès qu'un joueur fait 30 ou plus : le joueur seul en tête prend le Choix de la Critique (+3 pour la
+// Révélation finale) ; à égalité en tête, la carte retourne dans la boîte. Puis Révélation finale :
+// le plus de gloire gagne. Égalité : les ex æquo refont Révélation et Gloire jusqu'à un vainqueur.
+// Le premier joueur change à chaque manche (sens horaire).
+const FT_SEUIL = 30;
+function initFlipToons() {
+  if (session.data.ft) return; // restauration
+  session.data = { ft: { rounds: [{ kind: 'manche', scores: {} }], critique: '' } };
+}
+function ftData(s) {
+  const F = (s.data && s.data.ft && typeof s.data.ft === 'object') ? s.data.ft : {};
+  const rounds = listOf(F.rounds).filter(r => r && typeof r === 'object').map(r => ({
+    kind: ['manche', 'finale', 'departage'].includes(r.kind) ? r.kind : 'manche',
+    joueurs: listOf(r.joueurs).filter(x => typeof x === 'string'),
+    scores: (r.scores && typeof r.scores === 'object') ? r.scores : {}
+  }));
+  return { rounds: rounds.length ? rounds : [{ kind: 'manche', joueurs: [], scores: {} }], critique: typeof F.critique === 'string' ? F.critique : '' };
+}
+function ftVal(r, pid) { const v = r.scores[pid]; return typeof v === 'number' && v >= 0 ? Math.min(v, 99) : null; }
+function ftWho(s, r) { return r.kind === 'departage' ? s.players.filter(p => r.joueurs.includes(p.id)) : s.players; }
+function ftPts(s, r, pid) { const v = ftVal(r, pid); return v === null ? null : v + (r.kind === 'finale' && ftData(s).critique === pid ? 3 : 0); }
+// Joueurs à égalité en tête sur une manche (finale avec la Critique, ou départage)
+function ftTopTie(s, r) {
+  const who = ftWho(s, r), pts = who.map(p => ftPts(s, r, p.id) || 0), max = Math.max(...pts);
+  return who.filter((p, i) => pts[i] === max);
+}
+function renderFlipToons() {
+  if (!session.data.ft) initFlipToons();
+  ftCur();
+  const D = ftData(session);
+  const { players } = session;
+  const cur = D.rounds[D.rounds.length - 1];
+  const nManche = D.rounds.filter(r => r.kind === 'manche').length;
+  const premier = players[(nManche - 1) % players.length];
+  const who = ftWho(session, cur);
+  const crit = players.find(p => p.id === D.critique);
+  const past = D.rounds.slice(0, -1);
+  let banner = '', titre = '';
+  if (cur.kind === 'manche') {
+    titre = `Manche ${nManche} · Premier joueur : ${esc(premier ? premier.name : '')}`;
+  } else if (cur.kind === 'finale') {
+    titre = 'Révélation finale';
+    banner = crit ? `<strong>${esc(crit.name)}</strong> prend le Choix de la Critique : +3 pour la Révélation finale.`
+      : 'Égalité en tête à 30 ou plus : le Choix de la Critique retourne dans la boîte.';
+  } else {
+    titre = 'Départage';
+    banner = `Égalité : ${who.map(p => '<strong>' + esc(p.name) + '</strong>').join(' et ')} refont Révélation et Gloire.`;
+  }
+  const el = document.getElementById('view-game');
+  el.innerHTML = `
+    <div class="manche-screen">
+      ${gameHeroHTML('fliptoons', 'Premier à 30 de gloire · Révélation finale', '')}
+      ${banner ? `<div class="end-alert">${banner}</div>` : ''}
+      <div style="font-size:14px;font-weight:700;margin:4px 2px 10px">${titre}</div>
+      ${who.map(p => {
+        const v = ftVal(cur, p.id);
+        return `<div class="player-card-a">
+          <div class="pca-header"><span class="pca-name">${esc(p.name)}</span>${cur.kind === 'finale' && D.critique === p.id ? '<span class="pca-total" style="color:var(--gold)">Critique +3</span>' : ''}</div>
+          <div class="pca-controls">
+            <button class="btn-circle" onclick="ftStep('${p.id}',-1)">−</button>
+            <input type="text" inputmode="numeric" class="score-input" id="ftinp-${p.id}" placeholder="Gloire" value="${v === null ? '' : v}" oninput="ftInput('${p.id}',this.value)">
+            <button class="btn-circle" onclick="ftStep('${p.id}',1)">+</button>
+          </div>
+        </div>`;
+      }).join('')}
+      ${past.length ? `<div class="card" style="padding:10px 12px;margin-top:4px">
+        <div style="font-size:12px;font-weight:700;margin-bottom:6px">Manches jouées</div>
+        ${past.map((r, i) => `<div style="display:flex;gap:8px;font-size:12px;padding:3px 0;border-bottom:1px solid rgba(255,255,255,.05)">
+          <span style="width:96px;color:var(--text-2)">${r.kind === 'finale' ? 'Révélation finale' : r.kind === 'departage' ? 'Départage' : 'Manche ' + (D.rounds.slice(0, i + 1).filter(x => x.kind === 'manche').length)}</span>
+          <span style="flex:1">${ftWho(session, r).map(p => esc(p.name) + ' ' + (ftPts(session, r, p.id) ?? '–')).join(' · ')}</span>
+        </div>`).join('')}
+      </div>` : ''}
+      <div class="manche-footer">
+        ${D.rounds.length > 1 ? `<button class="btn btn-glass" style="flex:1" onclick="ftBack()">‹ Retour</button>` : ''}
+        ${cur.kind === 'manche'
+          ? `<button class="btn btn-primary" style="flex:2" onclick="ftNext()">Valider la manche →</button>`
+          : `<button class="btn btn-primary" style="flex:2" onclick="ftNext()">Voir les résultats</button>`}
+      </div>
+    </div>`;
+}
+function ftCur() {
+  const F = session.data.ft || (session.data.ft = { rounds: [], critique: '' });
+  if (!Array.isArray(F.rounds)) F.rounds = listOf(F.rounds); // Firebase peut rendre la liste en objet
+  if (!F.rounds.length) F.rounds.push({ kind: 'manche', scores: {} });
+  return F.rounds[F.rounds.length - 1];
+}
+function ftInput(pid, val) {
+  if (!session.players.some(p => p.id === pid)) return;
+  const r = ftCur(); if (!r.scores) r.scores = {};
+  const t = String(val).replace(/[^\d]/g, '').slice(0, 2);
+  if (t === '') delete r.scores[pid]; else r.scores[pid] = parseInt(t, 10);
+  const inp = document.getElementById('ftinp-' + pid);
+  if (inp && inp.value !== t) inp.value = t;
+  saveCurrentSessionDebounced();
+}
+function ftStep(pid, d) {
+  if (!session.players.some(p => p.id === pid)) return;
+  const r = ftCur(); if (!r.scores) r.scores = {};
+  const v = typeof r.scores[pid] === 'number' ? r.scores[pid] : 0;
+  r.scores[pid] = Math.max(0, Math.min(99, v + d));
+  const inp = document.getElementById('ftinp-' + pid);
+  if (inp) inp.value = r.scores[pid];
+  saveCurrentSessionDebounced();
+}
+function ftBack() {
+  ftCur();
+  const F = session.data.ft;
+  if (!F.rounds || F.rounds.length < 2) return;
+  const gone = F.rounds.pop();
+  if (gone && gone.kind === 'finale') F.critique = '';
+  saveCurrentSessionDebounced(); renderFlipToons();
+}
+function ftNext() {
+  ftCur();
+  const F = session.data.ft, D = ftData(session), cur = D.rounds[D.rounds.length - 1];
+  const who = ftWho(session, cur);
+  if (who.some(p => ftVal(cur, p.id) === null)) { toast('Tape la gloire de chaque joueur'); return; }
+  if (cur.kind === 'manche') {
+    const max = Math.max(...who.map(p => ftVal(cur, p.id)));
+    if (max >= FT_SEUIL) {
+      const top = who.filter(p => ftVal(cur, p.id) === max);
+      F.critique = top.length === 1 ? top[0].id : '';
+      F.rounds.push({ kind: 'finale', scores: {} });
+    } else {
+      F.rounds.push({ kind: 'manche', scores: {} });
+    }
+    saveCurrentSessionDebounced(); renderFlipToons(); return;
+  }
+  const tie = ftTopTie(session, cur);
+  if (tie.length > 1) {
+    F.rounds.push({ kind: 'departage', joueurs: tie.map(p => p.id), scores: {} });
+    saveCurrentSessionDebounced(); renderFlipToons(); return;
+  }
+  finishGame('fliptoons');
+}
+function ftMissing(s) {
+  const D = ftData(s), cur = D.rounds[D.rounds.length - 1];
+  if (cur.kind === 'manche') return 'La partie se termine après la Révélation finale';
+  if (ftWho(s, cur).some(p => ftVal(cur, p.id) === null)) return 'Tape la gloire de chaque joueur';
+  if (ftTopTie(s, cur).length > 1) return 'Égalité en tête : jouez le départage';
+  return '';
+}
+function fliptoonsResults() {
+  const D = ftData(session);
+  const fin = D.rounds.find(r => r.kind === 'finale');
+  const deps = D.rounds.filter(r => r.kind === 'departage');
+  const key = pid => deps.map(r => r.joueurs.includes(pid) ? (ftVal(r, pid) ?? -1) : -1);
+  const res = session.players.map(p => ({ ...p, total: fin ? (ftPts(session, fin, p.id) || 0) : 0, _k: key(p.id) }));
+  res.sort((a, b) => b.total - a.total || (() => { for (let i = 0; i < deps.length; i++) if (a._k[i] !== b._k[i]) return b._k[i] - a._k[i]; return 0; })());
+  // rang de départage : même valeur = même rang (victoire partagée seulement si rien ne les sépare)
+  let rank = 0;
+  res.forEach((r, i) => {
+    if (i > 0 && !(res[i - 1].total === r.total && res[i - 1]._k.join() === r._k.join())) rank = i;
+    r._dep = res.length - rank;
+  });
+  res.forEach(r => { delete r._k; r._crit = D.critique === r.id ? 1 : 0; });
+  return res;
+}
+function ftRows(s, pid) {
+  const D = ftData(s), rows = [];
+  let n = 0;
+  D.rounds.forEach(r => {
+    if (r.kind === 'manche') { n++; const v = ftVal(r, pid); rows.push({ label: `Manche ${n} : ${v === null ? '–' : v} de gloire`, pts: null }); }
+    else if (r.kind === 'finale') {
+      rows.push({ label: 'Révélation finale', pts: ftVal(r, pid) || 0 });
+      if (D.critique === pid) rows.push({ label: 'Choix de la Critique', pts: 3 });
+    } else if (r.joueurs.includes(pid)) rows.push({ label: `Départage : ${ftVal(r, pid) ?? '–'} de gloire`, pts: null });
+  });
+  return rows;
+}
+
+
+// ============================================================
 //  COURTISANS (règles Catch Up Games)
 // ============================================================
 // Statut de chaque famille à la table de la reine : plus de cartes au-dessus = dans la lumière,
@@ -10105,11 +10883,11 @@ const RACE_TIEBREAK = new Set(['kingdomino', 'faraway', 'narak', 'conspiracy', '
 const RACE_TIE_KEYS = {
   maraudeurs: ['_faveur'], kingdomino: ['_max_domain', '_couronnes'], iaww: ['_cartes_emp', '_personnages'],
   narak: ['_temple_rang', '_recherche'], pillards: ['_valkyrie', '_armement'], faraway: ['_tiebreak'],
-  sushi_go: ['_desserts'], azul: ['_lignes'], cartographers: ['_monstres'], conspiracy: ['_perles'], dewan: ['terrain'], seven_wonders: ['_pieces'], sw_duel: ['_bleus'], splendor: ['_nb_cartes'], wingspan: ['_nourr_reste']
+  sushi_go: ['_desserts'], azul: ['_lignes'], cartographers: ['_monstres'], conspiracy: ['_perles'], dewan: ['terrain'], seven_wonders: ['_pieces'], sw_duel: ['_bleus'], small_world: ['_pions'], cascadia: ['_nature'], fliptoons: ['_dep'], scythe: ['_unites', '_puissance', '_pop', '_res', '_terr', '_etoiles'], everdell: ['_ev', '_ressources'], wyrmspan: ['_dragons'], akropolis: ['_pierres'], draftosaurus: ['_trex'], splendor: ['_nb_cartes'], wingspan: ['_nourr_reste']
 };
 function raceSameRank(gid, a, b) {
   if (!a || !b || Number(a.total) !== Number(b.total)) return false;
-  if (RACE_TIE_KEYS[gid]) return RACE_TIE_KEYS[gid].every(k => Number(a[k]) === Number(b[k]));
+  if (RACE_TIE_KEYS[gid]) return RACE_TIE_KEYS[gid].every(k => (Number(a[k]) || 0) === (Number(b[k]) || 0)); // valeur absente (ancienne partie) = 0
   if (gid === 'citadelles') return !(a._ed === '4e' && Number(a._rang) !== Number(b._rang)); // 4e édition : rang du dernier tour
   if (!RACE_TIEBREAK.has(gid)) return true;
   if (gid === 'sea_salt') return !a._sir && !b._sir && !a._end && !b._end;
@@ -10923,6 +11701,9 @@ function renderDetailContent(s, opts) {
     if (gid === 'batisseurs') return batDetailHTML(s, pid);
     if (gid === 'courtisans') return courtDetailHTML(s, pid);
     if (gid === 'sw_duel')    return duelDetailHTML(duelRows(s, pid));
+    if (gid === 'greylune')   return duelDetailHTML(greyRows(s, pid));
+    if (FS_DEFS[gid])         return duelDetailHTML(FS_DEFS[gid].rows(s, pid));
+    if (gid === 'fliptoons')  return duelDetailHTML(ftRows(s, pid));
     if (gid === 'sda_duel')   return duelDetailHTML(sdaRows(s, pid));
 
     // Cas spécial Flip7 : scores stockés dans data.manches[i].scores[pid]
@@ -11477,6 +12258,33 @@ function tnWriteError(err) {
 
 // ---------- Moteur de tournoi (sans DOM) ----------
 function tnClean(o) { return JSON.parse(JSON.stringify(o)); }
+// Données de tournoi lues en base : un tournoi peut être ouvert par d'autres (écran TV public),
+// donc on force les champs numériques en nombres et les champs « type » en identifiants simples.
+const TN_NUM = new Set(['at', 'createdAt', 'doneAt', 'finishedAt', 'groupsCount', 'loserSlot', 'nextSlot', 'order', 'pointsDraw', 'pointsLoss', 'pointsWin', 'pos', 'qualifiers', 'rand', 'round', 'rounds', 's1', 's2', 'tableSize', 'tables', 'timerMin', 'table', 'end', 'left']);
+const TN_ENUM = new Set(['status', 'format', 'matchType', 'mode', 'scoreMode', 'kind', 'stage', 'br', 'timerMode', 'gameId']);
+function tnSafe(v, k, depth) {
+  depth = depth || 0;
+  if (v === null || v === undefined || depth > 14) return undefined;
+  if (Array.isArray(v)) return v.map(x => tnSafe(x, k, depth + 1)).filter(x => x !== undefined);
+  if (typeof v === 'object') {
+    const o = {};
+    Object.keys(v).forEach(kk => {
+      if (kk === '__proto__' || kk === 'constructor' || kk === 'prototype') return;
+      const c = tnSafe(v[kk], kk, depth + 1);
+      if (c !== undefined) o[kk] = c;
+    });
+    return o;
+  }
+  if (TN_NUM.has(k)) {
+    const n = typeof v === 'number' ? v : (typeof v === 'string' && v.trim() !== '' ? Number(v) : NaN);
+    return isFinite(n) ? n : undefined;
+  }
+  if (TN_ENUM.has(k)) return typeof v === 'string' && /^[A-Za-z0-9_]{1,40}$/.test(v) ? v : undefined;
+  if (k === 'date') return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : undefined;
+  if (typeof v === 'number') return isFinite(v) ? v : undefined;
+  return (typeof v === 'string' || typeof v === 'boolean') ? v : undefined;
+}
+function tnVal(snap) { const v = snap && snap.val(); return v && typeof v === 'object' ? tnSafe(v) : null; }
 function tnArr(v) { return Array.isArray(v) ? v : (v && typeof v === 'object' ? Object.values(v) : []); }
 function tnStageOf(m) { return m.stage || 'ko'; }
 function tnDrawAllowed(m) { const st = m.stage || 'ko'; return st === 'group' || st === 'swiss'; }
@@ -12157,7 +12965,7 @@ function tnLoadMine() {
   return db.ref(REF + '/users/' + currentUser.uid + '/tournament_ids').once('value').then(snap => {
     const ids = Object.keys(snap.val() || {});
     return Promise.all(ids.map(id => db.ref(TN_REF + '/' + id).once('value').then(s => {
-      const v = s.val();
+      const v = tnVal(s);
       return v && v.info ? { id, info: v.info, podium: v.podium || null } : null;
     })));
   }).then(list => {
@@ -12404,7 +13212,7 @@ function tnOpen(id) {
   tnScreen = 'manage';
   tnListenRef = db.ref(TN_REF + '/' + id);
   tnListenRef.on('value', snap => {
-    const v = snap.val();
+    const v = tnVal(snap);
     if (!v || !v.info) { toast('Tournoi introuvable'); tnBackHome(); return; }
     tnData = v;
     if (tnScreen === 'manage') {
@@ -13207,7 +14015,7 @@ function tnShareCard() { if (tnData) tnBuildShareCard(tnData); }
 
 function tnShareCardFor(code) {
   if (tnData && tnData.info.code === code) { tnBuildShareCard(tnData); return; }
-  db.ref(TN_REF + '/' + code).once('value').then(s => { if (s.val()) tnBuildShareCard(s.val()); });
+  db.ref(TN_REF + '/' + code).once('value').then(s => { const v = tnVal(s); if (v && v.info) tnBuildShareCard(v); });
 }
 
 function tnBuildShareCard(T) {
@@ -13265,7 +14073,7 @@ function tnLoadStats() {
   const need = tnMine.filter(t => t.info.status === 'done' && !tnStatsCache[t.id]);
   if (!need.length) return Promise.resolve();
   return Promise.all(need.map(t => db.ref(TN_REF + '/' + t.id + '/participants').once('value')
-    .then(sn => { tnStatsCache[t.id] = sn.val() || {}; }))).catch(e => console.error(e));
+    .then(sn => { tnStatsCache[t.id] = tnVal(sn) || {}; }))).catch(e => console.error(e));
 }
 // Barème de la saison : 1er 10 points, 2e 7, 3e 5, participation 2
 function tnComputeStats(year) {
@@ -13339,7 +14147,7 @@ function renderTnArchive() {
 
 function tnOpenArchive(id) {
   db.ref(TN_REF + '/' + id).once('value').then(s => {
-    const v = s.val();
+    const v = tnVal(s);
     if (v && v.podium) tnShowPodium(v, { owner: false });
   });
 }
@@ -13350,6 +14158,7 @@ function tnOpenArchive(id) {
 // ============================================================
 function tnOpenTV(code, fromApp) {
   code = String(code || '').toUpperCase();
+  if (!/^[A-HJ-NP-Z2-9]{5}$/.test(code)) { if (fromApp) toast('Code de tournoi invalide'); return; }
   tnCloseTV();
   tnTvFromApp = !!fromApp;
   tnTvView = 0; tnTvData = null; tnTvLastAt = undefined;
@@ -13367,7 +14176,7 @@ function tnOpenTV(code, fromApp) {
   try { requestWakeLock(); } catch (e) {}
   tnTvRef = db.ref(TN_REF + '/' + code);
   tnTvRef.on('value', snap => {
-    const v = snap.val();
+    const v = tnVal(snap);
     const body = document.getElementById('tn-tv-body');
     if (!body) return;
     if (!v || !v.info) { body.innerHTML = '<div class="tn-tv-wait">Aucun tournoi avec le code ' + tnEsc(code) + '</div>'; return; }
@@ -13641,7 +14450,7 @@ function tnReportSession(results) {
   if (L.done) return;
   L.done = true;
   db.ref(TN_REF + '/' + L.tid).once('value').then(snap => {
-    const T = snap.val();
+    const T = tnVal(snap);
     if (!T || !T.info) throw new Error('Tournoi introuvable');
     if (!tnIsOwner(T)) throw new Error("Seul l'organisateur peut enregistrer le résultat");
     const m = T.matches && T.matches[L.mid];
@@ -15150,6 +15959,9 @@ function generateDetailShareCard(s) {
     if (gid === 'sea_salt')   return sspRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
     if (gid === 'batisseurs') return batRows(s, pid).map(r => ({ label: r.label, pts: Math.round(r.pts * 10) / 10 }));
     if (gid === 'courtisans') return courtRows(s, pid).map(r => ({ label: r.label, val: r.note, pts: r.pts }));
+    if (gid === 'greylune') return greyRows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
+    if (FS_DEFS[gid]) return FS_DEFS[gid].rows(s, pid).map(r => ({ label: r.label, pts: r.pts }));
+    if (gid === 'fliptoons') return ftRows(s, pid).filter(r => r.pts !== null).map(r => ({ label: r.label, pts: r.pts }));
     if (gid === 'sw_duel' || gid === 'sda_duel') return (gid === 'sw_duel' ? duelRows(s, pid) : []).filter(r => r.pts !== null).map(r => ({ label: r.label, pts: r.pts }));
 
     if (gid === 'kingdomino') {

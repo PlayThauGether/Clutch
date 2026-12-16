@@ -1,0 +1,87 @@
+{
+ "id": "greylune",
+ "maj": "2026-12-15",
+ "source": "Règle officielle Sorry We Are French",
+ "infos": {
+  "joueurs": "2 à 4",
+  "duree": "",
+  "age": ""
+ },
+ "intro": "Vous êtes des aventuriers du village de Greylune. Pendant cinq années, vous recrutez des Compagnons, achetez des Objets, visitez les Bâtiments du Village, partez à l'aventure et racontez vos exploits dans les Tavernes. Le joueur qui a le plus de points de victoire (PV) à la fin de la cinquième année gagne.",
+ "sections": [
+  {
+   "titre": "Mise en place",
+   "etapes": [
+    "Placez le plateau principal et le plateau Saisons au centre.",
+    "Deck Village : retirez 2 cartes du paquet I et 2 du paquet II sans les regarder. Empilez les 9 cartes III en bas, puis 18 cartes II, puis 18 cartes I en haut. Révélez les 9 premières en grille de 3 x 3, en laissant de l'espace entre les cartes.",
+    "Deck Rencontre (à 2, 3 ou 4 joueurs) : 5, 6 ou 7 cartes III en bas, puis 10, 12 ou 14 cartes II, puis 10, 12 ou 14 cartes I en haut. Révélez les 5, 6 ou 7 premières et rangez-les selon leur Distance, à droite du plateau.",
+    "Retirez une tuile Événement au hasard, mélangez les 5 autres face cachée et révélez la première. Posez 3 tuiles Quête Héroïque au hasard.",
+    "Placez les jetons Revenu et les jetons Sceau sur les cartes qui en demandent (« -1 » : nombre de joueurs moins un ; « 1 » : un seul jeton).",
+    "Chaque joueur prend son plateau et sa couleur : Force et Magie au plus bas, 3 marqueurs Quête, 3 Villageois actifs (les 4 autres restent de côté), marqueur Saison sur le Printemps, Aventurier au Village, score à 0, 3 jetons Bonus et 8 pièces.",
+    "Le dernier joueur à être parti à l'aventure commence."
+   ]
+  },
+  {
+   "titre": "Le déroulement",
+   "texte": [
+    "La partie dure 5 années. Chaque année a 4 saisons : Hiver (mise en place de l'année), Printemps, Été et Automne. À tour de rôle, chacun fait une action de la saison où il se trouve. Une fois en Été, on ne revient pas au Printemps, et une fois en Automne, on ne joue plus jusqu'à la fin de l'année. L'année se termine quand tout le monde est en Automne."
+   ]
+  },
+  {
+   "titre": "Printemps",
+   "liste": [
+    "Placer un Villageois entre deux cartes voisines du Village (ou entre une carte et une place vide). Il n'y a pas de limite par emplacement.",
+    "Participer à l'Événement (une fois par année) : poser un Villageois actif sur la tuile et payer son coût.",
+    "Passer en Été et faire tout de suite une action d'Été."
+   ]
+  },
+  {
+   "titre": "Été",
+   "liste": [
+    "Gagner des pièces : retirer un de tes Villageois du Village et prendre 1 pièce par autre Villageois autour d'une carte voisine.",
+    "Activer une carte voisine d'un de tes Villageois : payer son prix, plus 1 pièce par autre Villageois autour de la carte. Bâtiment : tu l'utilises (il reste en place). Objet : tu l'achètes (3 Objets au plus). Compagnon : tu le recrutes pour 7 pièces et gagnes 1 Villageois (3 Compagnons au plus dans la partie).",
+    "Participer à l'Événement (si tu ne l'as pas fait au Printemps).",
+    "Utiliser un de tes Objets redressés, en l'inclinant.",
+    "Action spéciale du plateau : poser un Villageois pour raconter une histoire (2 pièces, 1 Force, 2 PV selon la valeur), déplacer ton Aventurier d'une case ou gagner 1 Magie.",
+    "Passer en Automne, seulement si tu n'as plus de Villageois au Village."
+   ]
+  },
+  {
+   "titre": "Automne",
+   "liste": [
+    "Ton Aventurier rentre au Village, tes Villageois reviennent sur ton plateau et tu redresses tes cartes.",
+    "Revenu : 3 pièces, moins 1 par Compagnon, plus tes jetons Revenu."
+   ]
+  },
+  {
+   "titre": "Aventures et histoires",
+   "liste": [
+    "Partir à l'aventure : ton Aventurier avance jusqu'au nombre de cases indiqué, puis tu peux résoudre la Rencontre de la case d'arrivée si tu remplis son prérequis. Tu la glisses ensuite dans tes histoires non racontées.",
+    "À la place d'une Rencontre, certaines cases donnent 1 pièce ou 1 PV, ou permettent de réaliser la Quête Héroïque qui s'y trouve. Le premier à réussir une Quête prend l'emplacement qui rapporte le plus en fin de partie.",
+    "Raconter une histoire (Tavernes) : tu utilises des Rencontres résolues pour une valeur de récit de 3 au plus. Avec 1, 2 ou 3, tu gagnes le premier, les deux premiers ou tous les bonus de la Taverne. Les cartes de valeur 0 ne se racontent pas, celles de valeur 3 seulement seules.",
+    "Jetons Bonus : en atteignant 8 PV, tu en utilises un ; en atteignant 20 PV, tu en utilises un autre et tu remets le dernier dans la boîte."
+   ]
+  },
+  {
+   "titre": "Force et Magie",
+   "liste": [
+    "Elles servent de prérequis aux Rencontres et aux Quêtes. Elles montent jusqu'à 5 : si tu dois monter au-delà, tu gagnes 1 PV à la place.",
+    "En fin de partie : 2 PV avec au moins 3 Force et 3 Magie, ou 5 PV avec 5 Force et 5 Magie."
+   ]
+  },
+  {
+   "titre": "Fin de partie",
+   "liste": [
+    "La partie s'arrête après l'Automne de la cinquième année. Les jetons Bonus non utilisés sont défaussés.",
+    "Aux PV de la piste de score, chacun ajoute les PV de ses Quêtes Héroïques, de ses Compagnons, de ses Objets et le bonus de Force et Magie.",
+    "Le plus de PV gagne. En cas d'égalité, la victoire est partagée."
+   ]
+  },
+  {
+   "titre": "Avec Clutch",
+   "texte": [
+    "En fin de partie, tape pour chacun les PV de la piste de score, de ses Quêtes Héroïques, de ses Compagnons et de ses Objets, puis règle sa Force et sa Magie. Clutch ajoute le bonus de compétences, garde les totaux cachés jusqu'au podium et partage la victoire en cas d'égalité."
+   ]
+  }
+ ]
+}
